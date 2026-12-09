@@ -58,6 +58,7 @@ programme:
   academic_year: '2027/28'       # optional
   url: https://example.org      # optional
   deadline: '2027-05-20'        # optional, prefills the editable reference date
+  language_skills: false       # optional, default false
   topics: [data analysis, statistics]
 
 degree_classes:
@@ -88,8 +89,9 @@ colors:
 ```
 
 Supported programme properties: `slug`, `name`, `institution`, `academic_year`,
-`url`, `deadline`, `topics`. The full default YAML lists every available palette
-role and tab name. Omitted colour roles keep the default colours.
+`url`, `deadline`, `topics`, `language_skills` (boolean, default `false`).
+Language skills is disabled for DTM and enabled for Intelligent Embedded Systems. The full default YAML lists every available palette
+role and configurable tab name. Legend tabs have no colour. Omitted colour roles keep the default colours.
 Quote hex colours so YAML does not interpret them as comments. Choose readable
 foreground/background combinations; colour contrast is not automatically assessed.
 
@@ -110,6 +112,29 @@ form fields and capacities remain shared: 8 degrees, 200 exam attempts, 20 langu
 records and 30 activities per category. This is configuration of content, not a
 general form designer or automatic admission scoring system.
 
+Personal details (first name, surname, birth date, birth place and citizenship) are
+on Instructions, together with the reference date used for ongoing durations.
+Submit supporting documents separately; no attachment filenames or page references
+are collected. Experiences abroad must be outside the country where the applicant
+spent most of their life; the committee reviews this without a collected home-country field.
+
+Degrees collect hours per credit, total programme credits, acquired credits and a
+credit-weighted Cumulative Grade Point Average (GPA) covering the whole programme.
+Exclude the thesis discussion final mark: in Italy use the *base di laurea in
+30esimi*. Exams inherit hours per credit from the selected degree.
+
+Exam grading systems are numeric (higher or lower is better), pass/fail, letter
+grade, attendance only and other. Numeric grades require increasing minimum/maximum
+bounds and a pass threshold within those bounds. Warnings flag invalid grades,
+scales and inconsistent pass/fail results. Non-numeric systems leave numeric bounds
+blank. Use `Pass` / `Fail` or `Attended` / `Not attended` for those systems.
+Language score scales use two increasing numeric bounds separated by `;`, e.g.
+`80;230`.
+
+The read-only legend tabs are named `Legend - Degree types` and
+`Legend - Exam types`: Excel forbids `[` and `]` in tab names. Their headings
+retain the requested `[Legend]` prefix.
+
 ## Layout and provenance
 
 No workbook is tracked. `tools/build_layout.py` builds each programme's workbook
@@ -125,7 +150,7 @@ ignored.
 Yellow defaults in later rows are editable formulas linked to the previous row.
 Changing an earlier value updates later linked defaults until an applicant
 overwrites them. Grading defaults reset when an exam's Degree ID changes. Unique
-claims (names, dates, marks, experiences and evidence filenames) are never copied.
+claims (names, dates, grades and experiences) are never copied.
 
 LibreOffice uses an isolated temporary profile for conversion. The generator
 checks that ODS retains sheets, protection, validation and formulas; the integration

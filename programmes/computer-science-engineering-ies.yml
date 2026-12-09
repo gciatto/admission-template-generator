@@ -9,6 +9,7 @@ programme:
   institution: Alma Mater Studiorum — Università di Bologna
   academic_year: '2027/28'
   url: https://corsi.unibo.it/2cycle/ComputerScienceEngineering/how-to-enrol
+  language_skills: true
   topics:
   - programming, object-oriented programming and software engineering
   - algorithms and data structures

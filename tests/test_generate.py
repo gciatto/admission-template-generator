@@ -34,7 +34,7 @@ class GeneratorTests(unittest.TestCase):
         base = Builder(self.config).build()
         result = openpyxl.load_workbook(build(CONFIG, self.root))
         for sheet in base:
-            if sheet.title.endswith("legend"):
+            if sheet.title.startswith("Legend - "):
                 continue
             for row in sheet:
                 for cell in row:
@@ -56,9 +56,9 @@ class GeneratorTests(unittest.TestCase):
             }
         )
         workbook = openpyxl.load_workbook(build(self.write_config(config), self.root))
-        self.assertEqual(workbook["Degree class legend"]["A11"].value, "Design")
-        self.assertEqual(workbook["Degree class legend"]["A12"].value, "Other")
-        dv = next(d for d in workbook["Degrees"].data_validations.dataValidation if "N10" in d)
+        self.assertEqual(workbook["Legend - Degree types"]["A11"].value, "Design")
+        self.assertEqual(workbook["Legend - Degree types"]["A12"].value, "Other")
+        dv = next(d for d in workbook["Degrees"].data_validations.dataValidation if "K10" in d)
         sheet, area = next(workbook.defined_names[dv.formula1].destinations)
         self.assertEqual([r[0].value for r in workbook[sheet][area]][-2:], ["Design", "Other"])
 
@@ -82,15 +82,13 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(workbook["Degrees"].sheet_properties.tabColor.rgb[-6:], "AA5500")
         self.assertEqual(workbook["Degrees"]["B10"].fill.fgColor.rgb[-6:], "E0F0D0")
         self.assertEqual(workbook["Degrees"]["B10"].border.left.color.rgb[-6:], "112233")
-        self.assertEqual(
-            workbook["Personal & contacts"]["B34"].value.date().isoformat(), "2027-05-20"
-        )
+        self.assertEqual(workbook["Instructions"]["B56"].value.date().isoformat(), "2027-05-20")
         self.assertTrue(
             any("machine learning" in str(c.value) for c in workbook["Work experience"][8])
         )
         for name, column, expected in [
-            ("Degrees", "N", "Statistics"),
-            ("Exams", "Q", "Computer science"),
+            ("Degrees", "K", "Statistics"),
+            ("Exams", "N", "Computer science"),
         ]:
             s = workbook[name]
             dv = next(d for d in s.data_validations.dataValidation if f"{column}10" in d)
@@ -98,22 +96,77 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual([r[0].value for r in workbook[source][area]], [expected, "Other"])
             self.assertTrue(s["A10"].protection.locked)
             self.assertFalse(s["B10"].protection.locked)
-        self.assertEqual(workbook["Degree class legend"]["A7"].value, "Statistics")
-        self.assertEqual(workbook["Degree class legend"]["A8"].value, "Other")
-        for name in ("Degree class legend", "Exam sector legend"):
+        self.assertEqual(workbook["Legend - Degree types"]["A7"].value, "Statistics")
+        self.assertEqual(workbook["Legend - Degree types"]["A8"].value, "Other")
+        for name in ("Legend - Degree types", "Legend - Exam types"):
             self.assertFalse(workbook[name].tables)
             self.assertIsNone(workbook[name].auto_filter.ref)
         self.assertTrue(all(s.protection.sheet for s in workbook))
         self.assertEqual(workbook["Lists"].sheet_state, "hidden")
-        self.assertTrue(workbook["Exams"]["N11"].value.startswith('=IF(OR($B11="",$C11<>$C10,'))
-        self.assertFalse(workbook["Exams"]["N11"].protection.locked)
+        self.assertTrue(workbook["Exams"]["L11"].value.startswith('=IF(OR($B11="",$C11<>$C10,'))
+        self.assertFalse(workbook["Exams"]["L11"].protection.locked)
         self.assertTrue(workbook["Exams"]["G11"].protection.locked)
-        self.assertEqual(workbook["Personal & contacts"]["B9"].number_format, "yyyy-mm-dd")
+        self.assertEqual(workbook["Instructions"]["B52"].number_format, "yyyy-mm-dd")
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
         self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
 
+    def test_language_sheet_is_optional_and_legends_have_no_tab_color(self):
+        for enabled in (False, True):
+            cfg = deepcopy(self.config)
+            cfg["programme"]["language_skills"] = enabled
+            wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
+            self.assertEqual("Language skills" in wb.sheetnames, enabled)
+            summary = [wb["Instructions"][f"A{r}"].value for r in range(38, 45)]
+            self.assertEqual("Language skills" in summary, enabled)
+            for name in ("Legend - Degree types", "Legend - Exam types"):
+                self.assertIsNone(wb[name].sheet_properties.tabColor)
+        isi = load_config(ROOT / "programmes/computer-science-engineering-ies.yml")
+        self.assertTrue(isi["programme"]["language_skills"])
+        self.assertFalse(self.config["programme"]["language_skills"])
+        cfg["programme"].pop("language_skills")
+        self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
+
+    def test_removed_fields_and_personal_details(self):
+        wb = Builder(self.config).build()
+        self.assertNotIn("Personal & contacts", wb.sheetnames)
+        self.assertIn("Experiences abroad", wb.sheetnames)
+        self.assertNotIn("ActivityIDs", wb.defined_names)
+        removed = {
+            "Evidence filename",
+            "Page / section",
+            "Institution country",
+            "Programme student ID",
+            "Main admission degree?",
+            "Credit system",
+            "Programme ECTS",
+            "ECTS acquired",
+            "Final mark / GPA",
+            "Weighted exam average",
+            "Remaining exams",
+            "Grading type",
+            "Scale direction",
+            "Mark",
+            "Exam cluster",
+            "Degree cluster",
+            "Paid?",
+            "Schedule",
+            "Related activity ID",
+        }
+        for ws in wb:
+            if ws.tables and ws.title != "Instructions":
+                self.assertFalse(
+                    removed.intersection(str(c.value).removesuffix(" *") for c in ws[9])
+                )
+        self.assertEqual(
+            [wb["Instructions"][f"A{r}"].value for r in range(50, 55)],
+            ["First name(s) *", "Surname(s) *", "Birth date *", "Birth place *", "Citizenship *"],
+        )
+
     def test_reject_ambiguous_or_unsafe_configuration(self):
         variants = []
+        bad = deepcopy(self.config)
+        bad["programme"]["language_skills"] = "false"
+        variants.append(bad)
         bad = deepcopy(self.config)
         bad["degree_classes"][1]["codes"] = bad["degree_classes"][0]["codes"]
         variants.append(bad)
@@ -144,7 +197,7 @@ class GeneratorTests(unittest.TestCase):
         xlsx = build(CONFIG, self.root)
         workbook = openpyxl.load_workbook(xlsx)
         s = workbook["Exams"]
-        s["B10"], s["C10"], s["N10"], s["B11"] = "Algorithms", "D001", 30, "Networks"
+        s["B10"], s["C10"], s["L10"], s["B11"] = "Algorithms", "D001", 30, "Networks"
         workbook.save(xlsx)
         ods = convert_ods(xlsx, SOFFICE)
         verify_ods(ods)
@@ -165,7 +218,7 @@ class GeneratorTests(unittest.TestCase):
                 col_index = 0
                 for cell in row:
                     count = int(cell.get(f"{{{ns['t']}}}number-columns-repeated", "1"))
-                    if col_index < 14 <= col_index + count:
+                    if col_index < 12 <= col_index + count:
                         value = cell.get(f"{{{ns['o']}}}value")
                         break
                     col_index += count

@@ -30,30 +30,37 @@ FILE_COUNTRIES = Path(__file__).with_name("countries.json")
 
 NAMES = [
     "Instructions",
-    "Personal & contacts",
     "Degrees",
     "Exams",
     "Work experience",
     "Language skills",
-    "Internationalization",
+    "Experiences abroad",
     "Training",
     "Other activities",
-    "Degree class legend",
-    "Exam sector legend",
+    "Legend - Degree types",
+    "Legend - Exam types",
     "Lists",
 ]
-TABS = "334155 2563EB 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
+TABS = "334155 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 SIDES = ("left", "right", "top", "bottom")
 OTHER_GUIDE = "No listed cluster fits. Explain the subject in Other details."
 _REVIEW = "Applicant classifications are subject to committee review."
 SOURCE_NOTES = {
-    "Degree class legend": "Clusters group official Italian degree classes for "
+    "Legend - Degree types": "Clusters group official Italian degree classes for "
     "self-classification. " + _REVIEW,
-    "Exam sector legend": "Clusters group official Italian subject codes (SSD) for "
+    "Legend - Exam types": "Clusters group official Italian subject codes (SSD) for "
     "self-classification. " + _REVIEW,
 }
+GRADING_SYSTEMS = [
+    "Numeric (higher is better)",
+    "Numeric (lower is better)",
+    "Pass/fail",
+    "Letter grade",
+    "Attendance only",
+    "Other",
+]
 DEFAULT_PROMPT = "Use the specified format or choose a listed value."
 EMPTY_PROMPT = "Choose a listed value or use the specified format."
 DATE_RULE = {
@@ -64,33 +71,20 @@ DATE_RULE = {
 }
 YES = ["Yes", "No"]
 LEVEL = ["A1", "A2", "B1", "B2", "C1", "C2", "Not assessed", "Other"]
-REFERENCE = "'Personal & contacts'!$B$34"
-FREEZE_ROWS_ONLY = {"Personal & contacts", "Degree class legend", "Exam sector legend"}
+REFERENCE = "'Instructions'!$B$56"
+FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
 # Later rows copy these inputs from the previous row (editable yellow defaults).
 REPEATED_FIELDS = {
     "Degrees": [
-        "Institution country",
-        "Credit system",
         "Hours per credit",
-        "Final scale minimum",
-        "Final pass threshold",
-        "Final scale maximum",
-        "Final scale direction",
         "Exam scale minimum",
         "Exam pass threshold",
         "Exam scale maximum",
         "Exam scale direction",
     ],
-    "Exams": [
-        "Degree ID",
-        "Grading type",
-        "Scale minimum",
-        "Pass threshold",
-        "Scale maximum",
-        "Scale direction",
-    ],
+    "Exams": ["Degree ID", "Grading system", "Scale minimum", "Pass threshold", "Scale maximum"],
     "Work experience": ["Country"],
-    "Internationalization": ["Host country"],
+    "Experiences abroad": ["Host country"],
     "Training": ["Country"],
     "Other activities": ["Country"],
 }
@@ -270,6 +264,8 @@ class Builder:
         self.tables: list[dict[str, Any]] = []
         self.countries = json.loads(FILE_COUNTRIES.read_text(encoding="utf-8")) + ["Other"]
         self.config = config
+        if not config["programme"].get("language_skills", False):
+            del self.sheets["Language skills"]
 
     def clusters(self, field: str) -> tuple[list[str], str]:
         """Dropdown values and example for a classification: its clusters, then Other."""
@@ -310,7 +306,7 @@ class Builder:
             wrap=True,
             h="center",
             v="center",
-            height=38,
+            height=58,
         )
         s.tables.append((name, f"A{header}:{last}{end}", "TableStyleLight1"))
         sample, hints = start - 3, start - 2
@@ -339,7 +335,7 @@ class Builder:
                 40
                 if "relevant" in h or "description" in h.lower()
                 else 32
-                if "cluster" in h
+                if h in ("Degree type", "Exam type")
                 else 10
                 if h == "ID"
                 else 38
@@ -363,18 +359,20 @@ class Builder:
                 s.validate(rng, DATE_RULE, "Enter a real Excel date. Display: yyyy-mm-dd.")
             elif x["type"] == "decimal":
                 s.fmt(rng, numfmt="0.##")
-                low = re.search(r"mark|minimum|threshold|maximum|average|score", h, re.IGNORECASE)
+                low = re.search(
+                    r"mark|minimum|threshold|maximum|average|score|GPA", h, re.IGNORECASE
+                )
                 s.validate(
                     rng,
                     {
-                        "type": "whole" if h == "Remaining exams" else "decimal",
+                        "type": "decimal",
                         "operator": "between",
                         "f1": -1000000 if low else 0,
                         "f2": 1000000,
                     },
                 )
             else:
-                s.fmt(rng, numfmt="@")
+                s.fmt(rng, numfmt="General" if h == "Grade" else "@")
                 limit = 300 if "relevant" in h else 250
                 s.validate(rng, {"type": "textLength", "operator": "lessThanOrEqual", "f1": limit})
             if h in REPEATED_FIELDS.get(sheet, []):
@@ -390,6 +388,14 @@ class Builder:
             s.conditional.append((f"{c}{start}:{c}{end}", f'{c}{start}<>""', True))
         meta = {"sheet": sheet, "name": name, "start": start, "end": end, "cols": cols, "map": m}
         self.tables.append(meta)
+        for i, x in enumerate(cols):
+            c = col(i)
+            if x["h"] == "Cumulative Grade Point Average (GPA)":
+                s.widths[c] = 38
+            elif x["h"].startswith("Total credits") or x["h"] == "Grading system":
+                s.widths[c] = 30
+            hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 1.05))
+            s.heights[start - 2] = max(s.heights[start - 2], hint_lines * 12 + 6)
         s.freeze = 9
         return meta
 
@@ -463,13 +469,13 @@ class Builder:
 
     def legends(self) -> None:
         for sheet, groups in [
-            ("Degree class legend", self.config["degree_classes"]),
-            ("Exam sector legend", self.config["exam_sectors"]),
+            ("Legend - Degree types", self.config["degree_classes"]),
+            ("Legend - Exam types", self.config["exam_sectors"]),
         ]:
             s = self.sheets[sheet]
             heading(
                 s,
-                sheet + " — read only",
+                sheet.replace("Legend - ", "[Legend] ") + " — read only",
                 "If your document states a listed code, select its cluster. Otherwise select "
                 "the closest cluster from these descriptions. Use Other only if no cluster fits.",
                 "E",
@@ -519,91 +525,68 @@ class Builder:
             s.freeze = 6
 
     def personal(self) -> None:
-        p = self.sheets["Personal & contacts"]
-        heading(
-            p,
-            "Personal information and contacts",
-            "Fill every required yellow cell. Write names in full. Expand national "
-            "abbreviations, even when your ID uses them (MD → Mohammed). * = required.",
-            "D",
-        )
+        p = self.sheets["Instructions"]
+        p.merge("A47:H47")
+        p.put("A47", [["Applicant details"]])
+        p.fmt("A47:H47", font={"bold": True, "size": 14}, height=25)
         p.put(
-            "A6", [["Field", "Your answer", "Expected format / guidance", "Example (do not copy)"]]
-        )
-        p.put("A7", [[x[0], None, x[2], x[1]] for x in PERSONAL])
-        p.fmt(
-            "A6:D35",
-            font={"name": "Arial", "size": 11, "color": TEXT},
-            height=28,
-            wrap=True,
-            v="center",
-        )
-        p.fmt("A6:D6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=34)
-        p.fmt("B7:B35", fill=INPUT, numfmt="@")
-        p.unlocked.append("B7:B35")
-        p.fmt("C7:C35", fill=GUIDE)
-        p.fmt("D7:D35", fill=EXAMPLE)
-        p.fmt("C7:C8", height=36)
-        p.widths.update(A=29, B=30, C=64, D=27)
-        p.tables.append(("PersonalDetails", "A6:D35", "TableStyleMedium2"))
-        p.borders("A6:D35")
-        for i, (label, _, hint) in enumerate(PERSONAL):
-            r = i + 7
-            rule: dict[str, Any] = {"type": "textLength", "operator": "lessThanOrEqual", "f1": 250}
-            if re.search(r"Birth date|expiry|Reference date", label):
-                p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
-                rule = DATE_RULE
-            elif label in (
-                "Citizenship *",
-                "Home country *",
-                "Residence country *",
-                "ID issuing country *",
-            ):
-                rule = {"type": "list", "f1": self.add_list(self.countries)}
-            elif label == "Applicant category *":
-                categories = [
-                    "EU candidate",
-                    "Non-EU equivalent candidate",
-                    "Non-EU candidate residing abroad",
-                    "Other",
-                    "Unknown",
-                ]
-                rule = {"type": "list", "f1": self.add_list(categories)}
-            elif label == "ID document type *":
-                rule = {"type": "list", "f1": self.add_list(["Passport", "Identity card", "Other"])}
-            elif re.search("applicable|confirmed", label):
-                rule = {"type": "list", "f1": self.add_list(YES)}
-            p.validate(f"B{r}", rule, hint)
-        p.merge("A38:D40")
-        p.fmt("A38:D40", wrap=True)
-        missing = "+".join(f'IF(B{i + 7}="",1,0)' for i, x in enumerate(PERSONAL) if "*" in x[0])
-        p.put(
-            "A38",
+            "A49",
             [
                 [
-                    (
-                        f'=IF({missing}>0,"Complete all required personal fields. ","")'
-                        '&IF(AND(COUNTIF(B7:B35,"Other")>0,B23=""),'
-                        '"Explain Other in Other category details. ","")'
-                        '&IF(AND(B30="Yes",OR(B32="",B33="")),'
-                        '"Add permit evidence filename and page. ","")'
-                        '&IF(B35<>"Yes","Confirm accuracy. ","")'
-                        "&IF(AND(ISNUMBER(B27),ISNUMBER(B34),B27<B34),"
-                        '"Identity document expires before reference date. ","")'
-                    )
+                    "Field",
+                    "Your answer",
+                    "Expected format / guidance",
+                    None,
+                    None,
+                    "Example (do not copy)",
                 ]
             ],
         )
-        p.conditional.append(("A38:D40", 'A38<>""', False))
-        p.freeze = 6
+        p.put("A50", [[x[0], None, x[2], None, None, x[1]] for x in PERSONAL])
+        for r in range(49, 55):
+            p.merge(f"C{r}:E{r}")
+            p.merge(f"F{r}:H{r}")
+        p.fmt(
+            "A49:H54",
+            font={"name": "Arial", "size": 11, "color": TEXT},
+            height=48,
+            wrap=True,
+            v="center",
+        )
+        p.fmt("A49:H49", fill=HEADER, font={"bold": True, "color": "FFFFFF"})
+        p.fmt("B50:B54", fill=INPUT, numfmt="@")
+        p.unlocked.append("B50:B54")
+        p.fmt("C50:E54", fill=GUIDE)
+        p.fmt("F50:H54", fill=EXAMPLE)
+        p.borders("A49:H54")
+        for i, (label, _, hint) in enumerate(PERSONAL):
+            r = i + 50
+            rule: dict[str, Any] = {"type": "textLength", "operator": "lessThanOrEqual", "f1": 250}
+            if label == "Birth date *":
+                p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
+                rule = DATE_RULE
+            elif label == "Citizenship *":
+                rule = {"type": "list", "f1": self.add_list(self.countries)}
+            p.validate(f"B{r}", rule, hint)
+        p.put("A56", [["Reference date *"]])
+        p.merge("C56:H57")
+        p.put("C56", [["Use the application deadline. All ongoing durations stop on this date."]])
+        p.fmt("C56:H57", fill=GUIDE, wrap=True)
+        p.fmt("B56", fill=INPUT, numfmt="yyyy-mm-dd")
+        p.unlocked.append("B56")
+        p.validate("B56", DATE_RULE)
+        p.merge("A59:H60")
+        missing = "+".join(f'IF(B{r}="",1,0)' for r in range(50, 55))
+        p.put("A59", [[f'=IF({missing}>0,"Complete all required personal fields.","")']])
+        p.fmt("A59:H60", wrap=True)
+        p.conditional.append(("A59:H60", 'A59<>""', False))
 
     def degrees_and_exams(self) -> None:
         sh = self.sheets
-        evidence = EVIDENCE
         heading(
             sh["Degrees"],
             "Degrees",
-            "Select a degree cluster using the Degree class legend. A listed official code "
+            "Select a degree type using Legend - Degree types. A listed official code "
             "determines the cluster; otherwise choose the closest description. * = required.",
         )
         self.declare(sh["Degrees"])
@@ -622,8 +605,6 @@ class Builder:
                 ["Bachelor / first cycle", "Master / second cycle", "Doctorate", "Other"],
             ),
             text("Institution", "Example University", "Official awarding institution.", True),
-            self.country("Institution country"),
-            text("Programme student ID", "00012345", "Your matriculation / programme number."),
             date("Enrolment date", "2021-09-01", "Start of this programme.", True),
             choice(
                 "Status",
@@ -638,46 +619,33 @@ class Builder:
             calc(
                 "Actual duration (months)",
                 lambda r, *_: (
-                    f'=IF(OR(G{r}="",H{r}<>"Graduated",I{r}="",I{r}<G{r}),"",ROUND((I{r}-G{r})/30.4375,1))'
+                    f'=IF(OR(E{r}="",F{r}<>"Graduated",G{r}="",G{r}<E{r}),"",ROUND((G{r}-E{r})/30.4375,1))'
                 ),
                 "Completed only; elapsed days / 30.4375.",
             ),
             choice(
-                "Main admission degree?", YES, "Yes", "Select Yes for exactly one degree.", True
-            ),
-            choice(
-                "Degree cluster",
+                "Degree type",
                 *self.clusters("degree_classes"),
-                "See Degree class legend: use the cluster matching your official code, or the closest description if unlabelled.",
-                True,
-            ),
-            choice(
-                "Credit system",
-                ["ECTS", "Local credits", "Other"],
-                "ECTS",
-                "Do not invent conversions.",
+                "See Legend - Degree types: use the cluster matching your official code, or the closest description if unlabelled.",
                 True,
             ),
             num("Hours per credit", 25, "Documented student workload, not contact hours only."),
-            num("Programme credits", 180, "Original credit system.", True),
-            num("Credits acquired", 180, "Passed / recognised credits only.", True),
-            num("Programme ECTS", 180, "Only if documented; blank if unavailable."),
-            num("ECTS acquired", 180, "Only if documented; blank if unavailable."),
-            num("Final mark / GPA", 105, "Awarded degree result; blank until awarded."),
+            num("Total credits in the programme", 180, "Original credit system.", True),
             num(
-                "Final scale minimum", 0, "Lowest possible final result, including failing values."
+                "Total credits acquired by the candidate",
+                180,
+                "Passed / recognised credits only.",
+                True,
             ),
-            num("Final pass threshold", 66, "Minimum final result needed to pass."),
-            num("Final scale maximum", 110, "Highest possible numeric final result."),
-            choice("Final scale direction", scale_dir),
-            choice("Final honours", honours, "No"),
-            num("Weighted exam average", 27.5, "Use original exam scale; do not convert."),
+            num(
+                "Cumulative Grade Point Average (GPA)",
+                27.5,
+                "Entire programme: average course grades weighted by credits. Exclude the thesis discussion final mark; in Italy report the base di laurea in 30esimi.",
+            ),
             num("Exam scale minimum", 0),
             num("Exam pass threshold", 18),
             num("Exam scale maximum", 30),
             choice("Exam scale direction", scale_dir),
-            num("Remaining exams", 0, "Whole number; 0 if none.", True),
-            *evidence(),
             other_details(),
         ]
         self.checked_table(
@@ -697,16 +665,10 @@ class Builder:
                     f'IF(AND({v("Graduation date")}<>"",{v("Graduation date")}<{v("Enrolment date")}),"Graduation before enrolment; ","")'
                 ),
                 lambda r, m, v: (
-                    f'IF({v("Credits acquired")}>{v("Programme credits")},"Acquired credits exceed total; ","")'
+                    f'IF({v("Total credits acquired by the candidate")}>{v("Total credits in the programme")},"Acquired credits exceed total; ","")'
                 ),
                 lambda r, m, v: (
-                    f'IF(AND({v("Credit system")}<>"ECTS",{v("Hours per credit")}=""),"Add documented hours per credit or explain unavailable in Other details; ","")'
-                ),
-                lambda r, m, v: (
-                    f'IF(AND({v("Final mark / GPA")}<>"",OR({v("Final scale minimum")}="",{v("Final pass threshold")}="",{v("Final scale maximum")}="")),"Complete final grading scale; ","")'
-                ),
-                lambda r, m, v: (
-                    f'IF(AND({v("Final mark / GPA")}<>"",OR({v("Final mark / GPA")}<{v("Final scale minimum")},{v("Final mark / GPA")}>{v("Final scale maximum")})),"Final grade outside range; ","")'
+                    f'IF({v("Hours per credit")}="","Add documented hours per credit or explain unavailable in Other details; ","")'
                 ),
             ],
         )
@@ -714,7 +676,7 @@ class Builder:
             "Degree ID", [], "D001", "Select an automatically generated degree ID.", True
         )
         degree_ids["ref"] = "DegreeIDs"
-        lookup = "Degrees!$A$10:$AI$17"
+        lookup = "Degrees!$A$10:$T$17"
         exam = [
             id_column("EX"),
             text("Exam title", "Algorithms", "One row per attempt; copy transcript exactly.", True),
@@ -729,52 +691,46 @@ class Builder:
             date(
                 "Result date", "2024-06-20", "Exam / attempt date, including failed attempts.", True
             ),
-            num(
-                "Original credits", 6, "Credits for this course, in the degree credit system.", True
-            ),
-            calc(
-                "Credit system",
-                lambda r, *_: (
-                    f'=IF(C{r}="","",IFERROR(VLOOKUP(C{r},{lookup},15,FALSE),"Unknown degree"))'
-                ),
-            ),
+            num("Credits", 6, "Credits for this course, in the degree credit system.", True),
             calc(
                 "Hours per credit",
                 lambda r, *_: (
-                    f'=IF(C{r}="","",IFERROR(IF(VLOOKUP(C{r},{lookup},16,FALSE)=0,"",VLOOKUP(C{r},{lookup},16,FALSE)),""))'
+                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",VLOOKUP(C{r},{lookup},12,FALSE)),""))'
                 ),
             ),
-            num("Documented ECTS", 6, "No self-invented conversion."),
             choice(
-                "Grading type",
-                ["Numeric", "Pass/fail", "Other"],
-                "Numeric",
-                "Use Pass/fail if no numeric mark.",
+                "Grading system",
+                GRADING_SYSTEMS,
+                GRADING_SYSTEMS[0],
+                "Numeric grades require minimum, maximum and pass threshold. Non-numeric systems: leave these bounds blank.",
                 True,
             ),
-            num("Mark", 28, "Blank for pass/fail grading."),
+            text(
+                "Grade",
+                28,
+                "Numeric: enter a number within the scale. Pass/fail: Pass or Fail. Attendance only: Attended or Not attended. Letter grade / Other: enter the original grade.",
+                True,
+            ),
             num("Scale minimum", 0),
             num("Pass threshold", 18),
             num("Scale maximum", 30),
-            choice("Scale direction", scale_dir),
             choice("Honours", honours, "No"),
             choice(
-                "Exam cluster",
+                "Exam type",
                 *self.clusters("exam_sectors"),
-                "See Exam sector legend: use the cluster matching your official SSD, or the closest description if unlabelled.",
+                "See Legend - Exam types: use the cluster matching your official SSD, or the closest description if unlabelled.",
                 True,
             ),
-            *evidence(),
             other_details(),
         ]
         heading(
             sh["Exams"],
             "Exams",
-            "Select a Degree ID from Degrees. Select an exam cluster using the Exam sector "
-            "legend: match a stated SSD, otherwise choose the closest description.",
+            "Select a Degree ID from Degrees. Select an exam type using Legend - Exam types: "
+            "match a stated SSD, otherwise choose the closest description.",
         )
         self.declare(sh["Exams"])
-        self.checked_table(
+        exam_meta = self.checked_table(
             "Exams",
             "Exams",
             exam,
@@ -784,14 +740,43 @@ class Builder:
                 lambda r, m, v: (
                     f'IF(COUNTIF(Degrees!$A$10:$A$17,{v("Degree ID")})<>1,"Unknown degree ID; ","")'
                 ),
-                lambda r, m, v: (
-                    f'IF(AND({v("Grading type")}="Numeric",OR({v("Mark")}="",{v("Scale minimum")}="",{v("Pass threshold")}="",{v("Scale maximum")}="")),"Complete numeric mark and scale; ","")'
-                ),
-                lambda r, m, v: (
-                    f'IF(AND({v("Mark")}<>"",OR({v("Mark")}<{v("Scale minimum")},{v("Mark")}>{v("Scale maximum")})),"Mark outside range; ","")'
-                ),
+                lambda r, m, v: self.grading_check(v),
             ],
         )
+
+        for field in ("Grade", "Scale minimum", "Pass threshold", "Scale maximum"):
+            c = exam_meta["map"][field]
+            check_col = exam_meta["map"]["Check"]
+            message = "Grade" if field == "Grade" else "scale"
+            sh["Exams"].conditional.append(
+                (f"{c}10:{c}209", f'ISNUMBER(SEARCH("{message}",${check_col}10))', False)
+            )
+
+    @staticmethod
+    def grading_check(v: Callable[[str], str]) -> str:
+        system, grade = v("Grading system"), v("Grade")
+        low, threshold, high = (v(h) for h in ("Scale minimum", "Pass threshold", "Scale maximum"))
+        numeric = f'OR({system}="{GRADING_SYSTEMS[0]}",{system}="{GRADING_SYSTEMS[1]}")'
+        complete = f'AND(ISNUMBER({low}),ISNUMBER({threshold}),ISNUMBER({high}),{low}<>"",{threshold}<>"",{high}<>"")'
+        terms = [
+            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"Invalid numeric scale; ",""),"Complete numeric scale; "),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"Clear non-numeric scale; ",""))',
+            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"Grade outside range; ",""),""),"Grade must be numeric; "),"")',
+            f'IF(AND({system}="Pass/fail",{grade}<>"",{grade}<>"Pass",{grade}<>"Fail"),"Grade must be Pass or Fail; ","")',
+            f'IF(AND({system}="Attendance only",{grade}<>"",{grade}<>"Attended",{grade}<>"Not attended"),"Grade must be Attended or Not attended; ","")',
+            f'IF(AND({system}="Letter grade",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"Grade must be a letter grade; ","")',
+            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{GRADING_SYSTEMS[0]}",OR(AND({v("Result")}="Passed",{grade}<{threshold}),AND({v("Result")}="Failed",{grade}>={threshold}))),AND({system}="{GRADING_SYSTEMS[1]}",OR(AND({v("Result")}="Passed",{grade}>{threshold}),AND({v("Result")}="Failed",{grade}<={threshold})))),"Grade conflicts with Result; ",""),"")',
+            f'IF(AND({system}="Pass/fail",OR(AND({grade}="Pass",{v("Result")}="Failed"),AND({grade}="Fail",{v("Result")}="Passed"))),"Grade conflicts with Result; ","")',
+        ]
+        return "&".join(terms)
+
+    @staticmethod
+    def score_scale_check(v: Callable[[str], str]) -> str:
+        scale = v("Score scale")
+        split = f'FIND(";",{scale})'
+        low = f"VALUE(LEFT({scale},{split}-1))"
+        high = f"VALUE(MID({scale},{split}+1,LEN({scale})))"
+        valid = f'IFERROR(AND(LEN({scale})-LEN(SUBSTITUTE({scale},";",""))=1,LEN(TRIM(LEFT({scale},{split}-1)))>0,LEN(TRIM(MID({scale},{split}+1,LEN({scale}))))>0,{low}<{high}),FALSE)'
+        return f'IF(OR({scale}<>"",{v("Score")}<>""),IF({valid},"","Score scale: enter two increasing numeric bounds separated by ;. "),"")'
 
     def activities(self) -> None:
         sh = self.sheets
@@ -804,7 +789,7 @@ class Builder:
                 f'IF(AND({v("End date")}<>"",{v("End date")}<{v("Start date")}),"End before start; ","")'
             ),
             lambda r, m, v: (
-                f'IF({REFERENCE}="","Set reference date in Personal; ",IF({v("Start date")}>{REFERENCE},"Starts after reference date; ",""))'
+                f'IF({REFERENCE}="","Set reference date in Instructions; ",IF({v("Start date")}>{REFERENCE},"Starts after reference date; ",""))'
             ),
         ]
 
@@ -838,16 +823,6 @@ class Builder:
                 True,
             )
 
-        def link() -> Column:
-            x = choice(
-                "Related activity ID",
-                [],
-                "W001",
-                "Optional: select the same activity recorded elsewhere. Do not count twice.",
-            )
-            x["ref"] = "ActivityIDs"
-            return x
-
         work = [
             id_column("W"),
             text("Position", "Junior data analyst", "Short role title.", True),
@@ -862,17 +837,8 @@ class Builder:
                 "Select the relationship.",
                 True,
             ),
-            choice("Paid?", YES, "Yes", "Separate from activity type.", True),
-            choice(
-                "Schedule",
-                ["Full-time", "Part-time", "Variable", "Other"],
-                "Full-time",
-                "Specify actual hours below.",
-                True,
-            ),
             num("Hours per week", 40, "Average weekly workload.", True),
             relevance(),
-            *EVIDENCE(),
             other_details(),
         ]
         heading(
@@ -945,36 +911,36 @@ class Builder:
                 "Cambridge",
             ),
             text("Issuer", "Cambridge English", "Official certificate / evidence provider."),
-            text("Certificate ID", "ABC00123", "If present."),
             date("Certificate date", "2025-06-01", "Award / test date, if applicable."),
-            date("Certificate expiry", "2027-06-01", "Blank if none is stated."),
-            num("Test score", 175, "Optional original score."),
-            text("Score scale", "80–230", "Original test scale; not a conversion."),
-            *[{**x, "req": False} for x in EVIDENCE()],
+            num("Score", 175, "Optional original score."),
+            text(
+                "Score scale",
+                "80;230",
+                "Two numeric bounds separated by ;, e.g. 80;230. No conversion.",
+            ),
             other_details(),
         ]
-        heading(
-            sh["Language skills"],
-            "Language skills",
-            "One row per language / certificate. Self-assessment does not prove a certified "
-            "level. Evidence is required for a claimed certificate.",
-        )
-        self.declare(sh["Language skills"])
-        self.checked_table(
-            "Language skills",
-            "Languages",
-            languages,
-            10,
-            20,
-            [
-                lambda r, m, v: (
-                    f'IF(AND({v("Evidence route")}<>"Self-assessment only",{v("Evidence route")}<>"Native declaration",OR({v("Evidence filename")}="",{v("Page / section")}="")),"Add evidence reference; ","")'
-                ),
-                lambda r, m, v: (
-                    f'IF(AND({v("Evidence route")}="Language certificate",OR({v("Issuer")}="",{v("Certificate date")}="")),"Add certificate issuer and date; ","")'
-                ),
-            ],
-        )
+        if "Language skills" in sh:
+            heading(
+                sh["Language skills"],
+                "Language skills",
+                "One row per language / certificate. Self-assessment does not prove a certified "
+                "level. Evidence is required for a claimed certificate.",
+            )
+            self.declare(sh["Language skills"])
+            self.checked_table(
+                "Language skills",
+                "Languages",
+                languages,
+                10,
+                20,
+                [
+                    lambda r, m, v: self.score_scale_check(v),
+                    lambda r, m, v: (
+                        f'IF(AND({v("Evidence route")}="Language certificate",OR({v("Issuer")}="",{v("Certificate date")}="")),"Add certificate issuer and date; ","")'
+                    ),
+                ],
+            )
 
         abroad = [
             id_column("AB"),
@@ -996,31 +962,24 @@ class Builder:
                 True,
             ),
             *period(),
-            link(),
             relevance(),
-            *EVIDENCE(),
             other_details(),
         ]
         heading(
-            sh["Internationalization"],
-            "Internationalization",
-            "Home country = country where you spent most of your life (Personal). Exclude stays "
-            "in that country. Link an existing work/training activity instead of claiming it "
-            "twice.",
+            sh["Experiences abroad"],
+            "Experiences abroad",
+            "Report physical stays outside the country where you spent most of your life. "
+            "Do not claim the same activity twice.",
         )
-        self.declare(sh["Internationalization"])
-        home = "'Personal & contacts'!$B$13"
+        self.declare(sh["Experiences abroad"])
         self.checked_table(
-            "Internationalization",
+            "Experiences abroad",
             "Abroad",
             abroad,
             10,
             30,
             [
                 *checks,
-                lambda r, m, v: (
-                    f'IF({home}="","Set home country in Personal; ",IF({v("Host country")}={home},"Exclude home-country experience; ",""))'
-                ),
                 lambda r, m, v: (
                     f'IF({v("Participation")}="Remote","Remote: not a physical stay abroad; ","")'
                 ),
@@ -1065,16 +1024,14 @@ class Builder:
                 "Yes if already part of the academic curriculum.",
                 True,
             ),
-            link(),
             relevance(),
-            *EVIDENCE(),
             other_details(),
         ]
         heading(
             sh["Training"],
             "Training and additional education",
             "Include training beyond your main academic programme. Identify curricular "
-            "activities and link any internship already recorded under Work.",
+            "activities. Do not claim internships already recorded under Work twice.",
         )
         self.declare(sh["Training"])
         self.checked_table("Training", "Training", training, 10, 30, checks)
@@ -1101,9 +1058,7 @@ class Builder:
             self.country("Country"),
             *period(),
             num("Total hours", 120, "Documented estimate; explain basis in relevance."),
-            link(),
             relevance(),
-            *EVIDENCE(),
             other_details(),
         ]
         heading(
@@ -1160,7 +1115,7 @@ class Builder:
                 [
                     (
                         "Home country: the country where you have spent most of your life. If tied, "
-                        "explain in Personal → Other category details. Durations are calendar months "
+                        "use the country with the longest residence. Durations are calendar months "
                         "(days / 30.4375), not awarded points. Overlapping periods and "
                         "self-classifications require committee review."
                     )
@@ -1169,8 +1124,10 @@ class Builder:
         )
         ins.fmt("A34:H35", wrap=True, height=27, font={"size": 10, "color": "475569"})
         ins.put("A37", [["Section", "Declared status", "Rows entered", "Rows with warnings"]])
-        ins.fmt("A37:D37", fill=HEADER, font={"color": "FFFFFF", "bold": True}, height=30)
-        categories = NAMES[2:9]
+        ins.fmt(
+            "A37:D37", fill=HEADER, font={"color": "FFFFFF", "bold": True}, wrap=True, height=42
+        )
+        categories = [t["sheet"] for t in self.tables]
         for i, n in enumerate(categories):
             r = 38 + i
             ts = [t for t in self.tables if t["sheet"] == n]
@@ -1193,7 +1150,8 @@ class Builder:
                     ]
                 ],
             )
-        ins.fmt("A38:D44", font={"name": "Arial", "size": 11}, height=30)
+        last = 37 + len(categories)
+        ins.fmt(f"A38:D{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30)
         ins.widths["A"] = 26
         ins.merge("E37:H37")
         ins.put("E37", [["Section check"]])
@@ -1213,43 +1171,18 @@ class Builder:
                     ]
                 ],
             )
-        ins.fmt("E38:H44", font={"name": "Arial", "size": 11}, wrap=True, height=30)
-        ins.borders("A37:D44")
-        ins.borders("E37:H44", outside=True)
-        ins.merge("A46:H47")
-        ins.put(
-            "A46",
-            [
-                [
-                    (
-                        '=IF(COUNTIF(Degrees!M10:M17,"Yes")<>1,'
-                        '"Education: select exactly one main admission degree.",'
-                        '"Main admission degree selected. Check its transcript and grading scales.")'
-                    )
-                ]
-            ],
-        )
-        ins.fmt("A46:H47", wrap=True)
-
-    def activity_ids(self) -> str:
-        s = self.sheets["Lists"]
-        c = col(len(self.lists) + 1)
-        row = 1
-        for n in ("Work experience", "Training", "Other activities"):
-            for r in range(10, 40):
-                s.put(f"{c}{row}", [[f"=IF('{n}'!A{r}=\"\",\"\",'{n}'!A{r})"]])
-                row += 1
-        return f"'Lists'!${c}$1:${c}${row - 1}"
+        ins.fmt(f"E38:H{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30)
+        ins.borders(f"A37:D{last}")
+        ins.borders(f"E37:H{last}", outside=True)
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
-        self.personal()
         self.degrees_and_exams()
         self.activities()
         self.lists_sheet()
         self.instructions()
+        self.personal()
         names = [*self.lists.values(), ("DegreeIDs", "'Degrees'!$A$10:$A$17")]
-        names.append(("ActivityIDs", self.activity_ids()))
         return self.materialise(names)
 
     def materialise(self, names: list[tuple[str, str]]) -> openpyxl.Workbook:
@@ -1265,7 +1198,8 @@ class Builder:
         side = Side(style="thin", color=argb(BORDER))
         for s in self.sheets.values():
             ws = wb.create_sheet(s.name)
-            ws.sheet_properties.tabColor = argb(s.tab)
+            if not s.name.startswith("Legend - "):
+                ws.sheet_properties.tabColor = argb(s.tab)
             unlocked = {rc for ref in s.unlocked for rc in cells(ref)}
             for (r, c), st in s.styles.items():
                 cell = ws.cell(r, c, s.values.get((r, c)))
@@ -1380,18 +1314,6 @@ def id_column(prefix: str) -> Column:
     )
 
 
-def EVIDENCE() -> list[Column]:
-    return [
-        text(
-            "Evidence filename",
-            "transcript.pdf",
-            "Exact attachment filename; separate files with ;",
-            True,
-        ),
-        text("Page / section", "2–4", "Locate the supporting passage.", True),
-    ]
-
-
 def other_details() -> Column:
     return text("Other details", "", "Required when any category is Other.")
 
@@ -1400,47 +1322,18 @@ _ABBREV = (
     "Write in full; expand national abbreviations, e.g. MD → Mohammed, even if used on your ID."
 )
 _DATE = "Real date; displayed yyyy-mm-dd."
-_PERMIT = "Required when permit / visa is applicable."
 PERSONAL = [
     ["First name(s) *", "Alex", _ABBREV],
     ["Surname(s) *", "Example", _ABBREV],
     ["Birth date *", "2001-04-15", _DATE],
     ["Birth place *", "Bologna", "City / region / country."],
     ["Citizenship *", "IT — Italy", "Select your main citizenship."],
-    ["Additional citizenships", "", "Country names; separate with ;, or leave blank."],
-    ["Home country *", "IT — Italy", "Country where you have spent most of your life."],
-    ["Residential address *", "12 Example Street", "Street and building number."],
-    ["City *", "Bologna", "Current residence."],
-    ["Postal code *", "00123", "Text; keep leading zeros."],
-    ["Residence country *", "IT — Italy", "Current residence."],
-    ["Phone *", "+39 0123456789", "Include international calling code."],
-    ["Personal email *", "alex@example.invalid", "Email you check regularly."],
-    ["University email", "", "If already assigned."],
-    ["Student / application number", "", "If already assigned; text, not a number."],
-    ["Applicant category *", "EU candidate", "Select the category used in your application."],
-    ["Other category details", "", "Complete if any selected category is Other."],
-    ["ID document type *", "Passport", "Select document type."],
-    ["ID document number *", "AB0012345", "Keep letters and leading zeros."],
-    ["ID issuing country *", "IT — Italy", "Country that issued the document."],
-    ["ID expiry date *", "2030-04-15", _DATE],
-    ["ID evidence filename *", "identity.pdf", "Exact submitted filename."],
-    ["ID page / side *", "1–2", "Include all relevant sides."],
-    ["Permit / visa applicable? *", "No", "If applicable, complete the next three fields."],
-    ["Permit / visa expiry", "", "Leave blank only if not applicable or no expiry is stated."],
-    ["Permit evidence filename", "", _PERMIT],
-    ["Permit page / section", "", _PERMIT],
-    [
-        "Reference date *",
-        "2026-11-20",
-        "Use the application deadline. All ongoing durations stop on this date.",
-    ],
-    ["Accuracy confirmed? *", "Yes", "Confirm that your entries match the submitted evidence."],
 ]
 STEPS = [
     [
         "1",
-        "Start with Personal",
-        "Enter your legal details, home country and the application deadline as Reference date.",
+        "Start with your details",
+        "Enter your personal details below and the application deadline as Reference date.",
     ],
     [
         "2",
@@ -1470,12 +1363,12 @@ STEPS = [
     [
         "7",
         "Attach evidence",
-        "Type the exact submitted filename and page / section for each claim. Submit the actual files separately; a filename alone proves nothing.",
+        "Submit supporting documents separately for every claim.",
     ],
     [
         "8",
         "Link your records",
-        "IDs appear automatically when you enter a title. Select a Degree ID for each exam and Related activity ID for repeated contexts.",
+        "IDs appear automatically when you enter a title. Select a Degree ID for each exam. Do not claim activities twice.",
     ],
     [
         "9",

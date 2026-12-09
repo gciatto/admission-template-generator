@@ -12,6 +12,7 @@ from math import ceil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+import openpyxl
 import yaml
 
 from tools.build_layout import NAMES, Builder
@@ -60,7 +61,16 @@ def load_config(path):
     programme = config.get("programme")
     keys(
         programme,
-        {"slug", "name", "institution", "academic_year", "url", "deadline", "topics"},
+        {
+            "slug",
+            "name",
+            "institution",
+            "academic_year",
+            "url",
+            "deadline",
+            "topics",
+            "language_skills",
+        },
         "programme",
     )
     for field in ("slug", "name"):
@@ -75,6 +85,10 @@ def load_config(path):
             year is not None and int(year[2]) == (int(year[1]) + 1) % 100,
             "programme.academic_year must look like 2027/28",
         )
+    require(
+        isinstance(programme.get("language_skills", False), bool),
+        "programme.language_skills must be a boolean",
+    )
     topics = programme.get("topics")
     require(isinstance(topics, list) and bool(topics), "programme.topics must be a non-empty list")
     for topic in topics:
@@ -111,7 +125,11 @@ def load_config(path):
     colors = config.get("colors", {})
     keys(colors, {"palette", "tabs"}, "colors")
     keys(colors.get("palette", {}), set(PALETTE), "colors.palette")
-    keys(colors.get("tabs", {}), set(NAMES), "colors.tabs")
+    keys(
+        colors.get("tabs", {}),
+        set(NAMES) - {"Legend - Degree types", "Legend - Exam types"},
+        "colors.tabs",
+    )
     for section in colors.values():
         for name, color in section.items():
             require(
@@ -174,8 +192,8 @@ def build(config_path, output_dir):
     )
     instructions["A3"].data_type = "s"
     if "deadline" in programme:
-        workbook["Personal & contacts"]["B34"] = programme["deadline"]
-        workbook["Personal & contacts"]["B34"].number_format = "yyyy-mm-dd"
+        workbook["Instructions"]["B56"] = programme["deadline"]
+        workbook["Instructions"]["B56"].number_format = "yyyy-mm-dd"
     topics = ", ".join(programme["topics"])
     for sheet in workbook:
         for row in sheet:
@@ -193,7 +211,7 @@ def build(config_path, output_dir):
             "Work experience",
             "Training",
             "Other activities",
-            "Internationalization",
+            "Experiences abroad",
         }:
             for cell in sheet[8]:
                 if isinstance(cell.value, str):
@@ -250,13 +268,16 @@ def convert_ods(xlsx, executable=None):
         )
         result = Path(staging) / xlsx.with_suffix(".ods").name
         require(result.exists(), "LibreOffice returned without producing an ODS file")
-        verify_ods(result)
+        source = openpyxl.load_workbook(xlsx, read_only=True)
+        expected_sheets = source.sheetnames
+        source.close()
+        verify_ods(result, expected_sheets)
         target = xlsx.with_suffix(".ods")
         result.replace(target)
         return target
 
 
-def verify_ods(path):
+def verify_ods(path, expected_sheets=None):
     ns = {"table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0"}
     with zipfile.ZipFile(path) as archive:
         require(
@@ -265,7 +286,10 @@ def verify_ods(path):
         )
         root = ET.fromstring(archive.read("content.xml"))
     tables = root.findall(".//table:table", ns)
-    require(len(tables) == 12, "ODS lost worksheets")
+    actual_sheets = [t.get(f"{{{ns['table']}}}name") for t in tables]
+    if expected_sheets is None:
+        expected_sheets = [n for n in NAMES if n != "Language skills" or n in actual_sheets]
+    require(actual_sheets == expected_sheets, "ODS lost worksheets")
     protected = f"{{{ns['table']}}}protected"
     require(all(t.get(protected) == "true" for t in tables), "ODS lost sheet protection")
     require(bool(root.findall(".//table:content-validation", ns)), "ODS lost input validation")

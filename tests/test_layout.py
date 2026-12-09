@@ -20,38 +20,7 @@ class LayoutTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
-    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
-    def test_formulas_recalculate_as_designed(self):
-        # Port of the original builder's self-checks, evaluated by LibreOffice.
-        layout = build(CONFIG, self.root / "layout")
-
-        def scenario(name, override):
-            wb = openpyxl.load_workbook(layout)
-            deg, ex, work = wb["Degrees"], wb["Exams"], wb["Work experience"]
-            d, e = headers(deg), headers(ex)
-            deg["B10"], deg["H10"] = "Test degree", "Graduated"
-            deg["G10"], deg["I10"] = datetime(2021, 9, 1), datetime(2024, 9, 1)
-            deg[d["Degree cluster"] + "10"] = "Computing & information engineering"
-            deg[d["Credit system"] + "10"], deg[d["Hours per credit"] + "10"] = "Local credits", 25
-            deg[d["Final scale minimum"] + "10"], deg[d["Final scale maximum"] + "10"] = 0, 110
-            deg["B11"], deg["B12"] = "Second degree", "Third degree"
-            ex["B10"], ex["C10"] = "Test exam", "D001"
-            ex[e["Exam cluster"] + "10"] = "Computer science"
-            ex[e["Scale minimum"] + "10"], ex[e["Scale maximum"] + "10"] = 0, 30
-            ex["B11"] = "Second exam"
-            wb["Personal & contacts"]["B34"] = datetime(2026, 11, 20)
-            work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
-            work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
-            if override:
-                deg[d["Final scale maximum"] + "11"] = 100
-                ex["C11"] = "D002"
-                work["G10"], work["H10"] = None, "Yes"
-            path = self.root / f"{name}.xlsx"
-            wb.save(path)
-            return path, d, e
-
-        base, d, e = scenario("base", override=False)
-        changed, _, _ = scenario("changed", override=True)
+    def recalculate(self, *paths):
         out = self.root / "out"
         subprocess.run(
             [
@@ -62,33 +31,174 @@ class LayoutTests(unittest.TestCase):
                 "xlsx",
                 "--outdir",
                 str(out),
-                str(base),
-                str(changed),
+                *(str(path) for path in paths),
             ],
             check=True,
             capture_output=True,
             timeout=300,
         )
+        return out
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_grading_systems_and_score_scale_recalculate(self):
+        config = CONFIG.with_name("computer-science-engineering-ies.yml")
+        path = build(config, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        exams, languages, degrees = (wb[n] for n in ("Exams", "Language skills", "Degrees"))
+        e, l, d = headers(exams), headers(languages), headers(degrees)
+        degrees["B10"], degrees["B11"], degrees["B12"] = "Test degree", "Zero hours", "No hours"
+        degrees[d["Hours per credit"] + "10"] = 25
+        degrees[d["Hours per credit"] + "11"] = 0
+        degrees[d["Hours per credit"] + "12"] = None
+        cases = [
+            ("Numeric (higher is better)", 28, 0, 18, 30, "Passed", ""),
+            ("Numeric (lower is better)", 2, 1, 4, 5, "Passed", ""),
+            ("Numeric (higher is better)", 31, 0, 18, 30, "Passed", "Grade outside range"),
+            ("Numeric (higher is better)", "A", 0, 18, 30, "Passed", "Grade must be numeric"),
+            ("Numeric (higher is better)", 28, 30, 18, 0, "Passed", "Invalid numeric scale"),
+            ("Numeric (higher is better)", 28, 0, 31, 30, "Passed", "Invalid numeric scale"),
+            ("Numeric (higher is better)", 28, None, 18, 30, "Passed", "Complete numeric scale"),
+            ("Numeric (higher is better)", 17, 0, 18, 30, "Passed", "Grade conflicts with Result"),
+            ("Numeric (lower is better)", 5, 1, 4, 5, "Passed", "Grade conflicts with Result"),
+            ("Pass/fail", "Pass", None, None, None, "Passed", ""),
+            ("Pass/fail", 1, None, None, None, "Passed", "Grade must be Pass or Fail"),
+            ("Pass/fail", "Pass", 0, 1, 1, "Passed", "Clear non-numeric scale"),
+            ("Pass/fail", "Fail", None, None, None, "Passed", "Grade conflicts with Result"),
+            ("Letter grade", "A+", None, None, None, "Passed", ""),
+            ("Letter grade", "28", None, None, None, "Passed", "Grade must be a letter grade"),
+            ("Attendance only", "Attended", None, None, None, "Passed", ""),
+            ("Attendance only", "A", None, None, None, "Passed", "Grade must be Attended"),
+            ("Other", "Distinction", None, None, None, "Passed", ""),
+            ("Numeric (higher is better)", 0, -10, 0, 10, "Passed", ""),
+            ("Numeric (higher is better)", 30, 0, 18, 30, "Passed", ""),
+            ("Numeric (lower is better)", 4, 1, 4, 5, "Passed", ""),
+            ("Numeric (higher is better)", 28, "zero", 18, 30, "Passed", "Complete numeric scale"),
+        ]
+        for r, (system, grade, low, threshold, high, result, _) in enumerate(cases, 10):
+            values = {
+                "Exam title": "Test exam",
+                "Degree ID": "D001",
+                "Result": result,
+                "Result date": datetime(2026, 1, 1),
+                "Credits": 6,
+                "Grading system": system,
+                "Grade": grade,
+                "Scale minimum": low,
+                "Pass threshold": threshold,
+                "Scale maximum": high,
+                "Exam type": "Computer science",
+                "Other details": "Test classification",
+            }
+            for h, value in values.items():
+                exams[f"{e[h]}{r}"] = value
+        scale_cases = [
+            ("0;9", 0, False),
+            ("80;230", 175, False),
+            ("0–9", 5, True),
+            ("a;b", 5, True),
+            ("9;0", 5, True),
+            ("0;9;10", 5, True),
+            (";9", 5, True),
+            ("", 5, True),
+            ("", None, False),
+            ("0;0", 0, True),
+            ("-10;10", 0, False),
+        ]
+        for r, (scale, score, _) in enumerate(scale_cases, 10):
+            for h, value in {
+                "Language": "English",
+                "Native?": "No",
+                "Certified CEFR": "B2",
+                "Speaking self-assessment": "B2",
+                "Reading self-assessment": "B2",
+                "Writing self-assessment": "B2",
+                "Listening self-assessment": "B2",
+                "Evidence route": "Self-assessment only",
+                "Score": score,
+                "Score scale": scale,
+            }.items():
+                languages[f"{l[h]}{r}"] = value
+        exams["B40"], exams["C40"] = "Zero lookup", "D002"
+        exams["B41"], exams["C41"] = "Blank lookup", "D003"
+        exams["B42"], exams["C42"] = "Unknown lookup", "D999"
+        wb.save(path)
+        result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
+        for r, case in enumerate(cases, 10):
+            with self.subTest(case=case):
+                actual = result["Exams"][f"{e['Check']}{r}"].value or ""
+                if case[-1]:
+                    self.assertIn(case[-1], actual)
+                else:
+                    self.assertEqual(actual, "")
+        for r, (scale, _, invalid) in enumerate(scale_cases, 10):
+            with self.subTest(scale=scale):
+                actual = result["Language skills"][f"{l['Check']}{r}"].value or ""
+                self.assertEqual("Score scale:" in actual, invalid)
+        self.assertEqual(result["Exams"][f"{e['Hours per credit']}40"].value, 0)
+        self.assertIn(result["Exams"][f"{e['Hours per credit']}41"].value, (None, ""))
+        self.assertIn("Unknown degree ID", result["Exams"][f"{e['Check']}42"].value)
+        for ws in result:
+            for row in ws:
+                for cell in row:
+                    self.assertNotEqual(
+                        cell.data_type, "e", (ws.title, cell.coordinate, cell.value)
+                    )
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_formulas_recalculate_as_designed(self):
+        # Port of the original builder's self-checks, evaluated by LibreOffice.
+        layout = build(CONFIG, self.root / "layout")
+
+        def scenario(name, override):
+            wb = openpyxl.load_workbook(layout)
+            deg, ex, work = wb["Degrees"], wb["Exams"], wb["Work experience"]
+            d, e = headers(deg), headers(ex)
+            deg["B10"], deg[d["Status"] + "10"] = "Test degree", "Graduated"
+            deg[d["Enrolment date"] + "10"], deg[d["Graduation date"] + "10"] = (
+                datetime(2021, 9, 1),
+                datetime(2024, 9, 1),
+            )
+            deg[d["Degree type"] + "10"] = "Computing & information engineering"
+            deg[d["Hours per credit"] + "10"] = 25
+            deg[d["Exam scale minimum"] + "10"], deg[d["Exam scale maximum"] + "10"] = 0, 110
+            deg["B11"], deg["B12"] = "Second degree", "Third degree"
+            ex["B10"], ex["C10"] = "Test exam", "D001"
+            ex[e["Exam type"] + "10"] = "Computer science"
+            ex[e["Scale minimum"] + "10"], ex[e["Scale maximum"] + "10"] = 0, 30
+            ex["B11"] = "Second exam"
+            wb["Instructions"]["B56"] = datetime(2026, 11, 20)
+            work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
+            work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
+            if override:
+                deg[d["Exam scale maximum"] + "11"] = 100
+                ex["C11"] = "D002"
+                work["G10"], work["H10"] = None, "Yes"
+            path = self.root / f"{name}.xlsx"
+            wb.save(path)
+            return path, d, e
+
+        base, d, e = scenario("base", override=False)
+        changed, _, _ = scenario("changed", override=True)
+        out = self.recalculate(base, changed)
         wb = openpyxl.load_workbook(out / "base.xlsx", data_only=True)
         deg, ex, work = wb["Degrees"], wb["Exams"], wb["Work experience"]
         self.assertEqual(deg["A10"].value, "D001")
         self.assertEqual(ex["A10"].value, "EX001")
-        self.assertAlmostEqual(deg["L10"].value, 36, delta=0.2)
-        self.assertEqual(ex["G10"].value, "Local credits")
-        self.assertEqual(ex["H10"].value, 25)
+        self.assertAlmostEqual(deg[d["Actual duration (months)"] + "10"].value, 36, delta=0.2)
+        self.assertEqual(ex[e["Hours per credit"] + "10"].value, 25)
         self.assertNotIn("Unknown degree", str(ex[e["Check"] + "10"].value))
-        self.assertNotIn("Invalid choice: Degree cluster", str(deg[d["Check"] + "10"].value))
+        self.assertNotIn("Invalid choice: Degree type", str(deg[d["Check"] + "10"].value))
         # Defaults stay blank in unused rows, preserve zero and propagate.
-        self.assertIn(deg[d["Final scale maximum"] + "13"].value, (None, ""))
-        self.assertEqual(deg[d["Final scale minimum"] + "11"].value, 0)
-        self.assertEqual(deg[d["Final scale maximum"] + "12"].value, 110)
+        self.assertIn(deg[d["Exam scale maximum"] + "13"].value, (None, ""))
+        self.assertEqual(deg[d["Exam scale minimum"] + "11"].value, 0)
+        self.assertEqual(deg[d["Exam scale maximum"] + "12"].value, 110)
         self.assertEqual(ex["C11"].value, "D001")
         self.assertEqual(ex[e["Scale maximum"] + "11"].value, 30)
         self.assertAlmostEqual(work["I10"].value, 3, delta=0.1)
 
         wb = openpyxl.load_workbook(out / "changed.xlsx", data_only=True)
         deg, ex, work = wb["Degrees"], wb["Exams"], wb["Work experience"]
-        self.assertEqual(deg[d["Final scale maximum"] + "12"].value, 100)  # override propagates
+        self.assertEqual(deg[d["Exam scale maximum"] + "12"].value, 100)  # override propagates
         self.assertIn(ex[e["Scale maximum"] + "11"].value, (None, ""))  # degree change resets
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
