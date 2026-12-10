@@ -91,7 +91,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 
 A hidden, protected **Lists** sheet supports dropdowns. Yellow inputs are editable;
 IDs, lookups, durations and checks are locked. Carried-forward defaults remain
-editable, and exam grading defaults reset when the Degree ID changes. Protection
+editable, and exam grading defaults come from the linked degree. Protection
 prevents accidental edits; it does not encrypt applicant data or verify claims.
 
 ![First columns of the blank Exams sheet: pink examples, blue guidance, yellow inputs and grey calculated IDs.](docs/images/exams-preview.png)

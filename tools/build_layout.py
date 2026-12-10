@@ -70,6 +70,7 @@ DATE_RULE = {
     "f2": "DATE(2100,12,31)",
 }
 YES = ["Yes", "No"]
+MONTH_ONLY = "Day unknown: use the 1st of the month and say so in Other details."
 LEVEL = ["A1", "A2", "B1", "B2", "C1", "C2", "Not assessed", "Other"]
 REFERENCE = "'Instructions'!$B$56"
 FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
@@ -80,13 +81,20 @@ REPEATED_FIELDS = {
         "Exam scale minimum",
         "Exam pass threshold",
         "Exam scale maximum",
-        "Exam scale direction",
+        "Exam grading system",
     ],
     "Exams": ["Degree ID", "Grading system", "Scale minimum", "Pass threshold", "Scale maximum"],
     "Work experience": ["Country"],
     "Experiences abroad": ["Host country"],
     "Training": ["Country"],
     "Other activities": ["Country"],
+}
+# Exam grading inputs default to the linked degree's settings when the Degree ID changes.
+DEGREE_DEFAULTS = {
+    "Grading system": "Exam grading system",
+    "Scale minimum": "Exam scale minimum",
+    "Pass threshold": "Exam pass threshold",
+    "Scale maximum": "Exam scale maximum",
 }
 
 
@@ -288,7 +296,11 @@ class Builder:
 
     def country(self, h: str) -> Column:
         return choice(
-            h, self.countries, "IT — Italy", "Select country; use Other details if absent.", True
+            h,
+            self.countries,
+            "IT — Italy",
+            "Online or remote: the country where you were based. Not listed: Other.",
+            True,
         )
 
     def table(self, sheet: str, name: str, cols: list[Column], start: int, count: int) -> dict:
@@ -356,7 +368,7 @@ class Builder:
                 s.validate(rng, {"type": "list", "f1": self.list_ref(x)}, x["hint"])
             elif x["type"] == "date":
                 s.fmt(rng, numfmt="yyyy-mm-dd")
-                s.validate(rng, DATE_RULE, "Enter a real Excel date. Display: yyyy-mm-dd.")
+                s.validate(rng, DATE_RULE, f"{x['hint']} Shown as yyyy-mm-dd.".strip())
             elif x["type"] == "decimal":
                 s.fmt(rng, numfmt="0.##")
                 low = re.search(
@@ -370,18 +382,31 @@ class Builder:
                         "f1": -1000000 if low else 0,
                         "f2": 1000000,
                     },
+                    x["hint"],
                 )
             else:
                 s.fmt(rng, numfmt="General" if h == "Grade" else "@")
                 limit = 300 if "relevant" in h else 250
-                s.validate(rng, {"type": "textLength", "operator": "lessThanOrEqual", "f1": limit})
+                s.validate(
+                    rng,
+                    {"type": "textLength", "operator": "lessThanOrEqual", "f1": limit},
+                    x["hint"],
+                )
             if h in REPEATED_FIELDS.get(sheet, []):
-                # Different degrees may have different grading systems: ask again after a
-                # Degree ID change.
-                for r in range(start + 1, end + 1):
+                inherit = DEGREE_DEFAULTS.get(h) if sheet == "Exams" else None
+                for r in range(start if inherit else start + 1, end + 1):
                     prev = f"{c}{r - 1}"
-                    changed = f"$C{r}<>$C{r - 1}," if sheet == "Exams" and h != "Degree ID" else ""
-                    s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",{changed}{prev}=""),"",{prev})']])
+                    if not inherit:
+                        s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",{prev}=""),"",{prev})']])
+                        continue
+                    # Same degree as the row above: copy it; otherwise load the degree's value.
+                    deg = next(t for t in self.tables if t["sheet"] == "Degrees")
+                    d = deg["map"][inherit]
+                    src = f"INDEX(Degrees!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
+                    linked = f'IFERROR(IF({src}="","",{src}),"")'
+                    if r > start:
+                        linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""),{prev},{linked})'
+                    s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
         s.borders(f"A{header}:{last}{end}")
         if "Check" in m:
             c = m["Check"]
@@ -394,7 +419,8 @@ class Builder:
                 s.widths[c] = 38
             elif x["h"].startswith("Total credits") or x["h"] == "Grading system":
                 s.widths[c] = 30
-            hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 1.05))
+            # Word wrapping wastes space: assume fewer characters per line than the width.
+            hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 0.85))
             s.heights[start - 2] = max(s.heights[start - 2], hint_lines * 12 + 6)
         s.freeze = 9
         return meta
@@ -464,7 +490,7 @@ class Builder:
         s.unlocked.append("B5")
         s.validate("B5", {"type": "list", "f1": self.add_list(["Not started", "Provided", "None"])})
         s.merge("C5:H5")
-        s.put("C5", [["Choose Provided if entering rows; otherwise choose None."]])
+        s.put("C5", [["Provided = you entered rows below. None = nothing to declare here."]])
         s.fmt("C5:H5", fill=GUIDE)
 
     def legends(self) -> None:
@@ -476,8 +502,9 @@ class Builder:
             heading(
                 s,
                 sheet.replace("Legend - ", "[Legend] ") + " — read only",
-                "If your document states a listed code, select its cluster. Otherwise select "
-                "the closest cluster from these descriptions. Use Other only if no cluster fits.",
+                "Find the code from your transcript in column B and select that row's cluster. "
+                "Code not listed or no code: choose the closest description. Several codes: the "
+                "one with most credits. Use Other only if nothing fits.",
                 "E",
             )
             grouped = [
@@ -586,36 +613,48 @@ class Builder:
         heading(
             sh["Degrees"],
             "Degrees",
-            "Select a degree type using Legend - Degree types. A listed official code "
-            "determines the cluster; otherwise choose the closest description. * = required.",
+            "One row per degree, including one still in progress. Degree type: see Legend - "
+            "Degree types. Exam columns describe how this degree grades exams; new exam rows "
+            "copy them. * = required.",
         )
         self.declare(sh["Degrees"])
-        scale_dir = ["Higher is better", "Lower is better", "Not numeric", "Other"]
         honours = ["Yes", "No", "Not applicable"]
         deg = [
             id_column("D"),
             text(
                 "Degree title",
                 "BSc Computer Science",
-                "Official title; add English translation if useful.",
+                "Official title as on your certificate; add an English translation if useful.",
                 True,
             ),
             choice(
                 "Qualification level",
                 ["Bachelor / first cycle", "Master / second cycle", "Doctorate", "Other"],
+                hint="Italy: laurea = Bachelor; laurea magistrale (also single-cycle) = Master.",
             ),
             text("Institution", "Example University", "Official awarding institution.", True),
-            date("Enrolment date", "2021-09-01", "Start of this programme.", True),
+            date(
+                "Enrolment date",
+                "2021-09-01",
+                "First enrolment in this programme. " + MONTH_ONLY,
+                True,
+            ),
             choice(
                 "Status",
                 ["Graduated", "Graduating"],
                 "Graduated",
-                "Graduating = not yet awarded.",
+                "Graduated = degree awarded. Graduating = still studying.",
                 True,
             ),
-            date("Graduation date", "2024-07-15", "Required only for Graduated."),
-            date("Expected graduation", "2027-07-15", "Required only for Graduating."),
-            num("Formal duration (months)", 36, "Official full-time programme length.", True),
+            date("Graduation date", "2024-07-15", "Award date. Graduated only."),
+            date("Expected graduation", "2027-07-15", "Your best estimate. Graduating only."),
+            num(
+                "Formal duration (months)",
+                36,
+                "Official full-time length, not your own time. Italy: laurea 36, magistrale 24, "
+                "single-cycle 60.",
+                True,
+            ),
             calc(
                 "Actual duration (months)",
                 lambda r, *_: (
@@ -626,26 +665,44 @@ class Builder:
             choice(
                 "Degree type",
                 *self.clusters("degree_classes"),
-                "See Legend - Degree types: use the cluster matching your official code, or the closest description if unlabelled.",
+                "See Legend - Degree types: cluster of the class on your certificate (e.g. L-31). "
+                "No class stated: closest description.",
                 True,
             ),
-            num("Hours per credit", 25, "Documented student workload, not contact hours only."),
-            num("Total credits in the programme", 180, "Original credit system.", True),
+            num(
+                "Hours per credit",
+                25,
+                "Total study workload per credit. Not stated? Italy (CFU) and ECTS: 25.",
+            ),
+            num(
+                "Total credits in the programme",
+                180,
+                "Credits needed to graduate, in this degree's own system. Italy: laurea 180, "
+                "magistrale 120. No credits (e.g. PhD): leave blank, explain in Other details.",
+                True,
+            ),
             num(
                 "Total credits acquired by the candidate",
                 180,
-                "Passed / recognised credits only.",
+                "Passed or recognised credits so far, including the final exam / thesis if done.",
                 True,
             ),
             num(
                 "Cumulative Grade Point Average (GPA)",
                 27.5,
-                "Entire programme: average course grades weighted by credits. Exclude the thesis discussion final mark; in Italy report the base di laurea in 30esimi.",
+                "Credit-weighted average of numeric exam grades over the whole programme, so far "
+                "if graduating. Exclude pass/fail activities and the thesis final mark. Italy: "
+                "base di laurea in 30esimi.",
             ),
-            num("Exam scale minimum", 0),
-            num("Exam pass threshold", 18),
-            num("Exam scale maximum", 30),
-            choice("Exam scale direction", scale_dir),
+            num("Exam scale minimum", 0, "Lowest possible exam grade. Italy: 0."),
+            num("Exam pass threshold", 18, "Lowest passing grade. Italy: 18."),
+            num("Exam scale maximum", 30, "Highest grade, without honours. Italy: 30."),
+            choice(
+                "Exam grading system",
+                GRADING_SYSTEMS,
+                GRADING_SYSTEMS[0],
+                "How most exams of this degree are graded. Italy: Numeric (higher is better).",
+            ),
             other_details(),
         ]
         self.checked_table(
@@ -668,57 +725,68 @@ class Builder:
                     f'IF({v("Total credits acquired by the candidate")}>{v("Total credits in the programme")},"Acquired credits exceed total; ","")'
                 ),
                 lambda r, m, v: (
-                    f'IF({v("Hours per credit")}="","Add documented hours per credit or explain unavailable in Other details; ","")'
+                    f'IF(AND({v("Hours per credit")}="",{v("Other details")}=""),"Add hours per credit or explain in Other details; ","")'
                 ),
             ],
         )
         degree_ids = choice(
-            "Degree ID", [], "D001", "Select an automatically generated degree ID.", True
+            "Degree ID",
+            [],
+            "D001",
+            "ID from the Degrees sheet (D001 = first degree). Loads that degree's grading.",
+            True,
         )
         degree_ids["ref"] = "DegreeIDs"
         lookup = "Degrees!$A$10:$T$17"
         exam = [
             id_column("EX"),
-            text("Exam title", "Algorithms", "One row per attempt; copy transcript exactly.", True),
+            text(
+                "Exam title",
+                "Algorithms",
+                "As on the transcript. Integrated course with one grade: one row.",
+                True,
+            ),
             degree_ids,
             choice(
                 "Result",
                 ["Passed", "Failed"],
                 "Passed",
-                "Record every attempt shown on the transcript.",
+                "Every attempt with a result, failed ones too. Skip courses not yet taken.",
                 True,
             ),
-            date(
-                "Result date", "2024-06-20", "Exam / attempt date, including failed attempts.", True
-            ),
-            num("Credits", 6, "Credits for this course, in the degree credit system.", True),
+            date("Result date", "2024-06-20", "Date of this attempt on the transcript.", True),
+            num("Credits", 6, "Course credits in the degree's system (Italy: CFU).", True),
             calc(
                 "Hours per credit",
                 lambda r, *_: (
                     f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",VLOOKUP(C{r},{lookup},12,FALSE)),""))'
                 ),
+                "From the linked degree.",
             ),
             choice(
                 "Grading system",
                 GRADING_SYSTEMS,
                 GRADING_SYSTEMS[0],
-                "Numeric grades require minimum, maximum and pass threshold. Non-numeric systems: leave these bounds blank.",
+                "Copied from the linked degree; change it if this exam differs. Numeric needs "
+                "minimum, pass and maximum; otherwise leave them blank.",
                 True,
             ),
             text(
                 "Grade",
                 28,
-                "Numeric: enter a number within the scale. Pass/fail: Pass or Fail. Attendance only: Attended or Not attended. Letter grade / Other: enter the original grade.",
+                "Numeric: a number within the scale (30 e lode: 30, Honours Yes). Pass/fail: "
+                "Pass or Fail. Attendance only: Attended or Not attended. Otherwise: as written.",
                 True,
             ),
-            num("Scale minimum", 0),
-            num("Pass threshold", 18),
-            num("Scale maximum", 30),
-            choice("Honours", honours, "No"),
+            num("Scale minimum", 0, "Lowest possible grade. Italy: 0."),
+            num("Pass threshold", 18, "Lowest passing grade. Italy: 18."),
+            num("Scale maximum", 30, "Highest grade, without honours. Italy: 30."),
+            choice("Honours", honours, "No", "Yes for lode / cum laude / distinction."),
             choice(
                 "Exam type",
                 *self.clusters("exam_sectors"),
-                "See Legend - Exam types: use the cluster matching your official SSD, or the closest description if unlabelled.",
+                "See Legend - Exam types: cluster of the SSD on your transcript. Several SSDs: "
+                "the one with most credits. None stated: closest description.",
                 True,
             ),
             other_details(),
@@ -726,8 +794,8 @@ class Builder:
         heading(
             sh["Exams"],
             "Exams",
-            "Select a Degree ID from Degrees. Select an exam type using Legend - Exam types: "
-            "match a stated SSD, otherwise choose the closest description.",
+            "One row per exam attempt, failed ones included. Enter Degrees first: each exam "
+            "links to a Degree ID and copies that degree's grading, which you can change.",
         )
         self.declare(sh["Exams"])
         exam_meta = self.checked_table(
@@ -803,8 +871,12 @@ class Builder:
 
         def period() -> list[Column]:
             return [
-                date("Start date", "2024-01-01", "Real date.", True),
-                date("End date", "2024-06-30", "Blank only if ongoing."),
+                date("Start date", "2024-01-01", MONTH_ONLY, True),
+                date(
+                    "End date",
+                    "2024-06-30",
+                    "Blank if ongoing. Day unknown: use the last day of the month.",
+                ),
                 choice("Ongoing?", YES, "No", "Yes: leave End date blank.", True),
                 calc(
                     "Duration (months)",
@@ -818,7 +890,7 @@ class Builder:
             return text(
                 "Role / why relevant",
                 "Built a reporting tool used to plan production.",
-                "Max 300 characters: your contribution and relevance to computing, business or "
+                "Max 300 characters: what you did and why it matters for computing, business or "
                 "digital transformation.",
                 True,
             )
@@ -828,7 +900,7 @@ class Builder:
             text("Position", "Junior data analyst", "Short role title.", True),
             text("Employer", "Example Ltd", "Organisation name.", True),
             self.country("Country"),
-            text("City", "Bologna", "Work location.", True),
+            text("City", "Bologna", "Work location. Remote: the city where you lived.", True),
             *period(),
             choice(
                 "Activity type",
@@ -837,7 +909,12 @@ class Builder:
                 "Select the relationship.",
                 True,
             ),
-            num("Hours per week", 40, "Average weekly workload.", True),
+            num(
+                "Hours per week",
+                40,
+                "Contract hours. Full-time, hours not stated: 40. Varying: average.",
+                True,
+            ),
             relevance(),
             other_details(),
         ]
@@ -877,11 +954,17 @@ class Builder:
                 "Certified CEFR",
                 [*LEVEL, "Not stated"],
                 "B2",
-                "Use Not assessed if no certification.",
+                "No certificate: Not assessed. Certificate without a CEFR level: Not stated.",
                 True,
             ),
             *[
-                choice(f"{h} self-assessment", LEVEL, "B2", "Your own CEFR assessment.", True)
+                choice(
+                    f"{h} self-assessment",
+                    LEVEL,
+                    "B2",
+                    "Your own CEFR level, e.g. from your Europass CV. Native language: Not assessed.",
+                    True,
+                )
                 for h in ("Speaking", "Reading", "Writing", "Listening")
             ],
             choice(
@@ -968,8 +1051,8 @@ class Builder:
         heading(
             sh["Experiences abroad"],
             "Experiences abroad",
-            "Report physical stays outside the country where you spent most of your life. "
-            "Do not claim the same activity twice.",
+            "Physical stays outside your home country. Also listed on another sheet (e.g. an "
+            "internship in Training)? Add it here too and cite its ID, e.g. T002, in Other details.",
         )
         self.declare(sh["Experiences abroad"])
         self.checked_table(
@@ -1009,7 +1092,13 @@ class Builder:
             text("Institution", "Example Institute", "Provider / host.", True),
             self.country("Country"),
             *period(),
-            num("Total hours", 48, "Actual documented learning / work hours.", True),
+            num(
+                "Total hours",
+                48,
+                "As on the certificate. Not stated: credits × 25, or full days × 8; say so in "
+                "Other details.",
+                True,
+            ),
             choice(
                 "Completion",
                 ["Completed", "Ongoing", "Not completed", "Other"],
@@ -1057,7 +1146,11 @@ class Builder:
             text("Organisation / context", "Independent", "Organisation or Independent.", True),
             self.country("Country"),
             *period(),
-            num("Total hours", 120, "Documented estimate; explain basis in relevance."),
+            num(
+                "Total hours",
+                120,
+                "Estimate: hours per week × weeks. Explain the basis in Other details.",
+            ),
             relevance(),
             other_details(),
         ]
@@ -1326,7 +1419,7 @@ PERSONAL = [
     ["First name(s) *", "Alex", _ABBREV],
     ["Surname(s) *", "Example", _ABBREV],
     ["Birth date *", "2001-04-15", _DATE],
-    ["Birth place *", "Bologna", "City / region / country."],
+    ["Birth place *", "Bologna, Italy", "City and country."],
     ["Citizenship *", "IT — Italy", "Select your main citizenship."],
 ]
 STEPS = [
@@ -1338,7 +1431,10 @@ STEPS = [
     [
         "2",
         "Edit yellow cells only",
-        "Pink = example; blue = guidance; grey = formula. * = required. Rows are compact: increase a row height to read longer entries.",
+        (
+            "Everything else is locked. * = required. Click a cell to see how to fill it. "
+            "Increase a row height to read longer entries."
+        ),
     ],
     [
         "3",
@@ -1353,12 +1449,18 @@ STEPS = [
     [
         "5",
         "Use dropdowns and real dates",
-        "Dates display as yyyy-mm-dd. If ISO typing remains text in your Excel locale, enter a local date and check its ISO display.",
+        (
+            "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. "
+            "Only month known: 1st of the month for starts, last day for ends; say so in Other details."
+        ),
     ],
     [
         "6",
-        "Use Other honestly",
-        "Choose Other if needed and complete Other details. Unknown means you do not know; Not applicable means it does not apply.",
+        "Other and unknown values",
+        (
+            "No option fits: choose Other and explain in Other details. Value unknown and no hint "
+            "gives an estimate: leave it blank and explain why in Other details."
+        ),
     ],
     [
         "7",
@@ -1368,17 +1470,26 @@ STEPS = [
     [
         "8",
         "Link your records",
-        "IDs appear automatically when you enter a title. Select a Degree ID for each exam. Do not claim activities twice.",
+        (
+            "IDs appear when you enter a title. Pick a Degree ID for each exam. One activity on two "
+            "sheets (e.g. an internship abroad): cite the other ID in Other details."
+        ),
     ],
     [
         "9",
         "Check carried-forward settings",
-        "Starting a row copies selected settings from the previous row. Yellow defaults are editable and stay linked until overwritten. Check each value. New degree: enter exam grading settings again.",
+        (
+            "A new row copies some values from the row above; exams copy grading from their degree. "
+            "These yellow defaults are editable: check each one and overwrite it if different."
+        ),
     ],
     [
         "10",
         "Check before submitting",
-        "Review every red Check cell, all required fields, section statuses and evidence attachments. No red warning does not certify completeness.",
+        (
+            "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details "
+            "explains it. No warnings does not mean complete."
+        ),
     ],
     [
         "11",

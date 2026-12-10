@@ -50,6 +50,7 @@ class LayoutTests(unittest.TestCase):
         degrees[d["Hours per credit"] + "10"] = 25
         degrees[d["Hours per credit"] + "11"] = 0
         degrees[d["Hours per credit"] + "12"] = None
+        degrees["B13"], degrees[d["Other details"] + "13"] = "Explained", "Not documented"
         cases = [
             ("Numeric (higher is better)", 28, 0, 18, 30, "Passed", ""),
             ("Numeric (lower is better)", 2, 1, 4, 5, "Passed", ""),
@@ -137,6 +138,9 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(result["Exams"][f"{e['Hours per credit']}40"].value, 0)
         self.assertIn(result["Exams"][f"{e['Hours per credit']}41"].value, (None, ""))
         self.assertIn("Unknown degree ID", result["Exams"][f"{e['Check']}42"].value)
+        checks = [result["Degrees"][f"{d['Check']}{r}"].value or "" for r in (12, 13)]
+        self.assertIn("hours per credit", checks[0])
+        self.assertNotIn("hours per credit", checks[1])
         for ws in result:
             for row in ws:
                 for cell in row:
@@ -161,6 +165,7 @@ class LayoutTests(unittest.TestCase):
             deg[d["Degree type"] + "10"] = "Computing & information engineering"
             deg[d["Hours per credit"] + "10"] = 25
             deg[d["Exam scale minimum"] + "10"], deg[d["Exam scale maximum"] + "10"] = 0, 110
+            deg[d["Exam grading system"] + "10"] = "Numeric (higher is better)"
             deg["B11"], deg["B12"] = "Second degree", "Third degree"
             ex["B10"], ex["C10"] = "Test exam", "D001"
             ex[e["Exam type"] + "10"] = "Computer science"
@@ -194,12 +199,16 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(deg[d["Exam scale maximum"] + "12"].value, 110)
         self.assertEqual(ex["C11"].value, "D001")
         self.assertEqual(ex[e["Scale maximum"] + "11"].value, 30)
+        self.assertEqual(ex[e["Grading system"] + "10"].value, "Numeric (higher is better)")
         self.assertAlmostEqual(work["I10"].value, 3, delta=0.1)
 
         wb = openpyxl.load_workbook(out / "changed.xlsx", data_only=True)
         deg, ex, work = wb["Degrees"], wb["Exams"], wb["Work experience"]
         self.assertEqual(deg[d["Exam scale maximum"] + "12"].value, 100)  # override propagates
-        self.assertIn(ex[e["Scale maximum"] + "11"].value, (None, ""))  # degree change resets
+        # Degree change: grading defaults come from the new degree, zero included.
+        self.assertEqual(ex[e["Scale maximum"] + "11"].value, 100)
+        self.assertEqual(ex[e["Scale minimum"] + "11"].value, 0)
+        self.assertEqual(ex[e["Grading system"] + "11"].value, "Numeric (higher is better)")
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
 

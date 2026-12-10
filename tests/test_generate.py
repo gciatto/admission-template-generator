@@ -103,7 +103,11 @@ class GeneratorTests(unittest.TestCase):
             self.assertIsNone(workbook[name].auto_filter.ref)
         self.assertTrue(all(s.protection.sheet for s in workbook))
         self.assertEqual(workbook["Lists"].sheet_state, "hidden")
-        self.assertTrue(workbook["Exams"]["L11"].value.startswith('=IF(OR($B11="",$C11<>$C10,'))
+        self.assertTrue(
+            workbook["Exams"]["L11"].value.startswith(
+                '=IF(OR($B11="",$C11=""),"",IF(AND($C11=$C10,'
+            )
+        )
         self.assertFalse(workbook["Exams"]["L11"].protection.locked)
         self.assertTrue(workbook["Exams"]["G11"].protection.locked)
         self.assertEqual(workbook["Instructions"]["B52"].number_format, "yyyy-mm-dd")

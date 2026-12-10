@@ -16,7 +16,8 @@ This repository builds blank applicant evidence workbooks for master's admission
   attached to GitHub releases.
 - Yellow inherited defaults must stay editable. IDs, lookups, durations and checks
   must stay locked. Defaults must stay blank until the row title is entered,
-  preserve numeric zero, and stop copying exam grading settings when Degree ID changes.
+  preserve numeric zero, and take exam grading settings from the linked degree
+  when Degree ID changes.
 - Degree and exam selectors contain cluster names and Other, never individual
   codes, Unknown or Not applicable. Legends remain visible, read-only, without
   Excel tables or filter buttons.
