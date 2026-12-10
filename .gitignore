@@ -152,3 +152,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Private, user-supplied test evidence; never publish with the generator.
+/gc/

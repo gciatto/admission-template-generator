@@ -1,0 +1,298 @@
+"""Synthetic regression inputs and checks on the user-authorized extracted fixture."""
+
+import tempfile
+import unittest
+from copy import deepcopy
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+import openpyxl
+import yaml
+from test_generate import CONFIG, SOFFICE
+
+from tools.generate import build
+from tools.populate import load_applicant, populate, table_fields, workbook_paths
+from tools.validate import main as validate_main
+from tools.validate import validate
+
+
+def applicant():
+    return {
+        "personal": {
+            "First name(s)": "Test",
+            "Surname(s)": "Applicant",
+            "Birth date": date(2000, 1, 2),
+            "Birth place": "Example City",
+            "Citizenship": "IT — Italy",
+        },
+        "reference_date": date(2025, 1, 31),
+        "sections": {
+            "Degrees": [
+                {
+                    "Degree title": "Test degree",
+                    "Institution": "Example University",
+                    "Enrolment date": date(2020, 9, 1),
+                    "Status": "Graduated",
+                    "Graduation date": date(2023, 9, 1),
+                    "Formal duration (months)": 36,
+                    "Degree type": "Computing & information engineering",
+                    "Hours per credit": 0,
+                    "Total credits in the programme": 180,
+                    "Total credits acquired by the candidate": 180,
+                    "_source": "Synthetic regression fixture",
+                }
+            ],
+            "Exams": [
+                {
+                    "Exam title": "Numeric exam",
+                    "Degree ID": "D001",
+                    "Result": "Passed",
+                    "Result date": date(2023, 6, 1),
+                    "Credits": 6,
+                    "Grading system": "Numeric (higher is better)",
+                    "Grade": 0,
+                    "Scale minimum": -1,
+                    "Pass threshold": 0,
+                    "Scale maximum": 1,
+                    "Exam type": "Computer science",
+                },
+                {
+                    "Exam title": "Pass/fail exam",
+                    "Degree ID": "D001",
+                    "Result": "Passed",
+                    "Result date": date(2023, 6, 2),
+                    "Credits": 3,
+                    "Grading system": "Pass/fail",
+                    "Grade": "Pass",
+                    "Exam type": "Other",
+                    "Other details": "Non-numeric proficiency assessment",
+                },
+            ],
+            "Work experience": [
+                {
+                    "Position": "Test role",
+                    "Employer": "Example Ltd",
+                    "Country": "IT — Italy",
+                    "City": "Example City",
+                    "Start date": date(2025, 1, 1),
+                    "End date": date(2025, 1, 31),
+                    "Ongoing?": "No",
+                    "Activity type": "Employment",
+                    "Hours per week": 20,
+                    "Role / why relevant": "Test software development",
+                }
+            ],
+            "Language skills": [
+                {
+                    "Language": "English",
+                    "Native?": "No",
+                    "Certified CEFR": "Not assessed",
+                    "Speaking self-assessment": "C1",
+                    "Reading self-assessment": "C1",
+                    "Writing self-assessment": "C1",
+                    "Listening self-assessment": "C1",
+                    "Evidence route": "Self-assessment only",
+                }
+            ],
+        },
+    }
+
+
+class PopulationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.root = Path(cls.temp.name)
+        cls.templates = [
+            build(config, cls.root / "templates")
+            for config in (CONFIG, CONFIG.with_name("computer-science-engineering-ies.yml"))
+        ]
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.output = Path(temp.name)
+
+    def test_population_preserves_formulas_zero_dates_and_optional_language(self):
+        data = applicant()
+        data["sections"]["Exams"][0]["Exam type"] = "Mathematics"
+        data["sections"]["Work experience"][0]["Employer"] = '=HYPERLINK("https://example.invalid")'
+        for template in self.templates:
+            with self.subTest(template=template.name):
+                target, notices = populate(template, data, self.output)
+                self.assertEqual(target.name, f"example-{template.name}")
+                original, result = openpyxl.load_workbook(template), openpyxl.load_workbook(target)
+                fields, _, _ = table_fields(result["Exams"])
+                self.assertEqual(result["Exams"].cell(10, fields["Grade"]).value, 0)
+                self.assertIsNone(result["Exams"].cell(11, fields["Scale maximum"]).value)
+                self.assertEqual(result["Instructions"]["B52"].value.date(), date(2000, 1, 2))
+                self.assertEqual(result["Instructions"]["B52"].number_format, "yyyy-mm-dd")
+                self.assertGreater(
+                    result["Work experience"].row_dimensions[10].height,
+                    original["Work experience"].row_dimensions[10].height,
+                )
+                self.assertEqual(result["Work experience"]["C10"].data_type, "s")
+                self.assertTrue(result["Work experience"]["C10"].value.startswith("="))
+                expected = "Other" if "digital-transformation" in template.name else "Mathematics"
+                self.assertEqual(result["Exams"].cell(10, fields["Exam type"]).value, expected)
+                self.assertEqual(
+                    "Language skills" in result.sheetnames,
+                    "digital-transformation" not in template.name,
+                )
+                for sheet in original:
+                    for row in sheet:
+                        for cell in row:
+                            actual = result[sheet.title][cell.coordinate]
+                            self.assertEqual(
+                                (actual.protection.locked, actual.protection.hidden),
+                                (cell.protection.locked, cell.protection.hidden),
+                            )
+                            if cell.protection.locked:
+                                self.assertEqual(actual.value, cell.value)
+                if expected == "Other":
+                    self.assertTrue(any("mapped to Other" in n for n in notices))
+
+    def test_population_rejects_bad_fields_types_capacities_and_source_overwrite(self):
+        variants = []
+        bad = applicant()
+        bad["sections"]["Degrees"][0]["ID"] = "D999"
+        variants.append(bad)
+        bad = applicant()
+        bad["sections"]["Degrees"][0]["Misspelt field"] = 1
+        variants.append(bad)
+        bad = applicant()
+        bad["sections"]["Degrees"] *= 9
+        variants.append(bad)
+        bad = applicant()
+        bad["sections"]["Degrees"][0]["Enrolment date"] = "2020-09"
+        variants.append(bad)
+        bad = applicant()
+        bad["sections"]["Degrees"][0]["Hours per credit"] = True
+        variants.append(bad)
+        bad = applicant()
+        bad["sections"]["Instructions"] = [{}]
+        variants.append(bad)
+        for data in variants:
+            with self.subTest(data=data), self.assertRaises((ValueError, KeyError)):
+                populate(self.templates[0], data, self.output)
+        with self.assertRaises(ValueError):
+            populate(self.templates[0], applicant(), self.templates[0].parent)
+        target, _ = populate(self.templates[0], applicant(), self.output)
+        with self.assertRaises(ValueError):
+            populate(target, applicant(), self.output / "nested")
+
+    def test_validation_cli_matches_prefixed_example_to_original_template(self):
+        data = applicant()
+        fixture = self.output / "synthetic.yml"
+        fixture.write_text(yaml.safe_dump(data), encoding="utf-8")
+        template = self.templates[0]
+        target, _ = populate(template, data, self.output)
+        report = self.output / "validation.yml"
+        argv = [
+            "validate",
+            str(fixture),
+            str(target),
+            "--templates-dir",
+            str(template.parent),
+            "--report",
+            str(report),
+        ]
+        result = {"status": "needs_review", "errors": [], "warnings": ["Missing source data"]}
+        with (
+            patch("sys.argv", argv),
+            patch("tools.validate.validate", return_value=result) as check,
+            self.assertRaises(SystemExit) as exit_status,
+        ):
+            validate_main()
+        self.assertEqual(exit_status.exception.code, 0)
+        check.assert_called_once_with(template, target, data, None)
+        self.assertEqual(yaml.safe_load(report.read_text())["workbooks"], [result])
+
+    def test_self_certified_fixture_reconciles_component_credits_and_cgpa(self):
+        data = load_applicant(Path(__file__).parent / "fixtures/gc-applicant.yml")
+        degrees = data["sections"]["Degrees"]
+        exams = data["sections"]["Exams"]
+        for index, degree in enumerate(degrees, 1):
+            if "_certification_source" not in degree:
+                continue
+            rows = [r for r in exams if r["Degree ID"] == f"D{index:03}"]
+            total = sum(r["Credits"] for r in rows) + degree["_final_assessment"]["credits"]
+            self.assertEqual(degree["Total credits in the programme"], total)
+            self.assertEqual(degree["Total credits acquired by the candidate"], total)
+            numeric = [r for r in rows if isinstance(r["Grade"], int)]
+            average = sum(r["Grade"] * r["Credits"] for r in numeric) / sum(
+                r["Credits"] for r in numeric
+            )
+            self.assertAlmostEqual(
+                degree["Cumulative Grade Point Average (GPA)"], average, delta=0.006
+            )
+            for row in rows:
+                sectors = row["_scientific_sectors"]
+                if sectors:
+                    self.assertEqual(sum(s["credits"] for s in sectors), row["Credits"])
+                self.assertLessEqual(row["Result date"], degree["Graduation date"])
+        networks = next(
+            r for r in exams if r["Degree ID"] == "D001" and r["_course_code"] == "31962"
+        )
+        self.assertEqual(networks["Exam type"], "Other")
+        self.assertEqual(
+            {s["code"]: s["credits"] for s in networks["_scientific_sectors"]},
+            {"ING-INF/05": 6, "ING-INF/03": 6},
+        )
+
+    def test_workbook_discovery_ignores_excel_owner_files(self):
+        template = self.templates[0]
+        (self.output / template.name).touch()
+        (self.output / ("~$" + template.name)).touch()
+        self.assertEqual(workbook_paths(self.output), [self.output / template.name])
+
+    def test_yaml_loading_and_missing_fields(self):
+        path = self.output / "synthetic.yml"
+        data = applicant()
+        data["personal"]["Birth place"] = None
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        loaded = load_applicant(path)
+        self.assertIsNone(loaded["personal"]["Birth place"])
+        self.assertEqual(loaded["personal"]["Birth date"], date(2000, 1, 2))
+        path.write_text("sections: []", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            load_applicant(path)
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_validator_recalculates_both_programmes_and_reports_tampering(self):
+        for template in self.templates:
+            data = applicant()
+            target, _ = populate(template, data, self.output)
+            report = validate(template, target, data, SOFFICE)
+            self.assertTrue(report["recalculated"])
+            self.assertEqual(report["errors"], [])
+            self.assertEqual(report["warnings"], [])
+        original = deepcopy(data)
+        wb = openpyxl.load_workbook(target)
+        fields, _, _ = table_fields(wb["Exams"])
+        wb["Exams"].cell(10, fields["Grade"]).value = 100
+        wb["Degrees"]["A10"] = "=1/0"
+        wb["Degrees"]["B10"].protection = openpyxl.styles.Protection(locked=True)
+        wb.save(target)
+        report = validate(template, target, original, SOFFICE)
+        self.assertEqual(report["status"], "failed")
+        self.assertTrue(any("formula error" in e for e in report["errors"]))
+        self.assertTrue(any("style/protection" in e for e in report["errors"]))
+        self.assertTrue(any("Grade outside range" in w["message"] for w in report["warnings"]))
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_validator_distinguishes_evidence_gaps_from_technical_errors(self):
+        data = applicant()
+        data["personal"]["Birth place"] = None
+        data["sections"]["Work experience"][0]["Start date"] = None
+        target, _ = populate(self.templates[0], data, self.output)
+        report = validate(self.templates[0], target, data, SOFFICE)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["status"], "needs_review")
+        self.assertTrue(any("Missing Start date" in w["message"] for w in report["warnings"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -36,13 +36,96 @@ Renovate (`renovate.json`) opens dependency update PRs once enabled on the repos
 
 GitHub Actions tests and builds **all** programme `.yml` / `.yaml` files on pushes,
 pull requests and manual runs; each run keeps them as the `applicant-templates`
-artifact. On `main`, a passing run also publishes a GitHub release with the `.xlsx`
+artifact. It also populates and validates the fixture-based examples with
+LibreOffice, uploading them and their validation report as `applicant-examples`.
+On `main`, a passing run also publishes a GitHub release with the `.xlsx`
 and `.ods` files attached, when its commits call for one: commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/), and
 [python-semantic-release](https://python-semantic-release.readthedocs.io/) derives
 the version (`feat` = minor, `fix` = patch, `!` = major; `chore`, `ci`, `docs`,
 `test`, ... make no release). Only the tag records the version: CI does not commit
 the bump back, so `pyproject.toml` keeps a placeholder version.
+
+## Test population with applicant data
+
+The user-authorized extracted test profile is `tests/fixtures/gc-applicant.yml`.
+Its source paths are relative to the repository. Raw evidence in `gc/` and filled
+workbooks in `dist/` remain ignored. The two scripts below use the existing Python
+dependencies and require no online services:
+
+```sh
+uv run poe populate-examples
+uv run poe validate-examples
+```
+
+Population reads the blank `dist/*-applicant-template.xlsx` files and writes
+separate copies prefixed with `example-` under `dist/populated/`. Excel `~$` owner
+files are ignored. Original templates stay blank. Rerunning population replaces
+these generated test copies atomically. Use `--output-dir PATH` to change the
+population destination, and pass explicit workbook paths after the YAML path to
+select files. Validation accepts `--templates-dir PATH`, `--report PATH` and
+`--libreoffice PATH`; its default report is `dist/populated/validation.yml`.
+Validation removes the `example-` prefix to locate each original blank template
+and defaults to validating only prefixed examples. The scripts currently populate
+and validate XLSX, not ODS.
+
+YAML field names match workbook headers without the required-field ` *` suffix:
+
+```yaml
+personal:
+  First name(s): Example
+  Surname(s): Applicant
+  Birth date: 2000-01-02
+  Birth place: null
+  Citizenship: IT — Italy
+reference_date: 2025-01-31
+sections:
+  Degrees:
+    - Degree title: Example degree
+      Qualification level: Bachelor / first cycle
+      Institution: Example University
+      Status: Graduated
+      Graduation date: 2023-07-15
+      Degree type: Computing & information engineering
+      _source: Private transcript
+  Exams:
+    - Exam title: Example exam
+      Degree ID: D001
+      Result: Passed
+      Result date: 2023-06-01
+      Credits: 6
+      Grading system: Numeric (higher is better)
+      Grade: 28
+      Exam type: Computer science
+provenance:
+  notes: Exact enrolment day and numeric scale bounds are not documented.
+```
+
+Use ISO dates, numeric YAML values for numbers and quoted `"Yes"` / `"No"` for
+choices. Preserve unknown fields as `null`; do not turn a month/year into an
+invented day. Record source locations, partial dates and extraction decisions in
+`provenance` or per-record keys beginning with `_`, which are not inserted.
+Do not supply calculated fields such as ID, Check, durations or exam hours per
+credit. Degree IDs in exam inputs refer to the order of the supplied degree rows
+(`D001`, `D002`, etc.).
+
+Missing inputs in an entered row are cleared rather than inherited from another
+record. Non-empty sections are marked Provided; absent/empty sections retain
+Not started, since lack of source evidence is not a declaration of no experience.
+Language records are skipped when the programme disables that sheet. A degree or
+exam type absent from a programme's dropdown is mapped to Other with an explicit
+note; all such mappings are printed and included in the validation report.
+
+Validation compares inserted values with the YAML, checks untouched cells,
+formulas, styles, protection, tables, hidden sheets and validation rules, then uses
+an isolated LibreOffice profile to recalculate temporary copies. It checks input
+validation, formula errors, generated IDs, degree lookups and activity durations.
+It does not rewrite the filled files through LibreOffice, so the original Excel
+features remain intact; spreadsheet applications recalculate them on opening.
+Technical errors produce a nonzero exit status. Missing information and workbook
+Check messages are reported separately as warnings (`needs_review`), with exit
+status zero when there are no technical errors. This verifies insertion and
+calculation, not the truth of claims or admission eligibility.
 
 ## Configure a programme
 

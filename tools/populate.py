@@ -1,0 +1,201 @@
+"""Populate generated templates from private YAML, writing separate test copies."""
+
+import argparse
+import math
+import tempfile
+import textwrap
+from datetime import date
+from pathlib import Path
+
+import openpyxl
+import yaml
+from openpyxl.utils import range_boundaries
+
+from tools.build_layout import PERSONAL
+from tools.generate import require
+
+
+def load_applicant(path):
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    require(isinstance(data, dict), "Applicant YAML must be a mapping")
+    require(
+        not data.keys() - {"personal", "reference_date", "sections", "provenance"},
+        "Unknown applicant YAML keys",
+    )
+    require(isinstance(data.get("personal", {}), dict), "personal must be a mapping")
+    require(isinstance(data.get("sections", {}), dict), "sections must be a mapping")
+    return data
+
+
+def workbook_paths(directory):
+    return sorted(
+        p for p in Path(directory).glob("*-applicant-template.xlsx") if not p.name.startswith("~$")
+    )
+
+
+def table_fields(sheet):
+    require(len(sheet.tables) == 1, f"{sheet.title}: expected one input table")
+    table = next(iter(sheet.tables.values()))
+    left, header, right, end = range_boundaries(table.ref)
+    fields = {
+        str(sheet.cell(header, c).value).removesuffix(" *"): c for c in range(left, right + 1)
+    }
+    return fields, header + 1, end
+
+
+def list_values(workbook, validation):
+    name = validation.formula1
+    require(name in workbook.defined_names, f"Unknown dropdown source: {name}")
+    return [
+        cell.value
+        for sheet, area in workbook.defined_names[name].destinations
+        for row in workbook[sheet][area]
+        for cell in row
+        if cell.value not in (None, "")
+    ]
+
+
+def input_value(cell, value):
+    require(
+        value is None or isinstance(value, (str, int, float, date)),
+        f"{cell.coordinate}: unsupported YAML value",
+    )
+    require(not isinstance(value, bool), f"{cell.coordinate}: quote Yes/No as text in YAML")
+    require(
+        not isinstance(value, (int, float)) or math.isfinite(value),
+        f"{cell.coordinate}: number must be finite",
+    )
+    if value is not None and cell.number_format == "yyyy-mm-dd":
+        if isinstance(value, str):
+            value = date.fromisoformat(value)
+        require(isinstance(value, date), f"{cell.coordinate}: expected an ISO date")
+    return value
+
+
+def workbook_updates(workbook, data):
+    """Only editable input cells may change; a missing field never inherits a claim."""
+    updates, notices = {}, []
+    instructions = workbook["Instructions"]
+    personal = data.get("personal", {})
+    labels = [str(x[0]).removesuffix(" *") for x in PERSONAL]
+    require(not personal.keys() - set(labels), "Unknown personal fields")
+    for r, label in enumerate(labels, 50):
+        if label in personal:
+            updates["Instructions", f"B{r}"] = input_value(instructions[f"B{r}"], personal[label])
+    if "reference_date" in data:
+        updates["Instructions", "B56"] = input_value(instructions["B56"], data["reference_date"])
+    for name, records in data.get("sections", {}).items():
+        require(
+            isinstance(records, list) and all(isinstance(r, dict) for r in records),
+            f"{name}: expected a list of records",
+        )
+        if name == "Language skills" and name not in workbook.sheetnames:
+            notices.append("Language skills: omitted by this programme")
+            continue
+        require(
+            name in workbook.sheetnames and bool(workbook[name].tables),
+            f"Unknown input section: {name}",
+        )
+        sheet = workbook[name]
+        fields, start, end = table_fields(sheet)
+        require(len(records) <= end - start + 1, f"{name}: too many records")
+        if records:
+            updates[name, "B5"] = "Provided"
+        for r, record in enumerate(records, start):
+            values = {k: v for k, v in record.items() if not k.startswith("_")}
+            require(not values.keys() - fields.keys(), f"{name} row {r}: unknown fields")
+            require(
+                values.get(list(fields)[1]) not in (None, ""),
+                f"{name} row {r}: row title is required",
+            )
+            for field, c in fields.items():
+                cell = sheet.cell(r, c)
+                if cell.protection.locked:
+                    require(field not in values, f"{name}.{field}: calculated field is read-only")
+                    continue
+                updates[name, cell.coordinate] = input_value(cell, values.get(field))
+            for field in ("Degree type", "Exam type"):
+                if field not in values or values[field] is None:
+                    continue
+                cell = sheet.cell(r, fields[field])
+                validation = next(
+                    v for v in sheet.data_validations.dataValidation if cell.coordinate in v
+                )
+                options = list_values(workbook, validation)
+                if values[field] not in options:
+                    require("Other" in options, f"{name}.{field}: no Other option")
+                    updates[name, cell.coordinate] = "Other"
+                    detail = sheet.cell(r, fields["Other details"])
+                    note = f"{values[field]} is not a listed type for this programme."
+                    updates[name, detail.coordinate] = " ".join(
+                        filter(None, [values.get("Other details"), note])
+                    )
+                    notices.append(f"{name} row {r}: {field} mapped to Other")
+    for name, ref in updates:
+        require(not workbook[name][ref].protection.locked, f"{name}!{ref}: read-only input")
+    return updates, notices
+
+
+def populate(template, data, output_dir):
+    template, output_dir = Path(template), Path(output_dir)
+    target = output_dir / f"example-{template.name}"
+    require(
+        output_dir.resolve() != template.parent.resolve(),
+        "Use a separate output directory for filled copies",
+    )
+    workbook = openpyxl.load_workbook(template)
+    for sheet in workbook:
+        if sheet.tables:
+            fields, start, end = table_fields(sheet)
+            title_column = list(fields.values())[1]
+            require(
+                all(sheet.cell(r, title_column).value in (None, "") for r in range(start, end + 1)),
+                f"{sheet.title}: source template already contains applicant rows",
+            )
+    require(
+        all(workbook["Instructions"][f"B{r}"].value in (None, "") for r in range(50, 55)),
+        "Source template already contains personal details",
+    )
+    updates, notices = workbook_updates(workbook, data)
+    for (name, ref), value in updates.items():
+        cell = workbook[name][ref]
+        cell.value = value
+        if isinstance(value, str):
+            cell.data_type = "s"  # Applicant text must never become an Excel formula.
+            if cell.alignment.wrap_text:
+                width = workbook[name].column_dimensions[cell.column_letter].width
+                lines = sum(
+                    max(1, len(textwrap.wrap(line, width=max(1, int(width * 0.9)))))
+                    for line in value.splitlines()
+                )
+                dimension = workbook[name].row_dimensions[cell.row]
+                dimension.height = max(dimension.height or 15, lines * 14 + 8)
+    workbook.calculation.fullCalcOnLoad = True
+    workbook.calculation.forceFullCalc = True
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output_dir) as staging:
+        path = Path(staging) / target.name
+        workbook.save(path)
+        path.replace(target)
+    workbook.close()
+    return target, notices
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path, help="Private applicant YAML")
+    parser.add_argument("templates", nargs="*", type=Path)
+    parser.add_argument("--output-dir", type=Path, default=Path("dist/populated"))
+    args = parser.parse_args()
+    data = load_applicant(args.data)
+    templates = args.templates or workbook_paths("dist")
+    require(bool(templates), "No XLSX templates found; run uv run poe generate first")
+    for template in templates:
+        target, notices = populate(template, data, args.output_dir)
+        print(target)
+        for notice in notices:
+            print(f"  {notice}")
+
+
+if __name__ == "__main__":
+    main()

@@ -100,6 +100,21 @@ jobs:
       - name: Generate XLSX and ODS for every programme
         run: uv run poe generate
 
+      - name: Populate example workbooks
+        run: uv run poe populate-examples
+
+      - name: Validate example workbooks with LibreOffice
+        run: uv run poe validate-examples
+
+      - name: Upload populated examples and validation report
+        uses: actions/upload-artifact@v7
+        with:
+          name: applicant-examples
+          path: |
+            dist/populated/example-*.xlsx
+            dist/populated/validation.yml
+          if-no-files-found: error
+
       - name: Upload applicant templates
         uses: actions/upload-artifact@v7
         with:

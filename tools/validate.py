@@ -1,0 +1,285 @@
+"""Validate populated XLSX files against their blank templates and private YAML."""
+
+import argparse
+import math
+import shutil
+import subprocess
+import tempfile
+from datetime import date, datetime
+from pathlib import Path
+
+import openpyxl
+import yaml
+
+from tools.generate import require
+from tools.populate import (
+    list_values,
+    load_applicant,
+    table_fields,
+    workbook_paths,
+    workbook_updates,
+)
+
+
+def normalized(value):
+    return value.date() if isinstance(value, datetime) else value
+
+
+def recalculate(path, directory, executable=None):
+    executable = executable or shutil.which("libreoffice") or shutil.which("soffice")
+    mac = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+    if executable is None and mac.exists():
+        executable = str(mac)
+    require(executable is not None, "LibreOffice is required to validate recalculated results")
+    directory = Path(directory).resolve()
+    subprocess.run(
+        [
+            str(executable),
+            f"-env:UserInstallation={(directory / 'profile').as_uri()}",
+            "--headless",
+            "--convert-to",
+            "xlsx",
+            "--outdir",
+            str(directory),
+            str(Path(path).resolve()),
+        ],
+        check=True,
+        capture_output=True,
+        timeout=180,
+    )
+    result = directory / Path(path).name
+    require(result.exists(), "LibreOffice did not produce a recalculated workbook")
+    return openpyxl.load_workbook(result, data_only=True)
+
+
+def validation_error(workbook, validation, value):
+    if value in (None, ""):
+        return None
+    if validation.type == "list":
+        return None if value in list_values(workbook, validation) else "Invalid dropdown value"
+    if validation.type == "textLength":
+        return None if len(str(value)) <= int(validation.formula1) else "Text exceeds field limit"
+    if validation.type == "date":
+        return (
+            None
+            if isinstance(value, date)
+            and date(1900, 1, 1) <= normalized(value) <= date(2100, 12, 31)
+            else "Invalid date"
+        )
+    if validation.type in ("decimal", "whole"):
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+        ):
+            return "Invalid number"
+        if validation.type == "whole" and int(value) != value:
+            return "Expected a whole number"
+        return (
+            None
+            if float(validation.formula1) <= value <= float(validation.formula2)
+            else "Number outside allowed range"
+        )
+    return f"Unsupported validation type: {validation.type}"
+
+
+def validate(template, populated, data, executable=None):
+    original = openpyxl.load_workbook(template)
+    workbook = openpyxl.load_workbook(populated)
+    errors, warnings, sections = [], [], {}
+    updates, notices = workbook_updates(original, data)
+    report = {
+        "workbook": str(Path(populated).resolve()),
+        "status": "failed",
+        "recalculated": False,
+        "errors": errors,
+        "warnings": warnings,
+        "notices": notices,
+        "sections": sections,
+    }
+    if workbook.sheetnames != original.sheetnames:
+        errors.append("Worksheets differ from the source template")
+        return report
+    if workbook.security != original.security:
+        errors.append("Workbook protection changed")
+    if {n: v.attr_text for n, v in workbook.defined_names.items()} != {
+        n: v.attr_text for n, v in original.defined_names.items()
+    }:
+        errors.append("Named dropdown/formula ranges changed")
+    for sheet in original:
+        actual = workbook[sheet.title]
+        if (
+            actual.protection != sheet.protection
+            or actual.sheet_state != sheet.sheet_state
+            or str(actual.merged_cells) != str(sheet.merged_cells)
+            or actual.data_validations != sheet.data_validations
+            or actual.conditional_formatting._cf_rules != sheet.conditional_formatting._cf_rules
+            or actual.freeze_panes != sheet.freeze_panes
+            or {t.name: t.ref for t in actual.tables.values()}
+            != {t.name: t.ref for t in sheet.tables.values()}
+        ):
+            errors.append(
+                f"{sheet.title}: protection, tables, merges, visibility or validations changed"
+            )
+        if (actual.max_row, actual.max_column) != (sheet.max_row, sheet.max_column):
+            errors.append(f"{sheet.title}: worksheet dimensions changed")
+        for row in sheet:
+            for cell in row:
+                current = actual[cell.coordinate]
+                key = sheet.title, cell.coordinate
+                expected = updates.get(key, cell.value)
+                if normalized(current.value) != normalized(expected):
+                    errors.append(
+                        f"{sheet.title}!{cell.coordinate}: value/formula differs from expected input"
+                    )
+                if current._style != cell._style:
+                    errors.append(
+                        f"{sheet.title}!{cell.coordinate}: input style/protection changed"
+                    )
+                if key in updates and current.data_type == "f":
+                    errors.append(
+                        f"{sheet.title}!{cell.coordinate}: applicant input became a formula"
+                    )
+    with tempfile.TemporaryDirectory() as directory:
+        cached = recalculate(populated, directory, executable)
+        report["recalculated"] = True
+        for sheet in cached:
+            for row in sheet:
+                for cell in row:
+                    if cell.data_type == "e":
+                        errors.append(
+                            f"{sheet.title}!{cell.coordinate}: formula error {cell.value}"
+                        )
+        for sheet in workbook:
+            for validation in sheet.data_validations.dataValidation:
+                for region in validation.sqref.ranges:
+                    for row in sheet.iter_rows(
+                        min_row=region.min_row,
+                        max_row=region.max_row,
+                        min_col=region.min_col,
+                        max_col=region.max_col,
+                    ):
+                        for cell in row:
+                            issue = validation_error(
+                                cached, validation, cached[sheet.title][cell.coordinate].value
+                            )
+                            if issue:
+                                errors.append(f"{sheet.title}!{cell.coordinate}: {issue}")
+            if not sheet.tables:
+                continue
+            fields, start, end = table_fields(sheet)
+            c = cached[sheet.title]
+            entered = [
+                r
+                for r in range(start, end + 1)
+                if c.cell(r, list(fields.values())[1]).value not in (None, "")
+            ]
+            sections[sheet.title] = {"rows": len(entered), "rows_with_warnings": 0}
+            if not entered:
+                notices.append(f"{sheet.title}: no records supplied; status remains Not started")
+            prefix = {
+                "Degrees": "D",
+                "Exams": "EX",
+                "Work experience": "W",
+                "Language skills": "L",
+                "Experiences abroad": "AB",
+                "Training": "T",
+                "Other activities": "O",
+            }[sheet.title]
+            for r in entered:
+                if c.cell(r, fields["ID"]).value != f"{prefix}{r - start + 1:03}":
+                    errors.append(f"{sheet.title} row {r}: calculated ID is incorrect")
+                warning = c.cell(r, fields["Check"]).value
+                if warning:
+                    warnings.append({"sheet": sheet.title, "row": r, "message": warning})
+                    sections[sheet.title]["rows_with_warnings"] += 1
+                if "Duration (months)" in fields:
+                    begin = normalized(c.cell(r, fields["Start date"]).value)
+                    finish = normalized(c.cell(r, fields["End date"]).value)
+                    ongoing = c.cell(r, fields["Ongoing?"]).value
+                    reference = normalized(cached["Instructions"]["B56"].value)
+                    expected_duration = None
+                    if (
+                        isinstance(begin, date)
+                        and isinstance(reference, date)
+                        and ongoing in ("Yes", "No")
+                    ):
+                        until = reference if ongoing == "Yes" else finish
+                        if isinstance(until, date) and min(until, reference) >= begin:
+                            expected_duration = round(
+                                ((min(until, reference) - begin).days + 1) / 30.4375, 1
+                            )
+                    actual_duration = c.cell(r, fields["Duration (months)"]).value
+                    if expected_duration is None:
+                        if actual_duration not in (None, ""):
+                            errors.append(
+                                f"{sheet.title} row {r}: duration calculated from missing inputs"
+                            )
+                    elif (
+                        not isinstance(actual_duration, (int, float))
+                        or abs(actual_duration - expected_duration) > 0.051
+                    ):
+                        errors.append(f"{sheet.title} row {r}: incorrect calendar duration")
+        personal_warning = cached["Instructions"]["A59"].value
+        if personal_warning:
+            warnings.append({"sheet": "Instructions", "cell": "A59", "message": personal_warning})
+        degree_fields, start, end = table_fields(workbook["Degrees"])
+        degree_hours = {
+            cached["Degrees"].cell(r, degree_fields["ID"]).value: cached["Degrees"]
+            .cell(r, degree_fields["Hours per credit"])
+            .value
+            for r in range(start, end + 1)
+        }
+        exam_fields, start, end = table_fields(workbook["Exams"])
+        for r in range(start, end + 1):
+            if cached["Exams"].cell(r, exam_fields["Exam title"]).value in (None, ""):
+                continue
+            degree_id = cached["Exams"].cell(r, exam_fields["Degree ID"]).value
+            if degree_id not in degree_hours or degree_id in (None, ""):
+                errors.append(f"Exams row {r}: unknown Degree ID")
+            expected_hours = degree_hours.get(degree_id)
+            actual_hours = cached["Exams"].cell(r, exam_fields["Hours per credit"]).value
+            if (
+                actual_hours not in (None, "") or expected_hours not in (None, "")
+            ) and actual_hours != expected_hours:
+                errors.append(f"Exams row {r}: hours-per-credit lookup is incorrect")
+        cached.close()
+    original.close()
+    workbook.close()
+    report["status"] = "failed" if errors else "needs_review" if warnings else "passed"
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path, help="Private applicant YAML used for population")
+    parser.add_argument("workbooks", nargs="*", type=Path)
+    parser.add_argument("--templates-dir", type=Path, default=Path("dist"))
+    parser.add_argument("--report", type=Path, default=Path("dist/populated/validation.yml"))
+    parser.add_argument("--libreoffice")
+    args = parser.parse_args()
+    data = load_applicant(args.data)
+    paths = args.workbooks or [
+        path for path in workbook_paths("dist/populated") if path.name.startswith("example-")
+    ]
+    require(bool(paths), "No populated XLSX workbooks found")
+    reports = []
+    for path in paths:
+        report = validate(
+            args.templates_dir / path.name.removeprefix("example-"), path, data, args.libreoffice
+        )
+        reports.append(report)
+        print(
+            f"{path.name}: {report['status']}, {len(report['errors'])} errors, {len(report['warnings'])} warnings"
+        )
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(
+        yaml.safe_dump({"workbooks": reports}, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+    print(args.report)
+    raise SystemExit(1 if any(r["errors"] for r in reports) else 0)
+
+
+if __name__ == "__main__":
+    main()

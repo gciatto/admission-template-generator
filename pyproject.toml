@@ -30,6 +30,8 @@ dev = [
 [tool.poe.tasks]
 generate = "python -m tools.generate programmes/*.y*ml --ods"
 generate-xlsx = "python -m tools.generate programmes/*.y*ml"
+populate-examples = "python -m tools.populate tests/fixtures/gc-applicant.yml"
+validate-examples = "python -m tools.validate tests/fixtures/gc-applicant.yml"
 test = "pytest"
 coverage = "coverage run -m pytest"
 coverage-report = "coverage report -m"

@@ -1,0 +1,1439 @@
+personal:
+  First name(s): Giovanni
+  Surname(s): Ciatto
+  Birth date: 1992-06-14
+  Birth place: Bari, Italy
+  Citizenship: IT — Italy
+reference_date: 2025-07-13
+sections:
+  Degrees:
+  - Degree title: Ingegneria elettronica, informatica e telecomunicazioni
+    Qualification level: Bachelor / first cycle
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: null
+    Status: Graduated
+    Graduation date: &id003 2014-10-09
+    Formal duration (months): 36
+    Degree type: Computing & information engineering
+    Hours per credit: null
+    Total credits in the programme: 180
+    Total credits acquired by the candidate: 180
+    Cumulative Grade Point Average (GPA): 28.91
+    Other details: Documented class L-8. Exact enrolment day and hours per credit are not documented.
+      CGPA excludes the final assessment.
+    _source: gc/gc-career-0000622963.html
+    _source_enrolment_year: 2011
+    _cv_start_month: 2011-09
+    _degree_class:
+      code: L-8
+      name: Ingegneria dell'informazione
+      source: &id001
+        path: gc/autocertificazione-0000622963.pdf
+        page: 1
+    _certification_source: gc/autocertificazione-0000622963.pdf
+    _cgpa_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    Exam scale maximum: 30
+    _grading_scale_source: *id001
+    _credits_basis: Sum of self-certified passed activities plus the completed final assessment; integrated-course
+      components counted once.
+    _final_assessment:
+      credits: 6
+      source: *id001
+    _classification_basis: L-8 is explicitly listed in the Computing & information engineering cluster
+      of both programme definitions.
+  - Degree title: Ingegneria e scienze informatiche
+    Qualification level: Master / second cycle
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: null
+    Status: Graduated
+    Graduation date: &id004 2017-03-16
+    Formal duration (months): 24
+    Degree type: Computing & information engineering
+    Hours per credit: null
+    Total credits in the programme: 120
+    Total credits acquired by the candidate: 120
+    Cumulative Grade Point Average (GPA): 29.88
+    Other details: Documented class LM-32 is absent from both legends; closest type selected by description.
+      Exact enrolment day and hours per credit are not documented.
+    _source: gc/gc-career-0000746243.html
+    _source_enrolment_year: 2014
+    _cv_start_month: 2014-10
+    _degree_class:
+      code: LM-32
+      name: Ingegneria informatica
+      source: &id002
+        path: gc/autocertificazione-0000746243.pdf
+        page: 1
+    _certification_source: gc/autocertificazione-0000746243.pdf
+    _cgpa_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 2
+    Exam scale maximum: 30
+    _grading_scale_source: *id002
+    _credits_basis: Sum of self-certified passed activities plus the completed final assessment; integrated-course
+      components counted once.
+    _final_assessment:
+      credits: 18
+      source: *id002
+    _classification_basis: LM-32 is documented but not listed in either programme definition; Computing
+      & information engineering remains a subject-based classification.
+  - Degree title: Data science and computation
+    Qualification level: Doctorate
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: null
+    Status: Graduated
+    Graduation date: 2022-06-16
+    Formal duration (months): 48
+    Degree type: Computing & information engineering
+    Hours per credit: null
+    Total credits in the programme: null
+    Total credits acquired by the candidate: null
+    Cumulative Grade Point Average (GPA): null
+    Other details: Subject-based type; official class not supplied. Exact enrolment day, hours per credit
+      and full credit totals are not documented.
+    _source: gc/gc-career-0000830369.html
+    _source_enrolment_year: 2017
+    _cv_start_month: 2017-11
+  - Degree title: Percorso formativo - 24 cfu
+    Qualification level: Other
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: null
+    Status: Graduated
+    Graduation date: null
+    Formal duration (months): 12
+    Degree type: Other
+    Hours per credit: null
+    Total credits in the programme: 24
+    Total credits acquired by the candidate: 24
+    Cumulative Grade Point Average (GPA): 28.5
+    Other details: Teacher-training qualification, not an academic degree. Exact dates and hours per credit
+      are not documented.
+    _source: gc/gc-career-0000864113.html
+    _source_enrolment_year: 2017
+    _cv_start_month: null
+  Exams:
+  - Exam title: Fondamenti di informatica a
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-01-29
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '15305'
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Fisica generale a
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-10-01
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 28
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Physics
+    Other details: 'Self-certified SSD: FIS/01. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '16726'
+    _original_outcome: '28'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: FIS/01
+      credits: 6
+  - Exam title: Elettrotecnica
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-06-14
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: 'Self-certified SSD: ING-IND/31. Code absent from both programme lists. Grades are
+      out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 06793
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-IND/31
+      credits: 6
+  - Exam title: Analisi matematica per l'ingegneria informatica
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-06-22
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Mathematics
+    Other details: 'Self-certified SSD: MAT/05. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '32851'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: MAT/05
+      credits: 6
+  - Exam title: Analisi matematica a
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-01-20
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 28
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: 'Self-certified SSD: MAT/05. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '15300'
+    _original_outcome: '28'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: MAT/05
+      credits: 9
+  - Exam title: Fondamenti di informatica b
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-07-04
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '47478'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Geometria e algebra
+    Degree ID: D001
+    Result: Passed
+    Result date: 2011-12-14
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: 'Self-certified SSD: MAT/03. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 09757
+    _original_outcome: '25'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: MAT/03
+      credits: 6
+  - Exam title: Idoneita' lingua inglese b - 1
+    Degree ID: D001
+    Result: Passed
+    Result date: 2012-06-12
+    Credits: 3
+    Grading system: Pass/fail
+    Grade: Pass
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: Not applicable
+    Exam type: Other
+    Other details: No SSD stated in the self-certification for this language assessment or internship.
+    _source: gc/gc-career-0000622963.html
+    _course_code: '26338'
+    _original_outcome: Idoneità
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors: []
+  - Exam title: Fisica generale b
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-02-10
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Physics
+    Other details: 'Self-certified SSD: FIS/01. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '19704'
+    _original_outcome: '26'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: FIS/01
+      credits: 6
+  - Exam title: Elaborazione dei segnali
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-09-18
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Other
+    Other details: 'Self-certified SSD: ING-INF/03. Code absent from both programme lists. Grades are
+      out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '30569'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/03
+      credits: 9
+  - Exam title: Economia e organizzazione aziendale
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-06-19
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 22
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: 'Self-certified SSD: ING-IND/35. Code absent from both programme lists. Grades are
+      out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '00251'
+    _original_outcome: '22'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-IND/35
+      credits: 6
+  - Exam title: Controlli automatici
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-07-10
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: 'Self-certified SSD: ING-INF/04. Code absent from both programme lists. Grades are
+      out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 00196
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/04
+      credits: 9
+  - Exam title: Calcolatori elettronici
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-06-21
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '03716'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Ricerca operativa
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-05-31
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: 'Self-certified SSD: MAT/09. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 00884
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    _scientific_sectors:
+    - code: MAT/09
+      credits: 6
+  - Exam title: Sistemi operativi
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-01-26
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 08574
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Sistemi informativi
+    Degree ID: D001
+    Result: Passed
+    Result date: 2013-07-11
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 28
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 09679
+    _original_outcome: '28'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Calcolo combinatorio e probabilita'
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-06-18
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: 'Self-certified SSD: MAT/02. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '70225'
+    _original_outcome: '25'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: MAT/02
+      credits: 6
+  - Exam title: Elettronica digitale
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-06-20
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: 'Self-certified SSD: ING-INF/01. Code absent from both programme lists. Grades are
+      out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 08701
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/01
+      credits: 9
+  - Exam title: Ingegneria del software
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-02-27
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: 09032
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Tirocinio
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-03-15
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: Not applicable
+    Exam type: Other
+    Other details: No SSD stated in the self-certification for this language assessment or internship.
+    _source: gc/gc-career-0000622963.html
+    _course_code: '15349'
+    _original_outcome: Idoneità
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    _scientific_sectors: []
+  - Exam title: Reti di calcolatori (c.i.)
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-02-04
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Other
+    Other details: 'Mixed SSDs: ING-INF/05 (6 CFU) and ING-INF/03 (6 CFU); no single listed type covers
+      the whole exam. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '31962'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+      component: RETI DI CALCOLATORI
+      page: 1
+    - code: ING-INF/03
+      credits: 6
+      component: RETI DI TELECOMUNICAZIONI
+      page: 2
+  - Exam title: Sistemi distribuiti
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-07-09
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '58260'
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 2
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Mobile web design
+    Degree ID: D001
+    Result: Passed
+    Result date: 2014-07-20
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: INF/01. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000622963.html
+    _course_code: '37521'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000622963.pdf
+      page: 1
+    _scientific_sectors:
+    - code: INF/01
+      credits: 6
+  - Exam title: Idoneita' lingua inglese b - 2
+    Degree ID: D002
+    Result: Passed
+    Result date: 2015-01-30
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: Not applicable
+    Exam type: Other
+    Other details: No SSD stated in the self-certification for this language assessment or internship.
+    _source: gc/gc-career-0000746243.html
+    _course_code: '26337'
+    _original_outcome: Idoneità
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors: []
+  - Exam title: Visione artificiale e riconoscimento
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-03-23
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '29443'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Sistemi intelligenti robotici
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-12-11
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '72527'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Sistemi informativi e business intelligence (c.i.)
+    Degree ID: D002
+    Result: Passed
+    Result date: 2015-03-22
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '69864'
+    _original_outcome: '29'
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+      component: BUSINESS INTELLIGENCE
+      page: 1
+    - code: ING-INF/05
+      credits: 6
+      component: SISTEMI INFORMATIVI
+      page: 1
+  - Exam title: Sistemi distribuiti
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-02-19
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '58260'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Sistemi autonomi
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-03-06
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '69897'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Programmazione avanzata e paradigmi
+    Degree ID: D002
+    Result: Passed
+    Result date: 2015-07-24
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '70089'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Intelligenza artificiale
+    Degree ID: D002
+    Result: Passed
+    Result date: 2015-06-09
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '66861'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Linguaggi di programmazione e modelli computazionali
+    Degree ID: D002
+    Result: Passed
+    Result date: 2015-02-28
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: INF/01. Grades are out of 30; minimum and pass threshold not stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '70088'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: INF/01
+      credits: 12
+  - Exam title: Ingegneria dei sistemi software adattativi complessi
+    Degree ID: D002
+    Result: Passed
+    Result date: 2017-01-23
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '72523'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Ingegneria dei sistemi software
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-02-10
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '60889'
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 9
+  - Exam title: Attivita' propedeutica alla prova finale
+    Degree ID: D002
+    Result: Passed
+    Result date: 2017-01-06
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '32492'
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Applicazioni e servizi web
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-09-07
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '69867'
+    _original_outcome: '30'
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Sicurezza delle reti
+    Degree ID: D002
+    Result: Passed
+    Result date: 2016-06-11
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: 'Self-certified SSD: ING-INF/05. Grades are out of 30; minimum and pass threshold not
+      stated.'
+    _source: gc/gc-career-0000746243.html
+    _course_code: '69866'
+    _original_outcome: 30 con Lode
+    _classification_source:
+      path: gc/autocertificazione-0000746243.pdf
+      page: 1
+    _scientific_sectors:
+    - code: ING-INF/05
+      credits: 6
+  - Exam title: Antropologia
+    Degree ID: D004
+    Result: Passed
+    Result date: 2018-07-12
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 27
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: 'No'
+    Exam type: Other
+    Other details: Source course 00044; subject-based type, no official SSD supplied. Numeric scale bounds
+      are not documented.
+    _source: gc/gc-career-0000864113.html
+    _course_code: '00044'
+    _original_outcome: '27'
+  - Exam title: Psicologia
+    Degree ID: D004
+    Result: Passed
+    Result date: 2018-07-18
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: 'No'
+    Exam type: Other
+    Other details: Source course 00868; subject-based type, no official SSD supplied. Numeric scale bounds
+      are not documented.
+    _source: gc/gc-career-0000864113.html
+    _course_code: 00868
+    _original_outcome: '30'
+  - Exam title: Pedagogia, pedagogia speciale e didattica dell'inclusione
+    Degree ID: D004
+    Result: Passed
+    Result date: 2018-07-07
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 27
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: 'No'
+    Exam type: Other
+    Other details: Source course 87343; subject-based type, no official SSD supplied. Numeric scale bounds
+      are not documented.
+    _source: gc/gc-career-0000864113.html
+    _course_code: '87343'
+    _original_outcome: '27'
+  - Exam title: Metodologie e tecnologie didattiche generali
+    Degree ID: D004
+    Result: Passed
+    Result date: 2018-07-17
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: null
+    Pass threshold: null
+    Scale maximum: null
+    Honours: 'No'
+    Exam type: Other
+    Other details: Source course 87342; subject-based type, no official SSD supplied. Numeric scale bounds
+      are not documented.
+    _source: gc/gc-career-0000864113.html
+    _course_code: '87342'
+    _original_outcome: '30'
+  Work experience:
+  - Position: Research fellow — complex software systems
+    Employer: University of Bologna — DISI
+    Country: IT — Italy
+    City: null
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Activity type: Employment
+    Hours per week: null
+    Role / why relevant: Developed a translation framework and runtime converting COBOL sources to .NET.
+    Other details: 'CV dates: 2017-04 to 2017-10. Exact days and weekly hours not supplied; ongoing refers
+      to 2025-07-13. Work city unverified.'
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Academic positions and experience
+    _start_month: 2017-04
+    _end_month: 2017-10
+  - Position: Post-doctoral research fellow — explainable AI
+    Employer: University of Bologna — DISI
+    Country: IT — Italy
+    City: null
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Activity type: Employment
+    Hours per week: null
+    Role / why relevant: Designed and prototyped hybrid computational-logic and machine-learning software
+      for explainable AI.
+    Other details: 'CV dates: 2022-04 to 2023-02. Exact days and weekly hours not supplied; ongoing refers
+      to 2025-07-13. Work city unverified.'
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Academic positions and experience
+    _start_month: 2022-04
+    _end_month: 2023-02
+  - Position: Junior assistant professor (RTD-A)
+    Employer: University of Bologna — DISI
+    Country: IT — Italy
+    City: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Activity type: Employment
+    Hours per week: null
+    Role / why relevant: Research and teaching in AI, logic programming, multi-agent systems and software
+      engineering.
+    Other details: 'CV dates: 2023-03 to 2026-02. Exact days and weekly hours not supplied; ongoing refers
+      to 2025-07-13. Work city unverified.'
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Academic positions and experience
+    _start_month: 2023-03
+    _end_month: 2026-02
+  Language skills:
+  - Language: Italian
+    Native?: 'Yes'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: Not assessed
+    Reading self-assessment: Not assessed
+    Writing self-assessment: Not assessed
+    Listening self-assessment: Not assessed
+    Evidence route: Native declaration
+    Other details: CV declares Italian native; CEFR self-assessment values are not supplied.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Language self-assessment
+    _interaction_cefr: Not assessed
+  - Language: English
+    Native?: 'No'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: C1
+    Reading self-assessment: C1
+    Writing self-assessment: C1
+    Listening self-assessment: C1
+    Evidence route: Self-assessment only
+    Other details: C1 is a CV self-assessment, not a C1 certificate. Transcript records B1 (2012) and
+      B2 (2015) language exams.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Language self-assessment
+    _interaction_cefr: C1
+  - Language: French
+    Native?: 'No'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: A1
+    Reading self-assessment: B1
+    Writing self-assessment: B1
+    Listening self-assessment: B1
+    Evidence route: Self-assessment only
+    Other details: 'CV: listening B1, reading B1, interaction A1, speaking A1, writing B1.'
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Language self-assessment
+    _interaction_cefr: A1
+  Experiences abroad:
+  - Experience type: Internship
+    Host organisation: I3S Laboratory, University of Nice–Sophia Antipolis
+    Host country: FR — France
+    Host city: Nice
+    Participation: In person
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Role / why relevant: Research on formal models for spiking neural networks.
+    Other details: CV dates 2016-06 to 2016-12; exact days unavailable. Same internship as Training T002,
+      not an additional activity.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Education
+    _start_month: 2016-06
+    _end_month: 2016-12
+  - Experience type: Research
+    Host organisation: University of Applied Sciences Western Switzerland (HES-SO)
+    Host country: CH — Switzerland
+    Host city: Sierre
+    Participation: In person
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Role / why relevant: Visiting PhD research on explainable AI and multi-agent systems.
+    Other details: CV dates 2019-05 to 2019-08; exact days unavailable. Part of the PhD; not a separate
+      degree.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Education
+    _start_month: 2019-05
+    _end_month: 2019-08
+  Training:
+  - Activity title: GUI for the Alchemist simulator
+    Activity type: Internal internship
+    Institution: APICe lab, University of Bologna
+    Country: IT — Italy
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Total hours: null
+    Completion: Completed
+    Part of main degree?: 'Yes'
+    Role / why relevant: Designed and implemented a simulator GUI integrated with OpenStreetMap.
+    Other details: CV internship dates 2013-10 to 2014-02; exact days and hours are not supplied.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Education
+    _start_month: 2013-10
+    _end_month: 2014-02
+  - Activity title: Spiking neural networks as timed automata
+    Activity type: External internship
+    Institution: I3S Laboratory, University of Nice–Sophia Antipolis
+    Country: FR — France
+    Start date: null
+    End date: null
+    Ongoing?: 'No'
+    Total hours: null
+    Completion: Completed
+    Part of main degree?: 'Yes'
+    Role / why relevant: Studied formal models and validation of spiking neural networks.
+    Other details: CV internship dates 2016-06 to 2016-12; exact days and hours are not supplied.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Education
+    _start_month: 2016-06
+    _end_month: 2016-12
+  Other activities:
+  - Activity title: tuProlog (2P-Kt)
+    Activity type: Open-source contribution
+    Organisation / context: University of Bologna research software
+    Country: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: null
+    Role / why relevant: Development of a multi-paradigm logic-programming framework integrating logic
+      and object-oriented programming.
+    Other details: CV start 2019-04, ongoing at the 2025-07-13 CV snapshot. Exact day, physical country
+      and total hours not documented.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Development of research-related software
+    _start_month: 2019-04
+  - Activity title: TuSoW
+    Activity type: Open-source contribution
+    Organisation / context: University of Bologna research software
+    Country: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: null
+    Role / why relevant: Development of tuple spaces over the Web for coordination of distributed software
+      agents.
+    Other details: CV start 2018-12, ongoing at the 2025-07-13 CV snapshot. Exact day, physical country
+      and total hours not documented.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Development of research-related software
+    _start_month: 2018-12
+  - Activity title: 2ppy
+    Activity type: Open-source contribution
+    Organisation / context: University of Bologna research software
+    Country: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: null
+    Role / why relevant: Porting the tuProlog logic-programming framework to Python.
+    Other details: CV start 2021-09, ongoing at the 2025-07-13 CV snapshot. Exact day, physical country
+      and total hours not documented.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Development of research-related software
+    _start_month: 2021-09
+  - Activity title: PSyKE
+    Activity type: Open-source contribution
+    Organisation / context: University of Bologna research software
+    Country: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: null
+    Role / why relevant: Development of symbolic knowledge extraction from sub-symbolic predictors.
+    Other details: CV start 2021-10, ongoing at the 2025-07-13 CV snapshot. Exact day, physical country
+      and total hours not documented.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Development of research-related software
+    _start_month: 2021-10
+  - Activity title: PSyKI
+    Activity type: Open-source contribution
+    Organisation / context: University of Bologna research software
+    Country: null
+    Start date: null
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: null
+    Role / why relevant: Development of symbolic knowledge injection into neural networks.
+    Other details: CV start 2022-02, ongoing at the 2025-07-13 CV snapshot. Exact day, physical country
+      and total hours not documented.
+    _source:
+      path: gc/curriculumvitae-1.pdf
+      section: Development of research-related software
+    _start_month: 2022-02
+provenance:
+  purpose: Partially randomized, source-derived population test; not an admissions submission.
+  cv_snapshot_date: 2025-07-13
+  reference_date_note: CV PDF creation date, used as the test observation date; not an application deadline.
+    Ongoing refers only to the CV snapshot.
+  sources:
+  - path: gc/curriculumvitae-1.pdf
+    sha256: 19b18814f0b9047150979e9112ed42e9987480a10ca349c1134c4e1d947c509c
+  - path: gc/gc-career-0000622963.html
+    sha256: 075bbbe813285516ca6885c86608ffbe4b5fa7db3b244bb35e1dd6ac698196df
+  - path: gc/gc-career-0000746243.html
+    sha256: cc3dc773cb9529f1affd1bb45f804b70db85f2806616d20c6a189203d3188a2f
+  - path: gc/gc-career-0000830369.html
+    sha256: 41454fcd8cd12eb742408a7a966aa81b6c332e3cc2cef838c3a6a816e9648f5b
+  - path: gc/gc-career-0000864113.html
+    sha256: 1f19db73ec402049453c57eb6e3f9ebc594c08c95349c40b3018a311a7f20c18
+  - path: gc/autocertificazione-0000622963.pdf
+    sha256: 84e0c56bfd00b2f7e70626600263e10c734710cfd553550cb6c48b99c8186a20
+  - path: gc/autocertificazione-0000746243.pdf
+    sha256: 1ee9df81b7a9f899f9633344f764fbc90a6668779eba69cd95a60d39461a4477
+  limitations:
+  - The self-certifications also contain personal details; the test fixture intentionally retains the
+    randomized birth month/day and Italian birthplace.
+  - Month/year dates stay in provenance; exact date inputs remain blank. No first/last days of months
+    are invented.
+  - Exact enrolment days, hours per credit and numeric scale minima/pass thresholds remain undocumented.
+    Undergraduate and master credit totals and /30 maxima are now backed by the self-certifications.
+  - Undergraduate and master CGPAs use the explicitly stated pre-thesis weighted averages (28.91/30 and
+    29.88/30). Derived numeric exam averages remain in career provenance for reconciliation.
+  - Rows with neither outcome nor date are not interpreted as failed exams. They are retained below as
+    ungraded study-plan activities.
+  - Documented SSDs are retained per exam/component. Cluster names follow programme code lists where possible;
+    unmapped or mixed clusters use Other. PhD/teacher-training classifications remain provisional; LM-32
+    is not listed in either legend.
+  - Teaching and lecturing are not claimed as training attended; publications and all individual teaching
+    editions are not duplicated as separate activities.
+  - The CV introduction and ASN section disagree on qualification date (December 2024 versus December
+    2023); no ASN activity is populated.
+  - CV summary describes PhD studies as 2017–2021, while Education and the career record give completion
+    in June 2022; exact award date 2022-06-16 is taken from the career record.
+  careers:
+  - degree_id: D001
+    source: gc/gc-career-0000622963.html
+    programme_code: '8196'
+    source_status: Laureato
+    source_final_result: 110/110 con Lode
+    recorded_passed_credits: 174
+    numeric_graded_credits: 165
+    derived_numeric_exam_weighted_average: 28.90909090909091
+    ungraded_study_plan_activities:
+    - course_code: '70224'
+      title: Algoritmi numerici
+      credits: 6
+      outcome: null
+      date: null
+    - course_code: '35504'
+      title: Fondamenti di elaborazione di immagini
+      credits: 6
+      outcome: null
+      date: null
+    - course_code: '41731'
+      title: Tecnologie web
+      credits: 6
+      outcome: null
+      date: null
+    self_certification_source: gc/autocertificazione-0000622963.pdf
+    documented_degree_class: L-8
+    documented_pre_thesis_gpa: 28.91
+    completed_final_assessment:
+      credits: 6
+      source_page: 1
+    completed_programme_credits: 180
+    documented_ssd_credits:
+      FIS/01: 12
+      INF/01: 6
+      ING-IND/31: 6
+      ING-IND/35: 6
+      ING-INF/01: 9
+      ING-INF/03: 15
+      ING-INF/04: 9
+      ING-INF/05: 69
+      MAT/02: 6
+      MAT/03: 6
+      MAT/05: 15
+      MAT/09: 6
+    credits_without_stated_ssd: 9
+  - degree_id: D002
+    source: gc/gc-career-0000746243.html
+    programme_code: '8614'
+    source_status: Laureato
+    source_final_result: 110/110 con Lode
+    recorded_passed_credits: 102
+    numeric_graded_credits: 96
+    derived_numeric_exam_weighted_average: 29.875
+    ungraded_study_plan_activities:
+    - course_code: '40720'
+      title: Data mining
+      credits: 6
+      outcome: null
+      date: null
+    - course_code: '72529'
+      title: Smart city e tecnologie mobili
+      credits: 6
+      outcome: null
+      date: null
+    self_certification_source: gc/autocertificazione-0000746243.pdf
+    documented_degree_class: LM-32
+    documented_pre_thesis_gpa: 29.88
+    completed_final_assessment:
+      credits: 18
+      source_page: 1
+    completed_programme_credits: 120
+    documented_ssd_credits:
+      INF/01: 12
+      ING-INF/05: 84
+    credits_without_stated_ssd: 6
+  - degree_id: D003
+    source: gc/gc-career-0000830369.html
+    programme_code: '564'
+    source_status: Terminato
+    source_final_result: Positivo
+    recorded_passed_credits: 0
+    numeric_graded_credits: 0
+    derived_numeric_exam_weighted_average: null
+    ungraded_study_plan_activities: []
+  - degree_id: D004
+    source: gc/gc-career-0000864113.html
+    programme_code: '9241'
+    source_status: Laureato
+    source_final_result: null
+    recorded_passed_credits: 24
+    numeric_graded_credits: 24
+    derived_numeric_exam_weighted_average: 28.5
+    ungraded_study_plan_activities: []
+  personal:
+    source: curriculumvitae-1.pdf
+    page: 1
+    birth_place: Random Italian city for testing, not a source fact.
+    birth_date: Year retained from the source; month and day randomized for testing.
+  language_self_assessment:
+    source: curriculumvitae-1.pdf
+    page: 14
+  randomization:
+    fields:
+    - personal.Birth date (month and day)
+    - personal.Birth place
+    - sections.Exams[].Result date
+    exam_max_shift_days: 14
+    exam_years_preserved: true
+    exam_upper_bounds:
+      D001: *id003
+      D002: *id004
+      D004: 2018-07-19
+    missing_graduation_date_policy: Use the latest originally recorded exam date as a conservative upper
+      bound; do not invent a graduation date.
+  self_certifications:
+  - degree_id: D001
+    source: gc/autocertificazione-0000622963.pdf
+    issued_on: '2026-12-10'
+    matched_exam_records: 23
+    degree_class: L-8
+  - degree_id: D002
+    source: gc/autocertificazione-0000746243.pdf
+    issued_on: '2026-12-10'
+    matched_exam_records: 14
+    degree_class: LM-32
+  sector_mapping_policy: Use the sole matching cluster when all documented component SSDs fall in that
+    cluster; otherwise use Other and retain the component credit split. Do not duplicate integrated-course
+    credits.

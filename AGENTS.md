@@ -8,7 +8,11 @@ This repository builds blank applicant evidence workbooks for master's admission
   `programmes/*.yaml`, not in Python. No workbook is tracked in the repository.
 - Preserve the layout's input fields, table borders, ISO date formats, validations,
   formula IDs, hidden dropdown sheet, and sheet/workbook protection.
-- Never put real applicant data, credentials, or filled workbooks in this repo.
+- Never put real applicant data, credentials, or filled workbooks in this repo,
+  except the user-authorized test profile `tests/fixtures/gc-applicant.yml`.
+  Raw evidence, credentials and filled workbooks must not be committed.
+  User-authorized `example-` workbooks from this fixture may be generated,
+  validated and uploaded as the GitHub Actions artifact `applicant-examples`.
 - Yellow inherited defaults must stay editable. IDs, lookups, durations and checks
   must stay locked. Defaults must stay blank until the row title is entered,
   preserve numeric zero, and stop copying exam grading settings when Degree ID changes.
