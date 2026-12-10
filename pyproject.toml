@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Giovanni Ciatto", email = "giovanni.ciatto@unibo.it" }
 ]
-requires-python = ">=3.11" # Update workflows/check.yml if you change this
+requires-python = ">=3.11" # CI uses the version pinned in .python-version.
 dependencies = [
     "openpyxl==3.1.5",
     "pyyaml==6.0.4",
@@ -75,5 +75,5 @@ tag_format = "v{version}"
 match = "main"
 
 [tool.semantic_release.publish]
-dist_glob_patterns = ["dist/*.xlsx", "dist/*.ods"]
+dist_glob_patterns = ["dist/*.xlsx", "dist/*.ods", "dist/populated/example-*.xlsx"]
 upload_to_vcs_release = true

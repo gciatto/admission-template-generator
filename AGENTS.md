@@ -12,7 +12,8 @@ This repository builds blank applicant evidence workbooks for master's admission
   except the user-authorized test profile `tests/fixtures/gc-applicant.yml`.
   Raw evidence, credentials and filled workbooks must not be committed.
   User-authorized `example-` workbooks from this fixture may be generated,
-  validated and uploaded as the GitHub Actions artifact `applicant-examples`.
+  validated, uploaded as the GitHub Actions artifact `applicant-examples`, and
+  attached to GitHub releases.
 - Yellow inherited defaults must stay editable. IDs, lookups, durations and checks
   must stay locked. Defaults must stay blank until the row title is entered,
   preserve numeric zero, and stop copying exam grading settings when Degree ID changes.

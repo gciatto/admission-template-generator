@@ -38,8 +38,10 @@ GitHub Actions tests and builds **all** programme `.yml` / `.yaml` files on push
 pull requests and manual runs; each run keeps them as the `applicant-templates`
 artifact. It also populates and validates the fixture-based examples with
 LibreOffice, uploading them and their validation report as `applicant-examples`.
-On `main`, a passing run also publishes a GitHub release with the `.xlsx`
-and `.ods` files attached, when its commits call for one: commit messages follow
+CI uses the Python version pinned in `.python-version` on Linux, Windows and macOS.
+On `main`, a passing run also publishes a GitHub release with the blank `.xlsx`
+and `.ods` templates and the populated `example-*.xlsx` workbooks attached, when
+its commits call for one: commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/), and
 [python-semantic-release](https://python-semantic-release.readthedocs.io/) derives
 the version (`feat` = minor, `fix` = patch, `!` = major; `chore`, `ci`, `docs`,
