@@ -183,6 +183,7 @@ def validate(template, populated, data, executable=None):
                 "Exams": "EX",
                 "Work experience": "W",
                 "Language skills": "L",
+                "English proficiency": "L",
                 "Experiences abroad": "AB",
                 "Training": "T",
                 "Other activities": "O",

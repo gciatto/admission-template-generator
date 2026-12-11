@@ -70,6 +70,7 @@ def load_config(path):
             "deadline",
             "topics",
             "language_skills",
+            "language_self_assessment",
         },
         "programme",
     )
@@ -86,8 +87,12 @@ def load_config(path):
             "programme.academic_year must look like 2027/28",
         )
     require(
-        isinstance(programme.get("language_skills", False), bool),
-        "programme.language_skills must be a boolean",
+        programme.get("language_skills", "disabled") in ("all", "english", "disabled"),
+        "programme.language_skills must be all, english or disabled",
+    )
+    require(
+        isinstance(programme.get("language_self_assessment", True), bool),
+        "programme.language_self_assessment must be a boolean",
     )
     topics = programme.get("topics")
     require(isinstance(topics, list) and bool(topics), "programme.topics must be a non-empty list")
@@ -127,7 +132,7 @@ def load_config(path):
     keys(colors.get("palette", {}), set(PALETTE), "colors.palette")
     keys(
         colors.get("tabs", {}),
-        set(NAMES) - {"Legend - Degree types", "Legend - Exam types"},
+        (set(NAMES) | {"English proficiency"}) - {"Legend - Degree types", "Legend - Exam types"},
         "colors.tabs",
     )
     for section in colors.values():
@@ -289,7 +294,14 @@ def verify_ods(path, expected_sheets=None):
     tables = root.findall(".//table:table", ns)
     actual_sheets = [t.get(f"{{{ns['table']}}}name") for t in tables]
     if expected_sheets is None:
-        expected_sheets = [n for n in NAMES if n != "Language skills" or n in actual_sheets]
+        language = (
+            "English proficiency" if "English proficiency" in actual_sheets else "Language skills"
+        )
+        expected_sheets = [
+            language if n == "Language skills" else n
+            for n in NAMES
+            if n != "Language skills" or language in actual_sheets
+        ]
     require(actual_sheets == expected_sheets, "ODS lost worksheets")
     protected = f"{{{ns['table']}}}protected"
     require(all(t.get(protected) == "true" for t in tables), "ODS lost sheet protection")

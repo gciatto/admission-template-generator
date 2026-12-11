@@ -281,8 +281,16 @@ class Builder:
         self.tables: list[dict[str, Any]] = []
         self.countries = json.loads(FILE_COUNTRIES.read_text(encoding="utf-8")) + ["Other"]
         self.config = config
-        if not config["programme"].get("language_skills", False):
+        mode = config["programme"].get("language_skills", "disabled")
+        self.language_sheet = "English proficiency" if mode == "english" else "Language skills"
+        if mode == "disabled":
             del self.sheets["Language skills"]
+        elif mode == "english":
+            self.sheets = {
+                self.language_sheet if n == "Language skills" else n: sheet
+                for n, sheet in self.sheets.items()
+            }
+            self.sheets[self.language_sheet].name = self.language_sheet
 
     def clusters(self, field: str) -> tuple[list[str], str]:
         """Dropdown values and example for a classification: its clusters, then Other."""
@@ -1023,6 +1031,7 @@ class Builder:
                     True,
                 )
                 for h in ("Speaking", "Reading", "Writing", "Listening")
+                if self.config["programme"].get("language_self_assessment", True)
             ],
             choice(
                 "Evidence route",
@@ -1060,16 +1069,30 @@ class Builder:
             ),
             other_details(),
         ]
-        if "Language skills" in sh:
+        if self.language_sheet in sh:
+            if self.language_sheet == "English proficiency":
+                languages[1]["values"] = ["English"]
+                languages[1]["hint"] = (
+                    "English only. One row per English certificate / evidence record."
+                )
             heading(
-                sh["Language skills"],
-                "Language skills",
-                "One row per language / certificate. Self-assessment does not prove a certified "
-                "level. Evidence is required for a claimed certificate.",
+                sh[self.language_sheet],
+                self.language_sheet,
+                (
+                    "English only; one row per certificate / evidence record. "
+                    if self.language_sheet == "English proficiency"
+                    else "One row per language / certificate. "
+                )
+                + (
+                    "Self-assessment does not prove a certified level. "
+                    if self.config["programme"].get("language_self_assessment", True)
+                    else ""
+                )
+                + "Evidence is required for a claimed certificate.",
             )
-            self.declare(sh["Language skills"])
+            self.declare(sh[self.language_sheet])
             self.checked_table(
-                "Language skills",
+                self.language_sheet,
                 "Languages",
                 languages,
                 10,
@@ -1507,58 +1530,126 @@ STEPS = [
     ),
     (
         "Edit yellow cells only",
-        "Everything else is locked. * = required. Click a cell to see how to fill it. Increase a row height to read longer entries.",
+        (
+            "Everything else is locked. * = required. Click a cell to see how to fill it. "
+            "Increase a row height to read longer entries."
+        ),
     ),
     (
         "Choose the section status",
-        "On each category sheet choose Provided or None. Provided = records entered; None = nothing to declare in that category.",
+        (
+            "On each category sheet choose Provided or None. Provided = records entered; "
+            "None = nothing to declare in that category."
+        ),
     ),
     (
         "Use the empty rows",
-        "Examples are locked above each table. Start in row 10 on every input table. Leave unused rows completely empty.",
+        (
+            "Examples are locked above each table. Start in row 10 on every input table. "
+            "Leave unused rows completely empty."
+        ),
     ),
     (
         "Use dropdowns and real dates",
-        "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. Only month known: 1st of the month for starts, last day for ends; say so in Other details.",
+        (
+            "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. "
+            "Only month known: 1st of the month for starts, last day for ends; say so in Other details."
+        ),
     ),
     (
         "Report relevant degrees and passed exams",
-        "Include all degrees and passed exams relevant to eligibility and merit; ideally report all passed exams for every degree. Do not report failed attempts. Exam date is the date the successful result was recorded. Include qualifications and exams matching the non-Other types in the legends: these groups matter for the call’s curricular requirements. Do not omit them just because other evidence is in the transcript.",
+        (
+            "Include all degrees and passed exams relevant to eligibility and merit; ideally report "
+            "all passed exams for every degree. Do not report failed attempts. Exam date is the date "
+            "the successful result was recorded. Include qualifications and exams matching the "
+            "non-Other types in the legends: these groups matter for the call’s curricular requirements. "
+            "Do not omit them just because other evidence is in the transcript."
+        ),
     ),
     (
         "Classify honestly",
-        "Use Degree type and Exam type consistently with the respective legend sheets. Select the type containing the official code on your transcript; if no code is stated, select the closest subject description. Use Other only when none fits. Declare types honestly: the committee will double-check them against your documents. A listed type alone does not establish eligibility; the call’s combinations and credit requirements still apply.",
+        (
+            "Use Degree type and Exam type consistently with the respective legend sheets. Select "
+            "the type containing the official code on your transcript; if no code is stated, select "
+            "the closest subject description. Use Other only when none fits. Declare types honestly: "
+            "the committee will double-check them against your documents. A listed type alone does "
+            "not establish eligibility; the call’s combinations and credit requirements still apply."
+        ),
     ),
     (
         "Qualification cycles and formal duration",
-        "Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often 48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale, usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an integrated UK MSci/MEng is often 48 months. Use your institution’s actual official duration, not these examples or your elapsed study time. Other qualifications: explain in Other details and leave Qualification level blank.",
+        (
+            "Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often "
+            "48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale, "
+            "usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification "
+            "combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an "
+            "integrated UK MSci/MEng is often 48 months. Use your institution’s actual official "
+            "duration, not these examples or your elapsed study time. Other qualifications: explain "
+            "in Other details and leave Qualification level blank."
+        ),
     ),
     (
         "Overall average and final degree grade",
-        "Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside Italy, report the official overall institutional (C)GPA or cumulative average, e.g. 3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the final degree grade only if no overall average is available. If still studying, use the average so far. Identify the measure, source and scale direction in Other details.",
+        (
+            "Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded "
+            "exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the "
+            "media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside "
+            "Italy, report the official overall institutional (C)GPA or cumulative average, e.g. "
+            "3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the "
+            "final degree grade only if no overall average is available. If still studying, use the "
+            "average so far. Identify the measure, source and scale direction in Other details."
+        ),
     ),
     (
         "Separate overall and exam grading scales",
-        "Overall grade scale minimum / pass threshold / maximum describe the reported overall average or final grade, not individual exams. Record the institution’s actual values; an unknown passing threshold stays blank with an explanation. Example: an overall GPA may use 0–4 while individual exams use letters. Italy’s weighted average uses /30, whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric higher is better). Exam rows inherit these defaults; override them when an exam differs.",
+        (
+            "Overall grade scale minimum / pass threshold / maximum describe the reported overall "
+            "average or final grade, not individual exams. Record the institution’s actual values; "
+            "an unknown passing threshold stays blank with an explanation. Example: an overall GPA "
+            "may use 0–4 while individual exams use letters. Italy’s weighted average uses /30, "
+            "whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum "
+            "and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric "
+            "higher is better). Exam rows inherit these defaults; override them when an exam differs."
+        ),
     ),
     (
         "Other and unknown values",
-        "No option fits: choose Other and explain in Other details. Value unknown and no hint gives an estimate: leave it blank and explain why in Other details.",
+        (
+            "No option fits: choose Other and explain in Other details. Value unknown and no hint "
+            "gives an estimate: leave it blank and explain why in Other details."
+        ),
     ),
     (
         "Link records using ID-fields",
-        "ID-columns fill automatically when you enter a row title, assigning a unique row code such as D001 or W001. These are row references, not identity documents. They let you cross-reference activities and help the committee process records. Enter Degrees first and select the matching Degree ID-field for each exam. For the same internship on Work experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear.",
+        (
+            "ID-columns fill automatically when you enter a row title, assigning a unique row code "
+            "such as D001 or W001. These are row references, not identity documents. They let you "
+            "cross-reference activities and help the committee process records. Enter Degrees first "
+            "and select the matching Degree ID-field for each exam. For the same internship on Work "
+            "experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s "
+            "Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear."
+        ),
     ),
     (
         "Check carried-forward settings",
-        "A new row copies some values from the row above; exams copy exam grading from their degree, not its overall-grade scale. These yellow defaults are editable: check each one and overwrite it if different.",
+        (
+            "A new row copies some values from the row above; exams copy exam grading from their "
+            "degree, not its overall-grade scale. These yellow defaults are editable: check each "
+            "one and overwrite it if different."
+        ),
     ),
     (
         "Check before submitting",
-        "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details explains it. No warnings does not mean complete or verified.",
+        (
+            "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details "
+            "explains it. No warnings does not mean complete or verified."
+        ),
     ),
     (
         "Save and submit",
-        "Save as .xlsx with your name or application number. Keep the provided row order; filtering is allowed, sorting and row insertion are blocked.",
+        (
+            "Save as .xlsx with your name or application number. Keep the provided row order; "
+            "filtering is allowed, sorting and row insertion are blocked."
+        ),
     ),
 ]

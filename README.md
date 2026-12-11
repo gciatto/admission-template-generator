@@ -24,7 +24,7 @@ programme:
   name: My Master Programme
   academic_year: '2027/28'
   topics: [statistics, computing]
-  language_skills: false
+  language_skills: disabled
 
 degree_classes:
   - name: Statistics
@@ -45,8 +45,19 @@ exam_sectors:
   call. Each group needs a unique name, a description and `{code, en, it}` entries.
   A code belongs to only one group within each classification. **Other** is added
   automatically; dropdowns show group names, while legends explain their codes.
-- `topics` supplies relevance guidance. `language_skills: true` enables the optional
-  language sheet; it defaults to `false`.
+- `topics` supplies relevance guidance. `language_skills` accepts `disabled` (default),
+  `all` (Language skills), or `english` (English proficiency, English records only).
+  `language_self_assessment: true` (default) includes the four CEFR self-assessment
+  columns; set it to `false` to omit them in either enabled mode. For example:
+
+  ```yaml
+  language_skills: english
+  language_self_assessment: false
+  ```
+
+  Replace the former boolean `language_skills` values with `all` / `disabled`.
+  The example populator maps English records to English proficiency, omits other
+  languages and disabled self-assessments, and reports each omission.
 - Optional `institution`, `url` and `deadline` customize the front page and reference
   date. Use an ISO date for the deadline, e.g. `'2027-05-20'`. Optional `colors`
   customize the palette and tabs; quote hex values such as `'#FFF2A6'`.
@@ -83,7 +94,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | Degrees | Up to 8 qualifications: credits, duration, overall average or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 passed exams: linked degree, exam date, credits, grade, grading system, honours and exam type; supports eligibility and merit review. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
-| Language skills | Optional, up to 20 records: native language, certification and separate CEFR self-assessments. |
+| Language skills / English proficiency | Configurable, up to 20 records: certification, optional score/scale, and configurable CEFR self-assessment columns. |
 | Experiences abroad | Up to 30 physical stays abroad for study, work, research or other activities. |
 | Training | Up to 30 courses, internships and other educational activities. |
 | Other activities | Up to 30 projects, open-source contributions, awards and other relevant activities. |

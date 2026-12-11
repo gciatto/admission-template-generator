@@ -11,8 +11,8 @@ import openpyxl
 import yaml
 from test_generate import CONFIG, SOFFICE
 
-from tools.build_layout import OVERALL_GRADE
-from tools.generate import build
+from tools.build_layout import OVERALL_GRADE, Builder
+from tools.generate import build, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.validate import main as validate_main
 from tools.validate import validate
@@ -152,6 +152,24 @@ class PopulationTests(unittest.TestCase):
                                 self.assertEqual(actual.value, cell.value)
                 if expected == "Other":
                     self.assertTrue(any("mapped to Other" in n for n in notices))
+
+    def test_english_only_population_omits_other_languages_and_disabled_self_assessments(self):
+        config = load_config(CONFIG)
+        config["programme"].update(language_skills="english", language_self_assessment=False)
+        template = self.output / "english.xlsx"
+        Builder(config).build().save(template)
+        data = applicant()
+        data["sections"]["Language skills"].append({"Language": "French", "Certified CEFR": "B1"})
+        target, notices = populate(template, data, self.output / "filled")
+        wb = openpyxl.load_workbook(target)
+        ws = wb["English proficiency"]
+        fields, _, _ = table_fields(ws)
+        self.assertEqual(ws.cell(10, fields["Language"]).value, "English")
+        self.assertIsNone(ws.cell(11, fields["Language"]).value)
+        self.assertNotIn("Speaking self-assessment", fields)
+        self.assertTrue(any("non-English" in notice for notice in notices))
+        self.assertTrue(any("Speaking self-assessment omitted" in notice for notice in notices))
+        self.assertTrue(ws["A10"].protection.locked)
 
     def test_population_rejects_bad_fields_types_capacities_and_source_overwrite(self):
         variants = []

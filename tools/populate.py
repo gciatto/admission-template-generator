@@ -91,9 +91,17 @@ def workbook_updates(workbook, data):
             isinstance(records, list) and all(isinstance(r, dict) for r in records),
             f"{name}: expected a list of records",
         )
-        if name == "Language skills" and name not in workbook.sheetnames:
-            notices.append("Language skills: omitted by this programme")
-            continue
+        if name == "Language skills":
+            if "English proficiency" in workbook.sheetnames:
+                name = "English proficiency"
+            elif name not in workbook.sheetnames:
+                notices.append("Language skills: omitted by this programme")
+                continue
+        if name == "English proficiency":
+            omitted = sum(r.get("Language") != "English" for r in records)
+            if omitted:
+                notices.append(f"English proficiency: omitted {omitted} non-English record(s)")
+            records = [r for r in records if r.get("Language") == "English"]
         require(
             name in workbook.sheetnames and bool(workbook[name].tables),
             f"Unknown input section: {name}",
@@ -105,6 +113,12 @@ def workbook_updates(workbook, data):
             updates[name, "B5"] = "Provided"
         for r, record in enumerate(records, start):
             values = {k: v for k, v in record.items() if not k.startswith("_")}
+            if name in ("Language skills", "English proficiency"):
+                for skill in ("Speaking", "Reading", "Writing", "Listening"):
+                    field = f"{skill} self-assessment"
+                    if field in values and field not in fields:
+                        values.pop(field)
+                        notices.append(f"{name} row {r}: {field} omitted by this programme")
             require(not values.keys() - fields.keys(), f"{name} row {r}: unknown fields")
             require(
                 values.get(list(fields)[1]) not in (None, ""),

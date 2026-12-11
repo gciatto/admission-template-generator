@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 import openpyxl
 import yaml
 
-from tools.build_layout import PERSONAL_START, REFERENCE_CELL, Builder
+from tools.build_layout import PERSONAL_START, QUALIFICATIONS, REFERENCE_CELL, Builder
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
 CONFIG = ROOT / "programmes/digital-transformation-management.yml"
@@ -116,21 +116,78 @@ class GeneratorTests(unittest.TestCase):
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
         self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
 
-    def test_language_sheet_is_optional_and_legends_have_no_tab_color(self):
-        for enabled in (False, True):
-            cfg = deepcopy(self.config)
-            cfg["programme"]["language_skills"] = enabled
-            wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
-            self.assertEqual("Language skills" in wb.sheetnames, enabled)
-            summary = [cell.value for cell in wb["Instructions"]["A"]]
-            self.assertEqual("Language skills" in summary, enabled)
-            for name in ("Legend - Degree types", "Legend - Exam types"):
-                self.assertIsNone(wb[name].sheet_properties.tabColor)
+    def test_language_modes_and_self_assessment_columns(self):
+        for mode in ("disabled", "all", "english"):
+            for assessment in (False, True):
+                with self.subTest(mode=mode, assessment=assessment):
+                    cfg = deepcopy(self.config)
+                    cfg["programme"].update(
+                        language_skills=mode, language_self_assessment=assessment
+                    )
+                    wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
+                    name = "English proficiency" if mode == "english" else "Language skills"
+                    self.assertEqual(name in wb.sheetnames, mode != "disabled")
+                    summary = [cell.value for cell in wb["Instructions"]["A"]]
+                    self.assertEqual(name in summary, mode != "disabled")
+                    if mode != "disabled":
+                        ws = wb[name]
+                        fields = {
+                            str(c.value).removesuffix(" *"): c.coordinate for c in ws[9] if c.value
+                        }
+                        self.assertEqual("Speaking self-assessment" in fields, assessment)
+                        self.assertIn("Score", fields)
+                        self.assertIn("Score scale", fields)
+                        self.assertTrue(ws.protection.sheet)
+                        self.assertTrue(wb.security.lockStructure)
+                        if mode == "english":
+                            rule = next(v for v in ws.data_validations.dataValidation if "B10" in v)
+                            source, area = next(wb.defined_names[rule.formula1].destinations)
+                            self.assertEqual([r[0].value for r in wb[source][area]], ["English"])
+                            self.assertIn(
+                                "'English proficiency'!",
+                                " ".join(str(c.value) for row in wb["Instructions"] for c in row),
+                            )
+                    for legend in ("Legend - Degree types", "Legend - Exam types"):
+                        self.assertIsNone(wb[legend].sheet_properties.tabColor)
         isi = load_config(ROOT / "programmes/computer-science-engineering-ies.yml")
-        self.assertTrue(isi["programme"]["language_skills"])
-        self.assertFalse(self.config["programme"]["language_skills"])
+        self.assertEqual(isi["programme"]["language_skills"], "all")
+        self.assertEqual(self.config["programme"]["language_skills"], "disabled")
         cfg["programme"].pop("language_skills")
         self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
+
+    def test_review_guidance_personal_layout_and_grade_scales(self):
+        wb = Builder(self.config).build()
+        instructions = wb["Instructions"]
+        self.assertEqual(instructions["A5"].value, "Applicant details")
+        self.assertEqual(instructions["A8"].value, "First name(s) *")
+        self.assertFalse(instructions["B10"].protection.locked)
+        self.assertEqual(instructions["B10"].number_format, "yyyy-mm-dd")
+        text = " ".join(str(c.value) for row in instructions for c in row if c.data_type != "f")
+        for expected in (
+            "ID-columns",
+            "W001",
+            "AB001",
+            "3.6",
+            "105/110",
+            "double-check",
+            "passed exams",
+        ):
+            self.assertIn(expected, text)
+        for removed in ("expanded copy", "A blank table is not", "Attach evidence"):
+            self.assertNotIn(removed, text)
+        self.assertEqual(wb["Legend - Degree types"]["A6"].value, "Degree type")
+        self.assertEqual(wb["Legend - Exam types"]["A6"].value, "Exam type")
+        self.assertEqual(
+            [c.value for row in wb["Lists"] for c in row if c.value in QUALIFICATIONS],
+            QUALIFICATIONS,
+        )
+        degree_fields = {c.value for c in wb["Degrees"][9]}
+        self.assertIn("Overall grade scale maximum", degree_fields)
+        self.assertIn("Exam scale maximum", degree_fields)
+        exam_fields = {c.value for c in wb["Exams"][9]}
+        self.assertNotIn("Result *", exam_fields)
+        self.assertNotIn("Result date *", exam_fields)
+        self.assertIn("Exam date *", exam_fields)
 
     def test_removed_fields_and_personal_details(self):
         wb = Builder(self.config).build()
@@ -171,7 +228,10 @@ class GeneratorTests(unittest.TestCase):
     def test_reject_ambiguous_or_unsafe_configuration(self):
         variants = []
         bad = deepcopy(self.config)
-        bad["programme"]["language_skills"] = "false"
+        bad["programme"]["language_skills"] = "invalid"
+        variants.append(bad)
+        bad = deepcopy(self.config)
+        bad["programme"]["language_self_assessment"] = "true"
         variants.append(bad)
         bad = deepcopy(self.config)
         bad["degree_classes"][1]["codes"] = bad["degree_classes"][0]["codes"]
