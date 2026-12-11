@@ -1497,7 +1497,7 @@ STEPS = [
     ),
     (
         "Choose the section status",
-        "On each category sheet choose Provided or None. A blank table is not a declaration of no experience.",
+        "On each category sheet choose Provided or None. Provided = records entered; None = nothing to declare in that category.",
     ),
     (
         "Use the empty rows",
