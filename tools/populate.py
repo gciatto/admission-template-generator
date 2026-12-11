@@ -43,13 +43,19 @@ def table_fields(sheet):
     return fields, header + 1, end
 
 
+def _bounds(area):
+    min_col, min_row, max_col, max_row = range_boundaries(area.replace("$", ""))
+    return min_row, max_row, min_col, max_col
+
+
 def list_values(workbook, validation):
     name = validation.formula1
     require(name in workbook.defined_names, f"Unknown dropdown source: {name}")
     return [
         cell.value
         for sheet, area in workbook.defined_names[name].destinations
-        for row in workbook[sheet][area]
+        # A one-option list ('Lists'!$K$1) is a single cell, so iterate its bounds, not ws[area].
+        for row in workbook[sheet].iter_rows(*_bounds(area))
         for cell in row
         if cell.value not in (None, "")
     ]
