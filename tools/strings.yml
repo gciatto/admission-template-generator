@@ -1,0 +1,726 @@
+# Every literal text written into the generated workbooks, by sheet.
+# Keys are stable identifiers used by tools/build_layout.py; values are what applicants see.
+# Repeated texts are defined once with an &anchor and reused with *alias (or `<<: *alias`).
+# Quote values YAML would otherwise turn into booleans, numbers or dates ('Yes', '2024-01-01').
+# Placeholders in braces ({header}, {skill}, {topics}) are filled in by the generator.
+
+workbook:
+  # Shared by every sheet: document title, validation pop-ups, generic table parts.
+  title_suffix: " — applicant evidence"
+  default_topics: computing, business or digital transformation
+  other: &other Other
+  calculated: Calculated
+  automatic: Automatic; do not edit
+  required_mark: " *"
+  prompts:
+    default: Use the specified format or choose a listed value.
+    empty: Choose a listed value or use the specified format.
+    title: How to fill this cell
+    date_suffix: Shown as yyyy-mm-dd.
+  errors:
+    title: Check your entry
+    message: Use the listed values or the expected data type.
+  status:
+    label: Status *
+    options: [Not started, Provided, 'None']
+    guide: Provided = you entered rows below. None = nothing to declare here.
+  id_hint: Automatic ID-field; do not edit.
+  check:
+    header: Check
+    missing: "Missing {header}; "
+    invalid_date: "Invalid date: {header}; "
+    invalid_number: "Invalid number: {header}; "
+    invalid_choice: "Invalid choice: {header}; "
+    specify_other: "Specify Other; "
+    overlapping: "Overlapping dates: committee review; "
+
+instructions:
+  name: Instructions
+  title: Applicant evidence workbook
+  note: >-
+    Complete this workbook and submit it together with the documents you reference.
+    No macros are required.
+  programme_note: Complete your details below, then follow the instructions. No macros are required.
+  applicant_details:
+    title: &applicant_details Applicant details
+    headers:
+      field: Field
+      answer: Your answer
+      guidance: Expected format / guidance
+      example: Example (do not copy)
+    fields:
+      first_name:
+        label: First name(s) *
+        example: Alex
+        hint: &write_in_full >-
+          Write in full; expand national abbreviations, e.g. MD → Mohammed, even if used on
+          your ID.
+      surname:
+        label: Surname(s) *
+        example: Example
+        hint: *write_in_full
+      birth_date:
+        label: Birth date *
+        example: '2001-04-15'
+        hint: Real date; displayed yyyy-mm-dd.
+      birth_place:
+        label: Birth place *
+        example: Bologna, Italy
+        hint: City and country.
+      citizenship:
+        label: Citizenship *
+        example: &italy IT — Italy
+        hint: Select your main citizenship.
+    reference_date:
+      label: Reference date *
+      hint: Use the application deadline. All ongoing durations stop on this date.
+  summary:
+    title: Section summary
+    headers:
+      section: Section
+      status: Declared status
+      rows: Rows entered
+      warnings: Rows with warnings
+      check: Section check
+    applicant_row:
+      section: *applicant_details
+      status: Required
+      missing: Complete all required personal fields.
+    checks:
+      not_started: Choose Provided or None
+      none_conflicts: None conflicts with entered rows
+      provided_empty: Add rows or choose None
+      warnings: Review red Check cells
+      ok: Review evidence before submission
+  steps_title: Instructions
+  colours:
+    input: Yellow = input
+    guidance: Blue = guidance
+    example: Pink = example
+    formula: Grey = formula
+    review: Red = review
+  steps:
+    - title: Start with your details
+      text: >-
+        Complete the personal fields above and enter the application deadline as Reference date.
+    - title: Edit yellow cells only
+      text: >-
+        Everything else is locked. * = required. Click a cell to see how to fill it.
+        Increase a row height to read longer entries.
+    - title: Choose the section status
+      text: >-
+        On each category sheet choose Provided or None. Provided = records entered;
+        None = nothing to declare in that category.
+    - title: Use the empty rows
+      text: >-
+        Examples are locked above each table. Start in row 10 on every input table.
+        Leave unused rows completely empty.
+    - title: Use dropdowns and real dates
+      text: >-
+        Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format.
+        Only month known: 1st of the month for starts, last day for ends; say so in Other details.
+    - title: Report relevant degrees and passed exams
+      text: >-
+        Include all degrees and passed exams relevant to eligibility and merit; ideally report
+        all passed exams for every degree. Do not report failed attempts. Exam date is the date
+        the successful result was recorded. Include qualifications and exams matching the
+        non-Other types in the legends: these groups matter for the call’s curricular requirements.
+        Do not omit them just because other evidence is in the transcript.
+    - title: Classify honestly
+      text: >-
+        Use Degree type and Exam type consistently with the respective legend sheets. Select
+        the type containing the official code on your transcript; if no code is stated, select
+        the closest subject description. Use Other only when none fits. Declare types honestly:
+        the committee will double-check them against your documents. A listed type alone does
+        not establish eligibility; the call’s combinations and credit requirements still apply.
+    - title: Qualification cycles and formal duration
+      text: >-
+        Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often
+        48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale,
+        usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification
+        combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an
+        integrated UK MSci/MEng is often 48 months. Use your institution’s actual official
+        duration, not these examples or your elapsed study time. Other qualifications: explain
+        in Other details and leave Qualification level blank.
+    - title: Overall average and final degree grade
+      text: >-
+        Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded
+        exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the
+        media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside
+        Italy, report the official overall institutional (C)GPA or cumulative average, e.g.
+        3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the
+        final degree grade only if no overall average is available. If still studying, use the
+        average so far. Identify the measure, source and scale direction in Other details.
+    - title: Separate overall and exam grading scales
+      text: >-
+        Overall grade scale minimum / pass threshold / maximum describe the reported overall
+        average or final grade, not individual exams. Record the institution’s actual values;
+        an unknown passing threshold stays blank with an explanation. Example: an overall GPA
+        may use 0–4 while individual exams use letters. Italy’s weighted average uses /30,
+        whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum
+        and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric
+        higher is better). Exam rows inherit these defaults; override them when an exam differs.
+    - title: Other and unknown values
+      text: >-
+        No option fits: choose Other and explain in Other details. Value unknown and no hint
+        gives an estimate: leave it blank and explain why in Other details.
+    - title: Link records using ID-fields
+      text: >-
+        ID-columns fill automatically when you enter a row title, assigning a unique row code
+        such as D001 or W001. These are row references, not identity documents. They let you
+        cross-reference activities and help the committee process records. Enter Degrees first
+        and select the matching Degree ID-field for each exam. For the same internship on Work
+        experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s
+        Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear.
+    - title: Check carried-forward settings
+      text: >-
+        A new row copies some values from the row above; exams copy exam grading from their
+        degree, not its overall-grade scale. These yellow defaults are editable: check each
+        one and overwrite it if different.
+    - title: Check before submitting
+      text: >-
+        Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details
+        explains it. No warnings does not mean complete or verified.
+    - title: Save and submit
+      text: >-
+        Save as .xlsx with your name or application number. Keep the provided row order;
+        filtering is allowed, sorting and row insertion are blocked.
+
+degrees:
+  name: Degrees
+  title: Degrees
+  note: >-
+    One row per degree, including one still in progress. Classify honestly using Legend -
+    Degree types; the committee will verify types. Overall-grade scales and exam grading
+    defaults are separate. See Instructions. * = required.
+  columns:
+    id: &id_column
+      header: ID
+    degree_title:
+      header: Degree title
+      example: BSc Computer Science
+      hint: Official title as on your certificate; add an English translation if useful.
+    qualification_level:
+      header: Qualification level
+      options:
+        - "Bachelor’s degree / first-cycle qualification\n(laurea)"
+        - "Master’s degree / second-cycle qualification\n(laurea magistrale)"
+        - "Single-cycle qualification\n(laurea magistrale a ciclo unico)"
+      hint: >-
+        Select the cycle, not the subject. See Instructions for examples. A different
+        qualification (e.g. doctorate): leave blank and explain in Other details.
+    institution:
+      header: &institution Institution
+      example: Example University
+      hint: Official awarding institution.
+    enrolment_date:
+      header: Enrolment date
+      example: '2021-09-01'
+      hint: >-
+        First enrolment in this programme. Day unknown: use the 1st of the month and say so in
+        Other details.
+    status:
+      header: Status
+      options: [Graduated, Graduating]
+      hint: Graduated = degree awarded. Graduating = still studying.
+    graduation_date:
+      header: Graduation date
+      example: '2024-07-15'
+      hint: Award date. Graduated only.
+    expected_graduation:
+      header: Expected graduation
+      example: '2027-07-15'
+      hint: Your best estimate. Graduating only.
+    formal_duration:
+      header: Formal duration (months)
+      example: 36
+      hint: >-
+        Official full-time length, not your own time. Italy: laurea 36, magistrale 24,
+        single-cycle usually 60 or 72. UK taught master’s often 12; US bachelor’s often 48.
+    actual_duration:
+      header: Actual duration (months)
+      hint: Completed only; elapsed days / 30.4375.
+    degree_type:
+      header: &degree_type Degree type
+      hint: >-
+        See Legend - Degree types: cluster of the class on your certificate (e.g. L-31).
+        No class stated: closest description.
+    hours_per_credit:
+      header: &hours_per_credit Hours per credit
+      example: 25
+      hint: 'Total study workload per credit. Not stated? Italy (CFU) and ECTS: 25.'
+    total_credits:
+      header: Total credits in the programme
+      example: 180
+      hint: >-
+        Credits needed to graduate, in this degree's own system. Italy: laurea 180,
+        magistrale 120. No credits (e.g. PhD): leave blank, explain in Other details.
+    credits_acquired:
+      header: Total credits acquired by the candidate
+      example: 180
+      hint: Passed or recognised credits so far, including the final exam / thesis if done.
+    overall_grade:
+      header: Overall average / final grade
+      example: 27.5
+      hint: >-
+        Italy: weighted exam average in /30, excluding the final thesis mark. Elsewhere:
+        official overall (C)GPA / average; final degree grade only if no average is available.
+        Identify the measure and source in Other details; do not convert it.
+    overall_scale_minimum:
+      header: Overall grade scale minimum
+      example: 0
+      hint: >-
+        Lowest possible value on the reported overall grade’s scale; not necessarily the exam
+        scale.
+    overall_pass_threshold:
+      header: Overall grade pass threshold
+      example: 18
+      hint: >-
+        Minimum passing overall grade (or maximum passing value if lower is better). Unknown:
+        leave blank and explain in Other details.
+    overall_scale_maximum:
+      header: Overall grade scale maximum
+      example: 30
+      hint: >-
+        Highest possible value on the reported overall grade’s scale, excluding honours. See
+        Instructions for examples.
+    exam_scale_minimum:
+      header: Exam scale minimum
+      example: 0
+      hint: 'Lowest possible exam grade. Italy: 0.'
+    exam_pass_threshold:
+      header: Exam pass threshold
+      example: 18
+      hint: &italy_pass 'Lowest passing grade. Italy: 18.'
+    exam_scale_maximum:
+      header: Exam scale maximum
+      example: 30
+      hint: &italy_max 'Highest grade, without honours. Italy: 30.'
+    exam_grading_system:
+      header: Exam grading system
+      options: &grading_systems
+        - Numeric (higher is better)
+        - Numeric (lower is better)
+        - Pass/fail
+        - Letter grade
+        - Attendance only
+        - *other
+      hint: 'How most exams of this degree are graded. Italy: Numeric (higher is better).'
+    other_details:
+      header: &other_details Other details
+      example: Weighted exam average, /30, higher is better; official transcript.
+      hint: >-
+        Identify the overall grade measure, source and scale direction. Explain missing values
+        or Other types.
+  checks:
+    graduation_date: "Add graduation date; "
+    expected_graduation: "Add expected graduation; "
+    graduation_before_enrolment: "Graduation before enrolment; "
+    credits_exceed: "Acquired credits exceed total; "
+    hours_per_credit: "Add hours per credit or explain in Other details; "
+    overall_measure: "Identify overall grade measure and source in Other details; "
+    overall_scale_invalid: "Invalid overall grade scale; "
+    overall_outside: "Overall grade outside range; "
+    overall_scale_incomplete: "Complete overall grade scale; "
+    overall_threshold_invalid: "Invalid overall grade pass threshold; "
+
+exams:
+  name: Exams
+  title: Exams
+  note: >-
+    Passed exams only: ideally all passed exams for every degree; include those relevant
+    to eligibility and merit. Classify honestly using Legend - Exam types; the committee
+    will verify classifications. Degree ID-fields load editable exam grading defaults.
+  columns:
+    id: *id_column
+    exam_title:
+      header: Exam title
+      example: Algorithms
+      hint: 'As on the transcript. Integrated course with one grade: one row.'
+    degree_id:
+      header: Degree ID
+      example: D001
+      hint: >-
+        Select the ID-field code from Degrees (D001 = first degree). Loads its exam grading
+        defaults, not its overall-grade scale.
+    exam_date:
+      header: Exam date
+      example: '2024-06-20'
+      hint: Date the successful exam result was recorded on the transcript. Passed exams only.
+    credits:
+      header: Credits
+      example: 6
+      hint: 'Course credits in the degree''s system (Italy: CFU).'
+    hours_per_credit:
+      header: *hours_per_credit
+      hint: From the linked degree.
+    grading_system:
+      header: Grading system
+      options: *grading_systems
+      hint: >-
+        Copied from the linked degree; change it if this exam differs. Numeric needs
+        minimum, pass and maximum; otherwise leave them blank.
+    grade:
+      header: Grade
+      example: 28
+      hint: >-
+        Passed exams only. Numeric: the recorded grade (30 e lode: 30, Honours Yes).
+        Pass/fail: Pass. Attendance only: Attended. Letter/other: as recorded.
+    scale_minimum:
+      header: Scale minimum
+      example: 0
+      hint: 'Lowest possible grade. Italy: 0.'
+    pass_threshold:
+      header: Pass threshold
+      example: 18
+      hint: *italy_pass
+    scale_maximum:
+      header: Scale maximum
+      example: 30
+      hint: *italy_max
+    honours:
+      header: Honours
+      options: &yes_no_na ['Yes', 'No', Not applicable]
+      example: 'No'
+      hint: Yes for lode / cum laude / distinction.
+    exam_type:
+      header: &exam_type Exam type
+      hint: >-
+        See Legend - Exam types: cluster of the SSD on your transcript. Several SSDs:
+        the one with most credits. None stated: closest description.
+    other_details: &other_details_column
+      header: *other_details
+      example: ''
+      hint: 'Other: explain. Same activity elsewhere: cite its ID-field (e.g. Also AB001).'
+  grades:
+    pass: Pass
+    attended: Attended
+  # Check-message words that highlight the grade or scale cells in red.
+  highlight:
+    grade: Grade
+    scale: scale
+  checks:
+    unknown_degree: "Unknown degree ID; "
+    invalid_scale: "Invalid numeric scale; "
+    incomplete_scale: "Complete numeric scale; "
+    clear_scale: "Clear non-numeric scale; "
+    grade_outside: "Grade outside range; "
+    grade_numeric: "Grade must be numeric; "
+    grade_pass: "Passed exams only: grade must be Pass; "
+    grade_attended: "Passed exams only: grade must be Attended; "
+    grade_letter: "Grade must be a letter grade; "
+    grade_below_threshold: "Passed exams only: grade does not meet pass threshold; "
+
+work_experience:
+  name: Work experience
+  title: Work experience
+  note: >-
+    One row per role. Include internships and volunteering; clearly identify their
+    type. Pink rows are examples. * = required.
+  columns:
+    id: *id_column
+    position:
+      header: Position
+      example: Junior data analyst
+      hint: Short role title.
+    employer:
+      header: Employer
+      example: Example Ltd
+      hint: Organisation name.
+    country: &country_column
+      header: &country Country
+      example: *italy
+      hint: 'Online or remote: the country where you were based. Not listed: Other.'
+    city:
+      header: City
+      example: Bologna
+      hint: 'Work location. Remote: the city where you lived.'
+    start_date: &start_date_column
+      header: Start date
+      example: '2024-01-01'
+      hint: 'Day unknown: use the 1st of the month and say so in Other details.'
+    end_date: &end_date_column
+      header: End date
+      example: '2024-06-30'
+      hint: 'Blank if ongoing. Day unknown: use the last day of the month.'
+    ongoing: &ongoing_column
+      header: Ongoing?
+      options: &yes_no ['Yes', 'No']
+      example: 'No'
+      hint: 'Yes: leave End date blank.'
+    duration: &duration_column
+      header: Duration (months)
+      hint: >-
+        Calendar duration through reference date; inclusive days / 30.4375.
+        Not an eligibility score.
+    activity_type:
+      header: &activity_type Activity type
+      options: [Employment, Internship, Volunteering, Self-employed, *other]
+      hint: Select the relationship.
+    hours_per_week:
+      header: Hours per week
+      example: 40
+      hint: 'Contract hours. Full-time, hours not stated: 40. Varying: average.'
+    relevance: &relevance_column
+      header: Role / why relevant
+      example: Built a reporting tool used to plan production.
+      hint: >-
+        Max 300 characters: what you did and why it matters for {topics}.
+    other_details: *other_details_column
+  checks: &period_checks
+    end_date: "Add end date; "
+    ongoing_end_date: "Ongoing: clear end date; "
+    end_before_start: "End before start; "
+    reference_date: "Set reference date in Instructions; "
+    after_reference: "Starts after reference date; "
+
+language_skills:
+  name: Language skills
+  english_name: English proficiency
+  notes:
+    all: "One row per language / certificate. "
+    english: "English only; one row per certificate / evidence record. "
+    self_assessment: "Self-assessment does not prove a certified level. "
+    evidence: Evidence is required for a claimed certificate.
+  columns:
+    id: *id_column
+    language:
+      header: Language
+      options:
+        - English
+        - Italian
+        - French
+        - German
+        - Spanish
+        - Portuguese
+        - Arabic
+        - Chinese
+        - Russian
+        - Turkish
+        - Persian
+        - *other
+      hint: 'Other: specify language in Other details.'
+      english_hint: English only. One row per English certificate / evidence record.
+    native:
+      header: Native?
+      options: *yes_no
+      example: 'No'
+      hint: Native is not a CEFR certificate level.
+    certified_cefr:
+      header: Certified CEFR
+      options: [A1, A2, B1, B2, C1, C2, Not assessed, *other, Not stated]
+      example: B2
+      hint: 'No certificate: Not assessed. Certificate without a CEFR level: Not stated.'
+    self_assessment:
+      header: "{skill} self-assessment"
+      skills: [Speaking, Reading, Writing, Listening]
+      options: [A1, A2, B1, B2, C1, C2, Not assessed, *other]
+      example: B2
+      hint: 'Your own CEFR level, e.g. from your Europass CV. Native language: Not assessed.'
+    evidence_route:
+      header: Evidence route
+      options:
+        - Language certificate
+        - English-taught qualification
+        - Transcript language exam
+        - Native declaration
+        - Self-assessment only
+        - *other
+      hint: Select the evidence you actually submit.
+    certificate_type:
+      header: Certificate type
+      options: [IELTS, TOEFL, Cambridge, University language centre, *other, Not applicable]
+      example: Cambridge
+    issuer:
+      header: Issuer
+      example: Cambridge English
+      hint: Official certificate / evidence provider.
+    certificate_date:
+      header: Certificate date
+      example: '2025-06-01'
+      hint: Award / test date, if applicable.
+    score:
+      header: Score
+      example: 175
+      hint: Optional original score.
+    score_scale:
+      header: Score scale
+      example: 80;230
+      hint: Two numeric bounds separated by ;, e.g. 80;230. No conversion.
+    other_details: *other_details_column
+  checks:
+    score_scale: "Score scale: enter two increasing numeric bounds separated by ;. "
+    certificate: "Add certificate issuer and date; "
+
+experiences_abroad:
+  name: Experiences abroad
+  title: Experiences abroad
+  note: >-
+    Physical stays outside your home country. Also listed on another sheet (e.g. an
+    internship in Training)? Add it here too and cite its ID, e.g. T002, in Other details.
+  home_country: >-
+    Abroad = outside your home country, i.e. the country where you have spent most of your
+    life (if tied, the one with the longest residence). Durations are calendar months
+    (days / 30.4375), not awarded points. Overlapping periods and self-classifications
+    require committee review.
+  columns:
+    id: *id_column
+    experience_type:
+      header: Experience type
+      options: [Study exchange, Internship, Work, Research, Volunteering, *other]
+      hint: Physical stay outside your home country.
+    host_organisation:
+      header: Host organisation
+      example: Example University
+      hint: Employer / university / host.
+    host_country:
+      <<: *country_column
+      header: Host country
+    host_city:
+      header: Host city
+      example: Berlin
+      hint: Physical location.
+    participation:
+      header: Participation
+      options: [In person, Hybrid, Remote, *other]
+      remote: Remote
+      hint: Remote activity is flagged for committee review.
+    start_date: *start_date_column
+    end_date: *end_date_column
+    ongoing: *ongoing_column
+    duration: *duration_column
+    relevance: *relevance_column
+    other_details: *other_details_column
+  checks:
+    <<: *period_checks
+    remote: "Remote: not a physical stay abroad; "
+
+training:
+  name: Training
+  title: Training and additional education
+  note: >-
+    Include training beyond your main academic programme. Identify curricular
+    activities. Do not claim internships already recorded under Work twice.
+  columns:
+    id: *id_column
+    activity_title:
+      header: &activity_title Activity title
+      example: Data analytics summer school
+      hint: Short title.
+    activity_type:
+      header: *activity_type
+      options:
+        - Internal internship
+        - External internship
+        - School project
+        - Summer school
+        - Postgraduate course
+        - Professional course
+        - Workshop
+        - Language course
+        - *other
+      example: Summer school
+      hint: Select closest category.
+    institution:
+      header: *institution
+      example: Example Institute
+      hint: Provider / host.
+    country: *country_column
+    start_date: *start_date_column
+    end_date: *end_date_column
+    ongoing: *ongoing_column
+    duration: *duration_column
+    total_hours:
+      header: &total_hours Total hours
+      example: 48
+      hint: >-
+        As on the certificate. Not stated: credits × 25, or full days × 8; say so in
+        Other details.
+    completion:
+      header: Completion
+      options: [Completed, Ongoing, Not completed, *other]
+      hint: Status at reference date.
+    part_of_degree:
+      header: Part of main degree?
+      options: *yes_no
+      example: 'No'
+      hint: Yes if already part of the academic curriculum.
+    relevance: *relevance_column
+    other_details: *other_details_column
+  checks: *period_checks
+
+other_activities:
+  name: Other activities
+  title: Other relevant activities
+  note: >-
+    Use for activities that do not fit the other sheets. Explain your contribution and
+    its relevance. Do not repeat an existing activity.
+  columns:
+    id: *id_column
+    activity_title:
+      header: *activity_title
+      example: Open-source inventory project
+      hint: Short name.
+    activity_type:
+      header: *activity_type
+      options:
+        - Independent project
+        - Open-source contribution
+        - Startup / entrepreneurship
+        - Competition / award
+        - Volunteering
+        - Research activity
+        - *other
+      hint: Only activities that do not fit another sheet.
+    organisation:
+      header: Organisation / context
+      example: Independent
+      hint: Organisation or Independent.
+    country: *country_column
+    start_date: *start_date_column
+    end_date: *end_date_column
+    ongoing: *ongoing_column
+    duration: *duration_column
+    total_hours:
+      header: *total_hours
+      example: 120
+      hint: 'Estimate: hours per week × weeks. Explain the basis in Other details.'
+    relevance: *relevance_column
+    other_details: *other_details_column
+  checks: *period_checks
+
+legend_degree_types:
+  name: Legend - Degree types
+  title: "[Legend] Degree types — read only"
+  note: &legend_note >-
+    Find the code from your transcript in column B and select that row's type.
+    Code not listed or no code: choose the closest description. Several codes: the
+    one with most credits. Use Other only if nothing fits.
+  headers:
+    type: *degree_type
+    codes: &legend_codes Included Italian codes
+    english: &legend_english English names
+    italian: &legend_italian Italian names
+    guide: &legend_guide Plain-language guide
+  other_guide: &other_guide No listed cluster fits. Explain the subject in Other details.
+  source: >-
+    Clusters group official Italian degree classes for self-classification. Applicant
+    classifications are subject to committee review.
+
+legend_exam_types:
+  name: Legend - Exam types
+  title: "[Legend] Exam types — read only"
+  note: *legend_note
+  headers:
+    type: *exam_type
+    codes: *legend_codes
+    english: *legend_english
+    italian: *legend_italian
+    guide: *legend_guide
+  other_guide: *other_guide
+  source: >-
+    Clusters group official Italian subject codes (SSD) for self-classification. Applicant
+    classifications are subject to committee review.
+
+lists:
+  name: Lists

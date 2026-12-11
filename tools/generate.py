@@ -16,7 +16,11 @@ import openpyxl
 import yaml
 from openpyxl.styles import PatternFill
 
-from tools.build_layout import NAMES, REFERENCE_CELL, Builder, readable
+from tools.build_layout import LEGENDS, NAMES, REFERENCE_CELL, STRINGS, Builder, readable
+
+INSTRUCTIONS = NAMES[0]
+LANGUAGE, ENGLISH = STRINGS["language_skills"]["name"], STRINGS["language_skills"]["english_name"]
+TOPICS = STRINGS["workbook"]["default_topics"]
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE = {
@@ -133,7 +137,7 @@ def load_config(path):
     keys(colors.get("palette", {}), set(PALETTE), "colors.palette")
     keys(
         colors.get("tabs", {}),
-        (set(NAMES) | {"English proficiency"}) - {"Legend - Degree types", "Legend - Exam types"},
+        (set(NAMES) | {ENGLISH}) - LEGENDS,
         "colors.tabs",
     )
     for section in colors.values():
@@ -181,7 +185,7 @@ def recolor(workbook, colors):
                         rule.dxf.font = copy(rule.dxf.font)
                         change(rule.dxf.font.color)
     # Section-summary names follow their sheet's (possibly customised) tab colour.
-    for row in workbook["Instructions"].iter_rows(min_row=9, min_col=11, max_col=11):
+    for row in workbook[INSTRUCTIONS].iter_rows(min_row=9, min_col=11, max_col=11):
         cell = row[0]
         if cell.value in workbook.sheetnames:
             tab = workbook[cell.value].sheet_properties.tabColor.rgb[-6:]
@@ -195,39 +199,30 @@ def build(config_path, output_dir):
     config = load_config(config_path)
     workbook = Builder(config).build()
     programme = config["programme"]
-    workbook.properties.title = f"{programme['name']} — applicant evidence"
-    instructions = workbook["Instructions"]
+    workbook.properties.title = programme["name"] + STRINGS["workbook"]["title_suffix"]
+    instructions = workbook[INSTRUCTIONS]
     instructions["A2"] = programme["name"]
     instructions["A2"].data_type = "s"
     details = [
         programme.get(k) for k in ("institution", "academic_year", "url") if programme.get(k)
     ]
-    instructions["A3"] = ". ".join(
-        details
-        + ["Complete your details below, then follow the instructions. No macros are required."]
-    )
+    instructions["A3"] = ". ".join(details + [STRINGS["instructions"]["programme_note"]])
     instructions["A3"].data_type = "s"
     if "deadline" in programme:
-        workbook["Instructions"][REFERENCE_CELL] = programme["deadline"]
-        workbook["Instructions"][REFERENCE_CELL].number_format = "yyyy-mm-dd"
+        instructions[REFERENCE_CELL] = programme["deadline"]
+        instructions[REFERENCE_CELL].number_format = "yyyy-mm-dd"
     topics = ", ".join(programme["topics"])
     for sheet in workbook:
         for row in sheet:
             for cell in row:
                 if cell.data_type != "f" and isinstance(cell.value, str):
-                    cell.value = cell.value.replace(
-                        "computing, business or digital transformation", topics
-                    )
+                    cell.value = cell.value.replace(TOPICS, topics)
         for dv in sheet.data_validations.dataValidation:
             if dv.prompt:
-                dv.prompt = dv.prompt.replace(
-                    "computing, business or digital transformation", topics
-                )[:255]
+                dv.prompt = dv.prompt.replace(TOPICS, topics)[:255]
         if sheet.title in {
-            "Work experience",
-            "Training",
-            "Other activities",
-            "Experiences abroad",
+            STRINGS[k]["name"]
+            for k in ("work_experience", "training", "other_activities", "experiences_abroad")
         }:
             for cell in sheet[8]:
                 if isinstance(cell.value, str):
@@ -304,13 +299,11 @@ def verify_ods(path, expected_sheets=None):
     tables = root.findall(".//table:table", ns)
     actual_sheets = [t.get(f"{{{ns['table']}}}name") for t in tables]
     if expected_sheets is None:
-        language = (
-            "English proficiency" if "English proficiency" in actual_sheets else "Language skills"
-        )
+        language = ENGLISH if ENGLISH in actual_sheets else LANGUAGE
         expected_sheets = [
-            language if n == "Language skills" else n
+            language if n == LANGUAGE else n
             for n in NAMES
-            if n != "Language skills" or language in actual_sheets
+            if n != LANGUAGE or language in actual_sheets
         ]
     require(actual_sheets == expected_sheets, "ODS lost worksheets")
     protected = f"{{{ns['table']}}}protected"

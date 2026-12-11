@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import openpyxl
+import yaml
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Protection, Side
 from openpyxl.utils import get_column_letter, range_boundaries
@@ -27,84 +28,80 @@ from openpyxl.worksheet.table import Table, TableColumn, TableStyleInfo
 from openpyxl.worksheet.views import Pane, Selection
 
 FILE_COUNTRIES = Path(__file__).with_name("countries.json")
-
-NAMES = [
-    "Instructions",
-    "Degrees",
-    "Exams",
-    "Work experience",
-    "Language skills",
-    "Experiences abroad",
-    "Training",
-    "Other activities",
-    "Legend - Degree types",
-    "Legend - Exam types",
-    "Lists",
+# Every text the workbooks show lives in strings.yml, one section per sheet.
+STRINGS: dict[str, Any] = yaml.safe_load(
+    Path(__file__).with_name("strings.yml").read_text(encoding="utf-8")
+)
+WORKBOOK = STRINGS["workbook"]
+INSTRUCTIONS = STRINGS["instructions"]
+SECTIONS = [
+    "instructions",
+    "degrees",
+    "exams",
+    "work_experience",
+    "language_skills",
+    "experiences_abroad",
+    "training",
+    "other_activities",
+    "legend_degree_types",
+    "legend_exam_types",
+    "lists",
 ]
+NAMES = [STRINGS[k]["name"] for k in SECTIONS]
+LEGENDS = {STRINGS[k]["name"] for k in ("legend_degree_types", "legend_exam_types")}
 TABS = "334155 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 SIDES = ("left", "right", "top", "bottom")
-OTHER_GUIDE = "No listed cluster fits. Explain the subject in Other details."
-_REVIEW = "Applicant classifications are subject to committee review."
-SOURCE_NOTES = {
-    "Legend - Degree types": "Clusters group official Italian degree classes for "
-    "self-classification. " + _REVIEW,
-    "Legend - Exam types": "Clusters group official Italian subject codes (SSD) for "
-    "self-classification. " + _REVIEW,
-}
-GRADING_SYSTEMS = [
-    "Numeric (higher is better)",
-    "Numeric (lower is better)",
-    "Pass/fail",
-    "Letter grade",
-    "Attendance only",
-    "Other",
-]
-DEFAULT_PROMPT = "Use the specified format or choose a listed value."
-EMPTY_PROMPT = "Choose a listed value or use the specified format."
+OTHER = WORKBOOK["other"]
+GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
+GRADUATED, GRADUATING = STRINGS["degrees"]["columns"]["status"]["options"]
+YES, NO = STRINGS["work_experience"]["columns"]["ongoing"]["options"]
 DATE_RULE = {
     "type": "date",
     "operator": "between",
     "f1": "DATE(1900,1,1)",
     "f2": "DATE(2100,12,31)",
 }
-YES = ["Yes", "No"]
-MONTH_ONLY = "Day unknown: use the 1st of the month and say so in Other details."
-LEVEL = ["A1", "A2", "B1", "B2", "C1", "C2", "Not assessed", "Other"]
 PERSONAL_START = 8
 REFERENCE_CELL = "B14"
 PERSONAL_CHECK_CELL = "O8"
-REFERENCE = f"'Instructions'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
-OVERALL_GRADE = "Overall average / final grade"
-QUALIFICATIONS = [
-    "Bachelor’s degree / first-cycle qualification\n(laurea)",
-    "Master’s degree / second-cycle qualification\n(laurea magistrale)",
-    "Single-cycle qualification\n(laurea magistrale a ciclo unico)",
+REFERENCE = f"'{NAMES[0]}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
+OVERALL_GRADE = STRINGS["degrees"]["columns"]["overall_grade"]["header"]
+QUALIFICATIONS = STRINGS["degrees"]["columns"]["qualification_level"]["options"]
+# Personal fields as [label, example, hint]; tools/populate.py matches them by label.
+PERSONAL = [
+    [f["label"], f["example"], f["hint"]]
+    for f in INSTRUCTIONS["applicant_details"]["fields"].values()
 ]
-FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
-# Later rows copy these inputs from the previous row (editable yellow defaults).
+FREEZE_ROWS_ONLY = {NAMES[0], *LEGENDS}
+# Later rows copy these inputs from the previous row (editable yellow defaults); by column key.
 REPEATED_FIELDS = {
-    "Degrees": [
-        "Hours per credit",
-        "Exam scale minimum",
-        "Exam pass threshold",
-        "Exam scale maximum",
-        "Exam grading system",
+    "degrees": [
+        "hours_per_credit",
+        "exam_scale_minimum",
+        "exam_pass_threshold",
+        "exam_scale_maximum",
+        "exam_grading_system",
     ],
-    "Exams": ["Degree ID", "Grading system", "Scale minimum", "Pass threshold", "Scale maximum"],
-    "Work experience": ["Country"],
-    "Experiences abroad": ["Host country"],
-    "Training": ["Country"],
-    "Other activities": ["Country"],
+    "exams": ["degree_id", "grading_system", "scale_minimum", "pass_threshold", "scale_maximum"],
+    "work_experience": ["country"],
+    "experiences_abroad": ["host_country"],
+    "training": ["country"],
+    "other_activities": ["country"],
 }
 # Exam grading inputs default to the linked degree's settings when the Degree ID changes.
 DEGREE_DEFAULTS = {
-    "Grading system": "Exam grading system",
-    "Scale minimum": "Exam scale minimum",
-    "Pass threshold": "Exam pass threshold",
-    "Scale maximum": "Exam scale maximum",
+    "grading_system": "exam_grading_system",
+    "scale_minimum": "exam_scale_minimum",
+    "pass_threshold": "exam_pass_threshold",
+    "scale_maximum": "exam_scale_maximum",
 }
+
+
+def sheet_ref(name: str) -> str:
+    """A sheet name as formulas need it: quoted unless it is a single word."""
+    return name if re.fullmatch(r"\w+", name) else f"'{name}'"
 
 
 def argb(rgb: str) -> str:
@@ -238,8 +235,10 @@ class Sheet:
     def merge(self, ref: str) -> None:
         self.merges.append(ref)
 
-    def validate(self, ref: str, rule: dict[str, Any], prompt: str = DEFAULT_PROMPT) -> None:
-        self.validations.append((ref, rule, prompt or EMPTY_PROMPT))
+    def validate(
+        self, ref: str, rule: dict[str, Any], prompt: str = WORKBOOK["prompts"]["default"]
+    ) -> None:
+        self.validations.append((ref, rule, prompt or WORKBOOK["prompts"]["empty"]))
 
 
 def heading(s: Sheet, title: str, note: str, end: str = "H") -> None:
@@ -252,94 +251,114 @@ def heading(s: Sheet, title: str, note: str, end: str = "H") -> None:
     s.fmt(f"A3:{end}4", wrap=True, fill=GUIDE, height=16)
 
 
-# Column definitions: plain dicts mirroring the original builder.
+# Column definitions: plain dicts. A spec is a strings.yml column plus its "key".
 Column = dict[str, Any]
 RowFn = Callable[[int, dict[str, str], int, int], str]
 
 
-def text(h: str, e: Any = "", hint: str = "", req: bool = False) -> Column:
-    return {"h": h, "e": e, "hint": hint, "req": req, "type": "text"}
-
-
-def num(h: str, e: Any = 0, hint: str = "", req: bool = False) -> Column:
-    return {"h": h, "e": e, "hint": hint, "req": req, "type": "decimal"}
-
-
-def date(h: str, e: str = "2025-06-30", hint: str = "", req: bool = False) -> Column:
-    return {"h": h, "e": e, "hint": hint, "req": req, "type": "date"}
-
-
-def choice(h: str, values: list[str], e: Any = None, hint: str = "", req: bool = False) -> Column:
-    first = values[0] if values else None
+def column(spec: dict[str, Any], kind: str, req: bool, **extra: Any) -> Column:
+    hint = spec.get("hint", "").replace("{topics}", WORKBOOK["default_topics"])
     return {
-        "h": h,
-        "values": values,
-        "e": first if e is None else e,
+        "key": spec["key"],
+        "h": spec["header"],
+        "e": spec.get("example", ""),
         "hint": hint,
         "req": req,
-        "type": "list",
+        "type": kind,
+        **extra,
     }
 
 
-def calc(h: str, fn: RowFn, hint: str = "Automatic; do not edit") -> Column:
-    return {"h": h, "fn": fn, "hint": hint, "type": "formula", "e": "Calculated"}
+def text(spec: dict[str, Any], req: bool = False) -> Column:
+    return column(spec, "text", req)
+
+
+def num(spec: dict[str, Any], req: bool = False) -> Column:
+    return column(spec, "decimal", req)
+
+
+def date(spec: dict[str, Any], req: bool = False) -> Column:
+    return column(spec, "date", req)
+
+
+def choice(spec: dict[str, Any], req: bool = False, values: list[str] | None = None) -> Column:
+    values = spec.get("options", []) if values is None else values
+    x = column(spec, "list", req, values=values)
+    x["e"] = spec.get("example", values[0] if values else None)
+    return x
+
+
+def calc(spec: dict[str, Any], fn: RowFn, hint: str | None = None) -> Column:
+    x = column(spec, "formula", False, fn=fn)
+    x["e"], x["hint"] = WORKBOOK["calculated"], hint or x["hint"] or WORKBOOK["automatic"]
+    return x
+
+
+def specs(section: str) -> Callable[[str], dict[str, Any]]:
+    """Column spec lookup for one strings.yml section: spec("degree_title")."""
+    columns = STRINGS[section]["columns"]
+    return lambda key: {**columns[key], "key": key}
+
+
+def id_column(spec: Callable[[str], dict[str, Any]], prefix: str) -> Column:
+    return calc(
+        spec("id"),
+        lambda r, m, start, end: f'=IF(B{r}="","","{prefix}"&TEXT(ROW()-{start - 1},"000"))',
+        WORKBOOK["id_hint"],
+    )
 
 
 class Builder:
     def __init__(self, config: dict[str, Any]) -> None:
         """config: a programme validated by tools.generate.load_config."""
-        self.sheets = {n: Sheet(n, t) for n, t in zip(NAMES, TABS.split())}
-        self.lists: dict[tuple[str, ...], tuple[str, str]] = {}
-        self.tables: list[dict[str, Any]] = []
-        self.countries = json.loads(FILE_COUNTRIES.read_text(encoding="utf-8")) + ["Other"]
         self.config = config
         mode = config["programme"].get("language_skills", "disabled")
-        self.language_sheet = "English proficiency" if mode == "english" else "Language skills"
-        if mode == "disabled":
-            del self.sheets["Language skills"]
-        elif mode == "english":
-            self.sheets = {
-                self.language_sheet if n == "Language skills" else n: sheet
-                for n, sheet in self.sheets.items()
-            }
-            self.sheets[self.language_sheet].name = self.language_sheet
+        self.names = {k: STRINGS[k]["name"] for k in SECTIONS}
+        if mode == "english":
+            self.names["language_skills"] = STRINGS["language_skills"]["english_name"]
+        self.language_sheet = self.names["language_skills"]
+        self.sheets = {
+            self.names[k]: Sheet(self.names[k], t)
+            for k, t in zip(SECTIONS, TABS.split())
+            if k != "language_skills" or mode != "disabled"
+        }
+        self.lists: dict[tuple[str, ...], tuple[str, str]] = {}
+        self.tables: list[dict[str, Any]] = []
+        self.countries = json.loads(FILE_COUNTRIES.read_text(encoding="utf-8")) + [OTHER]
 
-    def clusters(self, field: str) -> tuple[list[str], str]:
-        """Dropdown values and example for a classification: its clusters, then Other."""
-        names = [g["name"] for g in self.config[field]] + ["Other"]
-        return names, names[0]
+    def clusters(self, field: str) -> list[str]:
+        """Dropdown values for a classification: its clusters, then Other."""
+        return [g["name"] for g in self.config[field]] + [OTHER]
 
     def add_list(self, values: list[str]) -> str:
         key = tuple(values)
         if key not in self.lists:
             c = col(len(self.lists))
-            self.sheets["Lists"].put(f"{c}1", [[v] for v in values])
+            self.sheets[self.names["lists"]].put(f"{c}1", [[v] for v in values])
             self.lists[key] = (
                 f"Options{len(self.lists) + 1}",
-                f"'Lists'!${c}$1:${c}${len(values)}",
+                f"'{self.names['lists']}'!${c}$1:${c}${len(values)}",
             )
         return self.lists[key][0]
 
     def list_ref(self, x: Column) -> str:
         return x.get("ref") or self.add_list(x["values"])
 
-    def country(self, h: str) -> Column:
-        return choice(
-            h,
-            self.countries,
-            "IT — Italy",
-            "Online or remote: the country where you were based. Not listed: Other.",
-            True,
-        )
+    def country(self, spec: dict[str, Any]) -> Column:
+        return choice(spec, True, self.countries)
 
-    def table(self, sheet: str, name: str, cols: list[Column], start: int, count: int) -> dict:
+    def table(self, section: str, name: str, cols: list[Column], start: int, count: int) -> dict:
+        sheet = self.names[section]
         s = self.sheets[sheet]
         end, last, header = start + count - 1, col(len(cols) - 1), start - 1
         s.fmt(
             f"A{header}:{last}{end}", font={"name": "Arial", "size": 11, "color": TEXT}, height=27
         )
         s.fmt(f"A{start}:{last}{end}", fill=INPUT, v="center", wrap=True)
-        s.put(f"A{header}", [[x["h"] + (" *" if x.get("req") else "") for x in cols]])
+        s.put(
+            f"A{header}",
+            [[x["h"] + (WORKBOOK["required_mark"] if x.get("req") else "") for x in cols]],
+        )
         s.fmt(
             f"A{header}:{last}{header}",
             fill=HEADER,
@@ -358,7 +377,7 @@ class Builder:
             fill=EXAMPLE,
             font={"name": "Arial", "size": 10, "italic": True, "color": "334155"},
             wrap=True,
-            height=52 if sheet == "Degrees" else 28,
+            height=52 if section == "degrees" else 28,
         )
         s.put(f"A{hints}", [[x.get("hint") or "" for x in cols]])
         s.fmt(
@@ -368,19 +387,19 @@ class Builder:
             wrap=True,
             height=44,
         )
-        m = {x["h"]: col(i) for i, x in enumerate(cols)}
+        m = {x["key"]: col(i) for i, x in enumerate(cols)}
         for i, x in enumerate(cols):
-            c, h = col(i), x["h"]
+            c, key = col(i), x["key"]
             rng = f"{c}{start}:{c}{end}"
             s.widths[c] = (
                 40
-                if "relevant" in h or "description" in h.lower()
+                if key == "relevance"
                 else 32
-                if h in ("Degree type", "Exam type")
+                if key in ("degree_type", "exam_type")
                 else 10
-                if h == "ID"
+                if key == "id"
                 else 38
-                if h == "Check"
+                if key == "check"
                 else 14
                 if x["type"] == "date"
                 else 17
@@ -397,12 +416,11 @@ class Builder:
                 s.validate(rng, {"type": "list", "f1": self.list_ref(x)}, x["hint"])
             elif x["type"] == "date":
                 s.fmt(rng, numfmt="yyyy-mm-dd")
-                s.validate(rng, DATE_RULE, f"{x['hint']} Shown as yyyy-mm-dd.".strip())
+                prompt = f"{x['hint']} {WORKBOOK['prompts']['date_suffix']}".strip()
+                s.validate(rng, DATE_RULE, prompt)
             elif x["type"] == "decimal":
                 s.fmt(rng, numfmt="0.##")
-                low = re.search(
-                    r"mark|minimum|threshold|maximum|average|score|GPA", h, re.IGNORECASE
-                )
+                low = re.search(r"minimum|threshold|maximum|overall_grade|score", key)
                 s.validate(
                     rng,
                     {
@@ -414,39 +432,39 @@ class Builder:
                     x["hint"],
                 )
             else:
-                s.fmt(rng, numfmt="General" if h == "Grade" else "@")
-                limit = 300 if "relevant" in h else 250
+                s.fmt(rng, numfmt="General" if key == "grade" else "@")
+                limit = 300 if key == "relevance" else 250
                 s.validate(
                     rng,
                     {"type": "textLength", "operator": "lessThanOrEqual", "f1": limit},
                     x["hint"],
                 )
-            if h in REPEATED_FIELDS.get(sheet, []):
-                inherit = DEGREE_DEFAULTS.get(h) if sheet == "Exams" else None
+            if key in REPEATED_FIELDS.get(section, []):
+                inherit = DEGREE_DEFAULTS.get(key) if section == "exams" else None
                 for r in range(start if inherit else start + 1, end + 1):
                     prev = f"{c}{r - 1}"
                     if not inherit:
                         s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",{prev}=""),"",{prev})']])
                         continue
                     # Same degree as the row above: copy it; otherwise load the degree's value.
-                    deg = next(t for t in self.tables if t["sheet"] == "Degrees")
-                    d = deg["map"][inherit]
-                    src = f"INDEX(Degrees!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
+                    deg = next(t for t in self.tables if t["sheet"] == self.names["degrees"])
+                    d, degrees = deg["map"][inherit], sheet_ref(self.names["degrees"])
+                    src = f"INDEX({degrees}!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
                     linked = f'IFERROR(IF({src}="","",{src}),"")'
                     if r > start:
                         linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""),{prev},{linked})'
                     s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
         s.borders(f"A{header}:{last}{end}")
-        if "Check" in m:
-            c = m["Check"]
+        if "check" in m:
+            c = m["check"]
             s.conditional.append((f"{c}{start}:{c}{end}", f'{c}{start}<>""', True))
         meta = {"sheet": sheet, "name": name, "start": start, "end": end, "cols": cols, "map": m}
         self.tables.append(meta)
         for i, x in enumerate(cols):
             c = col(i)
-            if x["h"] in (OVERALL_GRADE, "Qualification level"):
+            if x["key"] in ("overall_grade", "qualification_level"):
                 s.widths[c] = 38
-            elif x["h"].startswith("Total credits") or x["h"] == "Grading system":
+            elif x["key"] in ("total_credits", "credits_acquired", "grading_system"):
                 s.widths[c] = 30
             # Word wrapping wastes space: assume fewer characters per line than the width.
             hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 0.85))
@@ -456,7 +474,7 @@ class Builder:
 
     def checked_table(
         self,
-        sheet: str,
+        section: str,
         name: str,
         cols: list[Column],
         start: int,
@@ -464,86 +482,90 @@ class Builder:
         extra: Sequence[Callable[[int, dict[str, str], Callable[[str], str]], str]] = (),
     ) -> dict:
         original = list(cols)
+        msg = WORKBOOK["check"]
 
         def check(r: int, m: dict[str, str], *_: int) -> str:
-            def v(h: str) -> str:
-                return f"{m[h]}{r}"
+            def v(key: str) -> str:
+                return f"{m[key]}{r}"
 
             terms = [
-                f'IF({v(x["h"])}="","Missing {x["h"]}; ","")' for x in original if x.get("req")
+                f'IF({v(x["key"])}="","{msg["missing"].format(header=x["h"])}","")'
+                for x in original
+                if x.get("req")
             ]
             for x in original:
-                h = x["h"]
+                key, h = x["key"], x["h"]
                 if x["type"] == "date":
                     terms.append(
-                        f'IF(AND({v(h)}<>"",NOT(ISNUMBER({v(h)}))),"Invalid date: {h}; ","")'
+                        f'IF(AND({v(key)}<>"",NOT(ISNUMBER({v(key)}))),'
+                        f'"{msg["invalid_date"].format(header=h)}","")'
                     )
                 if x["type"] == "decimal":
                     terms.append(
-                        f'IF(AND({v(h)}<>"",NOT(ISNUMBER({v(h)}))),"Invalid number: {h}; ","")'
+                        f'IF(AND({v(key)}<>"",NOT(ISNUMBER({v(key)}))),'
+                        f'"{msg["invalid_number"].format(header=h)}","")'
                     )
                 if x["type"] == "list":
                     ref = self.list_ref(x)
-                    invalid = f"COUNTIF({ref},{v(h)})=0"
+                    invalid = f"COUNTIF({ref},{v(key)})=0"
                     if any("\n" in option for option in x["values"]):
                         # LibreOffice range comparisons miss multiline labels; scalar equality works.
                         invalid = (
                             "AND("
                             + ",".join(
-                                f"{v(h)}<>INDEX({ref},{i})" for i in range(1, len(x["values"]) + 1)
+                                f"{v(key)}<>INDEX({ref},{i})"
+                                for i in range(1, len(x["values"]) + 1)
                             )
                             + ")"
                         )
-                    terms.append(f'IF(AND({v(h)}<>"",{invalid}),"Invalid choice: {h}; ","")')
-            if "Other details" in m:
+                    terms.append(
+                        f'IF(AND({v(key)}<>"",{invalid}),'
+                        f'"{msg["invalid_choice"].format(header=h)}","")'
+                    )
+            if "other_details" in m:
                 terms.append(
-                    f'IF(AND(COUNTIF(A{r}:{col(len(original) - 1)}{r},"Other")>0,'
-                    f'{v("Other details")}=""),"Specify Other; ","")'
+                    f'IF(AND(COUNTIF(A{r}:{col(len(original) - 1)}{r},"{OTHER}")>0,'
+                    f'{v("other_details")}=""),"{msg["specify_other"]}","")'
                 )
-            if "Start date" in m:
+            if "start_date" in m:
                 end = start + count - 1
 
-                def span(h: str) -> str:
-                    return f"${m[h]}${start}:${m[h]}${end}"
+                def span(key: str) -> str:
+                    return f"${m[key]}${start}:${m[key]}${end}"
 
-                until = f'MIN(IF({v("Ongoing?")}="Yes",{REFERENCE},{v("End date")}),{REFERENCE})'
+                until = f'MIN(IF({v("ongoing")}="{YES}",{REFERENCE},{v("end_date")}),{REFERENCE})'
                 terms.append(
-                    f'IF(AND(ISNUMBER({v("Start date")}),{REFERENCE}<>"",'
-                    f'COUNTIFS({span("Start date")},"<="&{until},{span("End date")},'
-                    f'">="&{v("Start date")})+COUNTIFS({span("Start date")},"<="&{until},'
-                    f'{span("End date")},"",{span("Ongoing?")},"Yes")>1),'
-                    f'"Overlapping dates: committee review; ","")'
+                    f'IF(AND(ISNUMBER({v("start_date")}),{REFERENCE}<>"",'
+                    f'COUNTIFS({span("start_date")},"<="&{until},{span("end_date")},'
+                    f'">="&{v("start_date")})+COUNTIFS({span("start_date")},"<="&{until},'
+                    f'{span("end_date")},"",{span("ongoing")},"{YES}")>1),'
+                    f'"{msg["overlapping"]}","")'
                 )
             terms += [f(r, m, v) for f in extra]
             return f'=IF(B{r}="","",{"&".join(terms) if terms else chr(34) * 2})'
 
-        cols.append(calc("Check", check))
-        return self.table(sheet, name, cols, start, count)
+        cols.append(calc({**msg, "key": "check"}, check))
+        return self.table(section, name, cols, start, count)
 
     def declare(self, s: Sheet) -> None:
-        s.put("A5", [["Status *"]])
-        s.put("B5", [["Not started"]])
+        status = WORKBOOK["status"]
+        s.put("A5", [[status["label"]]])
+        s.put("B5", [[status["options"][0]]])
         s.fmt("B5", fill=INPUT)
         s.unlocked.append("B5")
-        s.validate("B5", {"type": "list", "f1": self.add_list(["Not started", "Provided", "None"])})
+        s.validate("B5", {"type": "list", "f1": self.add_list(status["options"])})
         s.merge("C5:H5")
-        s.put("C5", [["Provided = you entered rows below. None = nothing to declare here."]])
+        s.put("C5", [[status["guide"]]])
         s.fmt("C5:H5", fill=GUIDE)
 
     def legends(self) -> None:
-        for sheet, groups in [
-            ("Legend - Degree types", self.config["degree_classes"]),
-            ("Legend - Exam types", self.config["exam_sectors"]),
+        for section, field in [
+            ("legend_degree_types", "degree_classes"),
+            ("legend_exam_types", "exam_sectors"),
         ]:
-            s = self.sheets[sheet]
-            heading(
-                s,
-                sheet.replace("Legend - ", "[Legend] ") + " — read only",
-                "Find the code from your transcript in column B and select that row's type. "
-                "Code not listed or no code: choose the closest description. Several codes: the "
-                "one with most credits. Use Other only if nothing fits.",
-                "E",
-            )
+            legend = STRINGS[section]
+            s = self.sheets[self.names[section]]
+            heading(s, legend["title"], legend["note"], "E")
             grouped = [
                 [
                     g["name"],
@@ -552,22 +574,11 @@ class Builder:
                     "; ".join(c["it"] for c in g["codes"]),
                     g["description"],
                 ]
-                for g in groups
+                for g in self.config[field]
             ]
-            grouped.append(["Other", "", "", "", OTHER_GUIDE])
+            grouped.append([OTHER, "", "", "", legend["other_guide"]])
             n = len(grouped)
-            s.put(
-                "A6",
-                [
-                    [
-                        "Degree type" if sheet == "Legend - Degree types" else "Exam type",
-                        "Included Italian codes",
-                        "English names",
-                        "Italian names",
-                        "Plain-language guide",
-                    ]
-                ],
-            )
+            s.put("A6", [list(legend["headers"].values())])
             s.put("A7", grouped)
             s.fmt(f"A6:E{6 + n}", font={"name": "Arial", "size": 11}, wrap=True, v="center")
             s.fmt("A6:E6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=30)
@@ -581,30 +592,19 @@ class Builder:
             s.fmt(f"E7:E{6 + n}", fill=GUIDE)
             s.borders(f"A6:E{6 + n}")
             s.merge(f"A{9 + n}:E{10 + n}")
-            s.put(
-                f"A{9 + n}",
-                [[SOURCE_NOTES[sheet]]],
-            )
+            s.put(f"A{9 + n}", [[legend["source"]]])
             s.fmt(f"A{9 + n}:E{10 + n}", wrap=True)
             s.freeze = 6
 
     def personal(self) -> None:
-        p = self.sheets["Instructions"]
+        details = INSTRUCTIONS["applicant_details"]
+        head = details["headers"]
+        p = self.sheets[self.names["instructions"]]
         p.merge("A5:H5")
-        p.put("A5", [["Applicant details"]])
+        p.put("A5", [[details["title"]]])
         p.fmt("A5:H5", font={"bold": True, "size": 14}, height=25)
         p.put(
-            "A7",
-            [
-                [
-                    "Field",
-                    "Your answer",
-                    "Expected format / guidance",
-                    None,
-                    None,
-                    "Example (do not copy)",
-                ]
-            ],
+            "A7", [[head["field"], head["answer"], head["guidance"], None, None, head["example"]]]
         )
         p.put("A8", [[x[0], None, x[2], None, None, x[1]] for x in PERSONAL])
         for r in range(7, 13):
@@ -623,481 +623,286 @@ class Builder:
         p.fmt("C8:E12", fill=GUIDE)
         p.fmt("F8:H12", fill=EXAMPLE)
         p.borders("A7:H12")
-        for i, (label, _, hint) in enumerate(PERSONAL):
-            r = i + PERSONAL_START
+        for r, (key, field) in enumerate(details["fields"].items(), PERSONAL_START):
             rule: dict[str, Any] = {"type": "textLength", "operator": "lessThanOrEqual", "f1": 250}
-            if label == "Birth date *":
+            if key == "birth_date":
                 p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
                 rule = DATE_RULE
-            elif label == "Citizenship *":
+            elif key == "citizenship":
                 rule = {"type": "list", "f1": self.add_list(self.countries)}
-            p.validate(f"B{r}", rule, hint)
-        p.put("A14", [["Reference date *"]])
+            p.validate(f"B{r}", rule, field["hint"])
+        reference = details["reference_date"]
+        p.put("A14", [[reference["label"]]])
         p.merge("C14:H15")
-        p.put("C14", [["Use the application deadline. All ongoing durations stop on this date."]])
+        p.put("C14", [[reference["hint"]]])
         p.fmt("C14:H15", fill=GUIDE, wrap=True)
         p.fmt("B14", fill=INPUT, numfmt="yyyy-mm-dd")
         p.unlocked.append("B14")
         p.validate("B14", DATE_RULE)
 
     def degrees_and_exams(self) -> None:
-        sh = self.sheets
-        heading(
-            sh["Degrees"],
-            "Degrees",
-            "One row per degree, including one still in progress. Classify honestly using Legend - "
-            "Degree types; the committee will verify types. Overall-grade scales and exam grading "
-            "defaults are separate. See Instructions. * = required.",
-        )
-        self.declare(sh["Degrees"])
-        honours = ["Yes", "No", "Not applicable"]
+        sh, names = self.sheets, self.names
+        degrees, exams = STRINGS["degrees"], STRINGS["exams"]
+        dc = degrees["checks"]
+        heading(sh[names["degrees"]], degrees["title"], degrees["note"])
+        self.declare(sh[names["degrees"]])
+        spec = specs("degrees")
+        degree_types = self.clusters("degree_classes")
         deg = [
-            id_column("D"),
-            text(
-                "Degree title",
-                "BSc Computer Science",
-                "Official title as on your certificate; add an English translation if useful.",
-                True,
-            ),
-            choice(
-                "Qualification level",
-                QUALIFICATIONS,
-                hint="Select the cycle, not the subject. See Instructions for examples. "
-                "A different qualification (e.g. doctorate): leave blank and explain in Other details.",
-            ),
-            text("Institution", "Example University", "Official awarding institution.", True),
-            date(
-                "Enrolment date",
-                "2021-09-01",
-                "First enrolment in this programme. " + MONTH_ONLY,
-                True,
-            ),
-            choice(
-                "Status",
-                ["Graduated", "Graduating"],
-                "Graduated",
-                "Graduated = degree awarded. Graduating = still studying.",
-                True,
-            ),
-            date("Graduation date", "2024-07-15", "Award date. Graduated only."),
-            date("Expected graduation", "2027-07-15", "Your best estimate. Graduating only."),
-            num(
-                "Formal duration (months)",
-                36,
-                "Official full-time length, not your own time. Italy: laurea 36, magistrale 24, "
-                "single-cycle usually 60 or 72. UK taught master’s often 12; US bachelor’s often 48.",
-                True,
-            ),
+            id_column(spec, "D"),
+            text(spec("degree_title"), True),
+            choice(spec("qualification_level")),
+            text(spec("institution"), True),
+            date(spec("enrolment_date"), True),
+            choice(spec("status"), True),
+            date(spec("graduation_date")),
+            date(spec("expected_graduation")),
+            num(spec("formal_duration"), True),
             calc(
-                "Actual duration (months)",
+                spec("actual_duration"),
                 lambda r, *_: (
-                    f'=IF(OR(E{r}="",F{r}<>"Graduated",G{r}="",G{r}<E{r}),"",ROUND((G{r}-E{r})/30.4375,1))'
+                    f'=IF(OR(E{r}="",F{r}<>"{GRADUATED}",G{r}="",G{r}<E{r}),"",ROUND((G{r}-E{r})/30.4375,1))'
                 ),
-                "Completed only; elapsed days / 30.4375.",
             ),
-            choice(
-                "Degree type",
-                *self.clusters("degree_classes"),
-                "See Legend - Degree types: cluster of the class on your certificate (e.g. L-31). "
-                "No class stated: closest description.",
-                True,
-            ),
-            num(
-                "Hours per credit",
-                25,
-                "Total study workload per credit. Not stated? Italy (CFU) and ECTS: 25.",
-            ),
-            num(
-                "Total credits in the programme",
-                180,
-                "Credits needed to graduate, in this degree's own system. Italy: laurea 180, "
-                "magistrale 120. No credits (e.g. PhD): leave blank, explain in Other details.",
-                True,
-            ),
-            num(
-                "Total credits acquired by the candidate",
-                180,
-                "Passed or recognised credits so far, including the final exam / thesis if done.",
-                True,
-            ),
-            num(
-                OVERALL_GRADE,
-                27.5,
-                "Italy: weighted exam average in /30, excluding the final thesis mark. Elsewhere: "
-                "official overall (C)GPA / average; final degree grade only if no average is available. "
-                "Identify the measure and source in Other details; do not convert it.",
-            ),
-            num(
-                "Overall grade scale minimum",
-                0,
-                "Lowest possible value on the reported overall grade’s scale; not necessarily the exam scale.",
-            ),
-            num(
-                "Overall grade pass threshold",
-                18,
-                "Minimum passing overall grade (or maximum passing value if lower is better). Unknown: leave blank and explain in Other details.",
-            ),
-            num(
-                "Overall grade scale maximum",
-                30,
-                "Highest possible value on the reported overall grade’s scale, excluding honours. See Instructions for examples.",
-            ),
-            num("Exam scale minimum", 0, "Lowest possible exam grade. Italy: 0."),
-            num("Exam pass threshold", 18, "Lowest passing grade. Italy: 18."),
-            num("Exam scale maximum", 30, "Highest grade, without honours. Italy: 30."),
-            choice(
-                "Exam grading system",
-                GRADING_SYSTEMS,
-                GRADING_SYSTEMS[0],
-                "How most exams of this degree are graded. Italy: Numeric (higher is better).",
-            ),
-            text(
-                "Other details",
-                "Weighted exam average, /30, higher is better; official transcript.",
-                "Identify the overall grade measure, source and scale direction. Explain missing values or Other types.",
-            ),
+            choice(spec("degree_type"), True, degree_types),
+            num(spec("hours_per_credit")),
+            num(spec("total_credits"), True),
+            num(spec("credits_acquired"), True),
+            num(spec("overall_grade")),
+            num(spec("overall_scale_minimum")),
+            num(spec("overall_pass_threshold")),
+            num(spec("overall_scale_maximum")),
+            num(spec("exam_scale_minimum")),
+            num(spec("exam_pass_threshold")),
+            num(spec("exam_scale_maximum")),
+            choice(spec("exam_grading_system")),
+            text(spec("other_details")),
         ]
         self.checked_table(
-            "Degrees",
+            "degrees",
             "Degrees",
             deg,
             10,
             8,
             [
                 lambda r, m, v: (
-                    f'IF(AND({v("Status")}="Graduated",{v("Graduation date")}=""),"Add graduation date; ","")'
+                    f'IF(AND({v("status")}="{GRADUATED}",{v("graduation_date")}=""),"{dc["graduation_date"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF(AND({v("Status")}="Graduating",{v("Expected graduation")}=""),"Add expected graduation; ","")'
+                    f'IF(AND({v("status")}="{GRADUATING}",{v("expected_graduation")}=""),"{dc["expected_graduation"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF(AND({v("Graduation date")}<>"",{v("Graduation date")}<{v("Enrolment date")}),"Graduation before enrolment; ","")'
+                    f'IF(AND({v("graduation_date")}<>"",{v("graduation_date")}<{v("enrolment_date")}),"{dc["graduation_before_enrolment"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF({v("Total credits acquired by the candidate")}>{v("Total credits in the programme")},"Acquired credits exceed total; ","")'
+                    f'IF({v("credits_acquired")}>{v("total_credits")},"{dc["credits_exceed"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF(AND({v("Hours per credit")}="",{v("Other details")}=""),"Add hours per credit or explain in Other details; ","")'
+                    f'IF(AND({v("hours_per_credit")}="",{v("other_details")}=""),"{dc["hours_per_credit"]}","")'
                 ),
                 lambda r, m, v: self.overall_grade_check(v),
             ],
         )
-        degree_ids = choice(
-            "Degree ID",
-            [],
-            "D001",
-            "Select the ID-field code from Degrees (D001 = first degree). Loads its exam grading defaults, not its overall-grade scale.",
-            True,
-        )
+        spec = specs("exams")
+        degree_ids = choice(spec("degree_id"), True)
         degree_ids["ref"] = "DegreeIDs"
+        degree_sheet = sheet_ref(names["degrees"])
         exam = [
-            id_column("EX"),
-            text(
-                "Exam title",
-                "Algorithms",
-                "As on the transcript. Integrated course with one grade: one row.",
-                True,
-            ),
+            id_column(spec, "EX"),
+            text(spec("exam_title"), True),
             degree_ids,
-            date(
-                "Exam date",
-                "2024-06-20",
-                "Date the successful exam result was recorded on the transcript. Passed exams only.",
-                True,
-            ),
-            num("Credits", 6, "Course credits in the degree's system (Italy: CFU).", True),
+            date(spec("exam_date"), True),
+            num(spec("credits"), True),
             calc(
-                "Hours per credit",
+                spec("hours_per_credit"),
                 lambda r, *_: (
-                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))),""))'
+                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX({degree_sheet}!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",INDEX({degree_sheet}!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))),""))'
                 ),
-                "From the linked degree.",
             ),
-            choice(
-                "Grading system",
-                GRADING_SYSTEMS,
-                GRADING_SYSTEMS[0],
-                "Copied from the linked degree; change it if this exam differs. Numeric needs "
-                "minimum, pass and maximum; otherwise leave them blank.",
-                True,
-            ),
-            text(
-                "Grade",
-                28,
-                "Passed exams only. Numeric: the recorded grade (30 e lode: 30, Honours Yes). "
-                "Pass/fail: Pass. Attendance only: Attended. Letter/other: as recorded.",
-                True,
-            ),
-            num("Scale minimum", 0, "Lowest possible grade. Italy: 0."),
-            num("Pass threshold", 18, "Lowest passing grade. Italy: 18."),
-            num("Scale maximum", 30, "Highest grade, without honours. Italy: 30."),
-            choice("Honours", honours, "No", "Yes for lode / cum laude / distinction."),
-            choice(
-                "Exam type",
-                *self.clusters("exam_sectors"),
-                "See Legend - Exam types: cluster of the SSD on your transcript. Several SSDs: "
-                "the one with most credits. None stated: closest description.",
-                True,
-            ),
-            other_details(),
+            choice(spec("grading_system"), True),
+            text(spec("grade"), True),
+            num(spec("scale_minimum")),
+            num(spec("pass_threshold")),
+            num(spec("scale_maximum")),
+            choice(spec("honours")),
+            choice(spec("exam_type"), True, self.clusters("exam_sectors")),
+            text(spec("other_details")),
         ]
-        heading(
-            sh["Exams"],
-            "Exams",
-            "Passed exams only: ideally all passed exams for every degree; include those relevant "
-            "to eligibility and merit. Classify honestly using Legend - Exam types; the committee "
-            "will verify classifications. Degree ID-fields load editable exam grading defaults.",
-        )
-        self.declare(sh["Exams"])
+        heading(sh[names["exams"]], exams["title"], exams["note"])
+        self.declare(sh[names["exams"]])
         exam_meta = self.checked_table(
-            "Exams",
+            "exams",
             "Exams",
             exam,
             10,
             200,
             [
                 lambda r, m, v: (
-                    f'IF(COUNTIF(Degrees!$A$10:$A$17,{v("Degree ID")})<>1,"Unknown degree ID; ","")'
+                    f'IF(COUNTIF({degree_sheet}!$A$10:$A$17,{v("degree_id")})<>1,"{exams["checks"]["unknown_degree"]}","")'
                 ),
                 lambda r, m, v: self.grading_check(v),
             ],
         )
 
-        for field in ("Grade", "Scale minimum", "Pass threshold", "Scale maximum"):
+        for field in ("grade", "scale_minimum", "pass_threshold", "scale_maximum"):
             c = exam_meta["map"][field]
-            check_col = exam_meta["map"]["Check"]
-            message = "Grade" if field == "Grade" else "scale"
-            sh["Exams"].conditional.append(
+            check_col = exam_meta["map"]["check"]
+            message = exams["highlight"]["grade" if field == "grade" else "scale"]
+            sh[names["exams"]].conditional.append(
                 (f"{c}10:{c}209", f'ISNUMBER(SEARCH("{message}",${check_col}10))', False)
             )
 
     @staticmethod
     def grading_check(v: Callable[[str], str]) -> str:
-        system, grade = v("Grading system"), v("Grade")
-        low, threshold, high = (v(h) for h in ("Scale minimum", "Pass threshold", "Scale maximum"))
-        numeric = f'OR({system}="{GRADING_SYSTEMS[0]}",{system}="{GRADING_SYSTEMS[1]}")'
+        msg, grades = STRINGS["exams"]["checks"], STRINGS["exams"]["grades"]
+        higher, lower, pass_fail, letter, attendance, _ = GRADING_SYSTEMS
+        system, grade = v("grading_system"), v("grade")
+        low, threshold, high = (v(k) for k in ("scale_minimum", "pass_threshold", "scale_maximum"))
+        numeric = f'OR({system}="{higher}",{system}="{lower}")'
         complete = f'AND(ISNUMBER({low}),ISNUMBER({threshold}),ISNUMBER({high}),{low}<>"",{threshold}<>"",{high}<>"")'
         terms = [
-            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"Invalid numeric scale; ",""),"Complete numeric scale; "),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"Clear non-numeric scale; ",""))',
-            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"Grade outside range; ",""),""),"Grade must be numeric; "),"")',
-            f'IF(AND({system}="Pass/fail",{grade}<>"",{grade}<>"Pass"),"Passed exams only: grade must be Pass; ","")',
-            f'IF(AND({system}="Attendance only",{grade}<>"",{grade}<>"Attended"),"Passed exams only: grade must be Attended; ","")',
-            f'IF(AND({system}="Letter grade",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"Grade must be a letter grade; ","")',
-            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{GRADING_SYSTEMS[0]}",{grade}<{threshold}),AND({system}="{GRADING_SYSTEMS[1]}",{grade}>{threshold})),"Passed exams only: grade does not meet pass threshold; ",""),"")',
+            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"{msg["clear_scale"]}",""))',
+            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
+            f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}"),"{msg["grade_pass"]}","")',
+            f'IF(AND({system}="{attendance}",{grade}<>"",{grade}<>"{grades["attended"]}"),"{msg["grade_attended"]}","")',
+            f'IF(AND({system}="{letter}",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"{msg["grade_letter"]}","")',
+            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{higher}",{grade}<{threshold}),AND({system}="{lower}",{grade}>{threshold})),"{msg["grade_below_threshold"]}",""),"")',
         ]
         return "&".join(terms)
 
     @staticmethod
     def overall_grade_check(v: Callable[[str], str]) -> str:
-        grade = v(OVERALL_GRADE)
+        msg = STRINGS["degrees"]["checks"]
+        grade = v("overall_grade")
         low, threshold, high = (
-            v(h)
-            for h in (
-                "Overall grade scale minimum",
-                "Overall grade pass threshold",
-                "Overall grade scale maximum",
-            )
+            v(k)
+            for k in ("overall_scale_minimum", "overall_pass_threshold", "overall_scale_maximum")
         )
         complete = f'AND(ISNUMBER({low}),ISNUMBER({high}),{low}<>"",{high}<>"")'
         return (
             f'IF({grade}="","",'
-            f'IF({v("Other details")}="","Identify overall grade measure and source in Other details; ","")&'
-            f'IF({complete},IF({low}>={high},"Invalid overall grade scale; ",'
-            f'IF(OR({grade}<{low},{grade}>{high}),"Overall grade outside range; ","")),"Complete overall grade scale; ")&'
-            f'IF(AND({complete},{threshold}<>"",ISNUMBER({threshold})),IF(OR({threshold}<{low},{threshold}>{high}),"Invalid overall grade pass threshold; ",""),""))'
+            f'IF({v("other_details")}="","{msg["overall_measure"]}","")&'
+            f'IF({complete},IF({low}>={high},"{msg["overall_scale_invalid"]}",'
+            f'IF(OR({grade}<{low},{grade}>{high}),"{msg["overall_outside"]}","")),"{msg["overall_scale_incomplete"]}")&'
+            f'IF(AND({complete},{threshold}<>"",ISNUMBER({threshold})),IF(OR({threshold}<{low},{threshold}>{high}),"{msg["overall_threshold_invalid"]}",""),""))'
         )
 
     @staticmethod
     def score_scale_check(v: Callable[[str], str]) -> str:
-        scale = v("Score scale")
+        scale = v("score_scale")
         split = f'FIND(";",{scale})'
         low = f"VALUE(LEFT({scale},{split}-1))"
         high = f"VALUE(MID({scale},{split}+1,LEN({scale})))"
         valid = f'IFERROR(AND(LEN({scale})-LEN(SUBSTITUTE({scale},";",""))=1,LEN(TRIM(LEFT({scale},{split}-1)))>0,LEN(TRIM(MID({scale},{split}+1,LEN({scale}))))>0,{low}<{high}),FALSE)'
-        return f'IF(OR({scale}<>"",{v("Score")}<>""),IF({valid},"","Score scale: enter two increasing numeric bounds separated by ;. "),"")'
+        message = STRINGS["language_skills"]["checks"]["score_scale"]
+        return f'IF(OR({scale}<>"",{v("score")}<>""),IF({valid},"","{message}"),"")'
 
     def activities(self) -> None:
-        sh = self.sheets
-        checks = [
-            lambda r, m, v: f'IF(AND({v("Ongoing?")}="No",{v("End date")}=""),"Add end date; ","")',
-            lambda r, m, v: (
-                f'IF(AND({v("Ongoing?")}="Yes",{v("End date")}<>""),"Ongoing: clear end date; ","")'
-            ),
-            lambda r, m, v: (
-                f'IF(AND({v("End date")}<>"",{v("End date")}<{v("Start date")}),"End before start; ","")'
-            ),
-            lambda r, m, v: (
-                f'IF({REFERENCE}="","Set reference date in Instructions; ",IF({v("Start date")}>{REFERENCE},"Starts after reference date; ",""))'
-            ),
-        ]
+        sh, names = self.sheets, self.names
 
-        def duration(r: int, m: dict[str, str], *_: int) -> str:
-            s, e, o = f"{m['Start date']}{r}", f"{m['End date']}{r}", f"{m['Ongoing?']}{r}"
-            until = f'MIN(IF({o}="Yes",{REFERENCE},{e}),{REFERENCE})'
-            return (
-                f'=IF(OR({s}="",{REFERENCE}="",{o}="",AND({o}="No",{e}="")),"",'
-                f'IF({until}<{s},"",ROUND(({until}-{s}+1)/30.4375,1)))'
-            )
-
-        def period() -> list[Column]:
+        def period_checks(section: str) -> list[Callable[[int, dict[str, str], Any], str]]:
+            msg = STRINGS[section]["checks"]
             return [
-                date("Start date", "2024-01-01", MONTH_ONLY, True),
-                date(
-                    "End date",
-                    "2024-06-30",
-                    "Blank if ongoing. Day unknown: use the last day of the month.",
+                lambda r, m, v: (
+                    f'IF(AND({v("ongoing")}="{NO}",{v("end_date")}=""),"{msg["end_date"]}","")'
                 ),
-                choice("Ongoing?", YES, "No", "Yes: leave End date blank.", True),
-                calc(
-                    "Duration (months)",
-                    duration,
-                    "Calendar duration through reference date; inclusive days / 30.4375. "
-                    "Not an eligibility score.",
+                lambda r, m, v: (
+                    f'IF(AND({v("ongoing")}="{YES}",{v("end_date")}<>""),"{msg["ongoing_end_date"]}","")'
+                ),
+                lambda r, m, v: (
+                    f'IF(AND({v("end_date")}<>"",{v("end_date")}<{v("start_date")}),"{msg["end_before_start"]}","")'
+                ),
+                lambda r, m, v: (
+                    f'IF({REFERENCE}="","{msg["reference_date"]}",IF({v("start_date")}>{REFERENCE},"{msg["after_reference"]}",""))'
                 ),
             ]
 
-        def relevance() -> Column:
-            return text(
-                "Role / why relevant",
-                "Built a reporting tool used to plan production.",
-                "Max 300 characters: what you did and why it matters for computing, business or "
-                "digital transformation.",
-                True,
+        def duration(r: int, m: dict[str, str], *_: int) -> str:
+            s, e, o = f"{m['start_date']}{r}", f"{m['end_date']}{r}", f"{m['ongoing']}{r}"
+            until = f'MIN(IF({o}="{YES}",{REFERENCE},{e}),{REFERENCE})'
+            return (
+                f'=IF(OR({s}="",{REFERENCE}="",{o}="",AND({o}="{NO}",{e}="")),"",'
+                f'IF({until}<{s},"",ROUND(({until}-{s}+1)/30.4375,1)))'
             )
 
-        work = [
-            id_column("W"),
-            text("Position", "Junior data analyst", "Short role title.", True),
-            text("Employer", "Example Ltd", "Organisation name.", True),
-            self.country("Country"),
-            text("City", "Bologna", "Work location. Remote: the city where you lived.", True),
-            *period(),
-            choice(
-                "Activity type",
-                ["Employment", "Internship", "Volunteering", "Self-employed", "Other"],
-                "Employment",
-                "Select the relationship.",
-                True,
-            ),
-            num(
-                "Hours per week",
-                40,
-                "Contract hours. Full-time, hours not stated: 40. Varying: average.",
-                True,
-            ),
-            relevance(),
-            other_details(),
-        ]
-        heading(
-            sh["Work experience"],
-            "Work experience",
-            "One row per role. Include internships and volunteering; clearly identify their "
-            "type. Pink rows are examples. * = required.",
-        )
-        self.declare(sh["Work experience"])
-        self.checked_table("Work experience", "Work", work, 10, 30, checks)
+        def period(spec: Callable[[str], dict[str, Any]]) -> list[Column]:
+            return [
+                date(spec("start_date"), True),
+                date(spec("end_date")),
+                choice(spec("ongoing"), True),
+                calc(spec("duration"), duration),
+            ]
 
-        languages = [
-            id_column("L"),
-            choice(
-                "Language",
-                [
-                    "English",
-                    "Italian",
-                    "French",
-                    "German",
-                    "Spanish",
-                    "Portuguese",
-                    "Arabic",
-                    "Chinese",
-                    "Russian",
-                    "Turkish",
-                    "Persian",
-                    "Other",
-                ],
-                "English",
-                "Other: specify language in Other details.",
-                True,
-            ),
-            choice("Native?", YES, "No", "Native is not a CEFR certificate level.", True),
-            choice(
-                "Certified CEFR",
-                [*LEVEL, "Not stated"],
-                "B2",
-                "No certificate: Not assessed. Certificate without a CEFR level: Not stated.",
-                True,
-            ),
-            *[
-                choice(
-                    f"{h} self-assessment",
-                    LEVEL,
-                    "B2",
-                    "Your own CEFR level, e.g. from your Europass CV. Native language: Not assessed.",
-                    True,
-                )
-                for h in ("Speaking", "Reading", "Writing", "Listening")
-                if self.config["programme"].get("language_self_assessment", True)
-            ],
-            choice(
-                "Evidence route",
-                [
-                    "Language certificate",
-                    "English-taught qualification",
-                    "Transcript language exam",
-                    "Native declaration",
-                    "Self-assessment only",
-                    "Other",
-                ],
-                "Language certificate",
-                "Select the evidence you actually submit.",
-                True,
-            ),
-            choice(
-                "Certificate type",
-                [
-                    "IELTS",
-                    "TOEFL",
-                    "Cambridge",
-                    "University language centre",
-                    "Other",
-                    "Not applicable",
-                ],
-                "Cambridge",
-            ),
-            text("Issuer", "Cambridge English", "Official certificate / evidence provider."),
-            date("Certificate date", "2025-06-01", "Award / test date, if applicable."),
-            num("Score", 175, "Optional original score."),
-            text(
-                "Score scale",
-                "80;230",
-                "Two numeric bounds separated by ;, e.g. 80;230. No conversion.",
-            ),
-            other_details(),
+        def sheet(section: str) -> Sheet:
+            s = sh[names[section]]
+            heading(s, STRINGS[section]["title"], STRINGS[section]["note"])
+            return s
+
+        spec = specs("work_experience")
+        work = [
+            id_column(spec, "W"),
+            text(spec("position"), True),
+            text(spec("employer"), True),
+            self.country(spec("country")),
+            text(spec("city"), True),
+            *period(spec),
+            choice(spec("activity_type"), True),
+            num(spec("hours_per_week"), True),
+            text(spec("relevance"), True),
+            text(spec("other_details")),
         ]
+        self.declare(sheet("work_experience"))
+        self.checked_table(
+            "work_experience", "Work", work, 10, 30, period_checks("work_experience")
+        )
+
         if self.language_sheet in sh:
-            if self.language_sheet == "English proficiency":
-                languages[1]["values"] = ["English"]
-                languages[1]["hint"] = (
-                    "English only. One row per English certificate / evidence record."
-                )
+            lang = STRINGS["language_skills"]
+            spec = specs("language_skills")
+            english = self.language_sheet == lang["english_name"]
+            self_assessment = self.config["programme"].get("language_self_assessment", True)
+            language = choice(spec("language"), True)
+            if english:
+                language["values"] = language["values"][:1]
+                language["hint"] = lang["columns"]["language"]["english_hint"]
+            skills = lang["columns"]["self_assessment"]
+            languages = [
+                id_column(spec, "L"),
+                language,
+                choice(spec("native"), True),
+                choice(spec("certified_cefr"), True),
+                *[
+                    choice(
+                        {
+                            **skills,
+                            "key": f"{skill.lower()}_self_assessment",
+                            "header": skills["header"].format(skill=skill),
+                        },
+                        True,
+                    )
+                    for skill in skills["skills"]
+                    if self_assessment
+                ],
+                choice(spec("evidence_route"), True),
+                choice(spec("certificate_type")),
+                text(spec("issuer")),
+                date(spec("certificate_date")),
+                num(spec("score")),
+                text(spec("score_scale")),
+                text(spec("other_details")),
+            ]
+            notes = lang["notes"]
             heading(
                 sh[self.language_sheet],
                 self.language_sheet,
-                (
-                    "English only; one row per certificate / evidence record. "
-                    if self.language_sheet == "English proficiency"
-                    else "One row per language / certificate. "
-                )
-                + (
-                    "Self-assessment does not prove a certified level. "
-                    if self.config["programme"].get("language_self_assessment", True)
-                    else ""
-                )
-                + "Evidence is required for a claimed certificate.",
+                notes["english" if english else "all"]
+                + (notes["self_assessment"] if self_assessment else "")
+                + notes["evidence"],
             )
             self.declare(sh[self.language_sheet])
+            certificate = lang["columns"]["evidence_route"]["options"][0]
             self.checked_table(
-                self.language_sheet,
+                "language_skills",
                 "Languages",
                 languages,
                 10,
@@ -1105,194 +910,104 @@ class Builder:
                 [
                     lambda r, m, v: self.score_scale_check(v),
                     lambda r, m, v: (
-                        f'IF(AND({v("Evidence route")}="Language certificate",OR({v("Issuer")}="",{v("Certificate date")}="")),"Add certificate issuer and date; ","")'
+                        f'IF(AND({v("evidence_route")}="{certificate}",OR({v("issuer")}="",{v("certificate_date")}="")),"{lang["checks"]["certificate"]}","")'
                     ),
                 ],
             )
 
+        abroad_strings = STRINGS["experiences_abroad"]
+        spec = specs("experiences_abroad")
         abroad = [
-            id_column("AB"),
-            choice(
-                "Experience type",
-                ["Study exchange", "Internship", "Work", "Research", "Volunteering", "Other"],
-                "Study exchange",
-                "Physical stay outside your home country.",
-                True,
-            ),
-            text("Host organisation", "Example University", "Employer / university / host.", True),
-            self.country("Host country"),
-            text("Host city", "Berlin", "Physical location.", True),
-            choice(
-                "Participation",
-                ["In person", "Hybrid", "Remote", "Other"],
-                "In person",
-                "Remote activity is flagged for committee review.",
-                True,
-            ),
-            *period(),
-            relevance(),
-            other_details(),
+            id_column(spec, "AB"),
+            choice(spec("experience_type"), True),
+            text(spec("host_organisation"), True),
+            self.country(spec("host_country")),
+            text(spec("host_city"), True),
+            choice(spec("participation"), True),
+            *period(spec),
+            text(spec("relevance"), True),
+            text(spec("other_details")),
         ]
-        heading(
-            sh["Experiences abroad"],
-            "Experiences abroad",
-            "Physical stays outside your home country. Also listed on another sheet (e.g. an "
-            "internship in Training)? Add it here too and cite its ID, e.g. T002, in Other details.",
-        )
         # Explain "abroad" beside the title: the title keeps A2:B2, the note takes C2:H2.
-        ab = sh["Experiences abroad"]
+        ab = sheet("experiences_abroad")
         ab.merges[ab.merges.index("A2:H2")] = "A2:B2"
         ab.merge("C2:H2")
-        ab.put(
-            "C2",
-            [
-                [
-                    (
-                        "Abroad = outside your home country, i.e. the country where you have "
-                        "spent most of your life (if tied, the one with the longest residence). "
-                        "Durations are calendar months (days / 30.4375), not awarded points. "
-                        "Overlapping periods and self-classifications require committee review."
-                    )
-                ]
-            ],
-        )
+        ab.put("C2", [[abroad_strings["home_country"]]])
         ab.fmt("C2:H2", fill=GUIDE, font={"size": 10}, wrap=True, v="center", height=32)
         ab.fmt("A2", v="center")
-        self.declare(sh["Experiences abroad"])
+        self.declare(ab)
+        remote = abroad_strings["columns"]["participation"]["remote"]
         self.checked_table(
-            "Experiences abroad",
+            "experiences_abroad",
             "Abroad",
             abroad,
             10,
             30,
             [
-                *checks,
+                *period_checks("experiences_abroad"),
                 lambda r, m, v: (
-                    f'IF({v("Participation")}="Remote","Remote: not a physical stay abroad; ","")'
+                    f'IF({v("participation")}="{remote}","{abroad_strings["checks"]["remote"]}","")'
                 ),
             ],
         )
 
+        spec = specs("training")
         training = [
-            id_column("T"),
-            text("Activity title", "Data analytics summer school", "Short title.", True),
-            choice(
-                "Activity type",
-                [
-                    "Internal internship",
-                    "External internship",
-                    "School project",
-                    "Summer school",
-                    "Postgraduate course",
-                    "Professional course",
-                    "Workshop",
-                    "Language course",
-                    "Other",
-                ],
-                "Summer school",
-                "Select closest category.",
-                True,
-            ),
-            text("Institution", "Example Institute", "Provider / host.", True),
-            self.country("Country"),
-            *period(),
-            num(
-                "Total hours",
-                48,
-                "As on the certificate. Not stated: credits × 25, or full days × 8; say so in "
-                "Other details.",
-                True,
-            ),
-            choice(
-                "Completion",
-                ["Completed", "Ongoing", "Not completed", "Other"],
-                "Completed",
-                "Status at reference date.",
-                True,
-            ),
-            choice(
-                "Part of main degree?",
-                YES,
-                "No",
-                "Yes if already part of the academic curriculum.",
-                True,
-            ),
-            relevance(),
-            other_details(),
+            id_column(spec, "T"),
+            text(spec("activity_title"), True),
+            choice(spec("activity_type"), True),
+            text(spec("institution"), True),
+            self.country(spec("country")),
+            *period(spec),
+            num(spec("total_hours"), True),
+            choice(spec("completion"), True),
+            choice(spec("part_of_degree"), True),
+            text(spec("relevance"), True),
+            text(spec("other_details")),
         ]
-        heading(
-            sh["Training"],
-            "Training and additional education",
-            "Include training beyond your main academic programme. Identify curricular "
-            "activities. Do not claim internships already recorded under Work twice.",
-        )
-        self.declare(sh["Training"])
-        self.checked_table("Training", "Training", training, 10, 30, checks)
+        self.declare(sheet("training"))
+        self.checked_table("training", "Training", training, 10, 30, period_checks("training"))
 
+        spec = specs("other_activities")
         others = [
-            id_column("O"),
-            text("Activity title", "Open-source inventory project", "Short name.", True),
-            choice(
-                "Activity type",
-                [
-                    "Independent project",
-                    "Open-source contribution",
-                    "Startup / entrepreneurship",
-                    "Competition / award",
-                    "Volunteering",
-                    "Research activity",
-                    "Other",
-                ],
-                "Independent project",
-                "Only activities that do not fit another sheet.",
-                True,
-            ),
-            text("Organisation / context", "Independent", "Organisation or Independent.", True),
-            self.country("Country"),
-            *period(),
-            num(
-                "Total hours",
-                120,
-                "Estimate: hours per week × weeks. Explain the basis in Other details.",
-            ),
-            relevance(),
-            other_details(),
+            id_column(spec, "O"),
+            text(spec("activity_title"), True),
+            choice(spec("activity_type"), True),
+            text(spec("organisation"), True),
+            self.country(spec("country")),
+            *period(spec),
+            num(spec("total_hours")),
+            text(spec("relevance"), True),
+            text(spec("other_details")),
         ]
-        heading(
-            sh["Other activities"],
-            "Other relevant activities",
-            "Use for activities that do not fit the other sheets. Explain your contribution and "
-            "its relevance. Do not repeat an existing activity.",
+        self.declare(sheet("other_activities"))
+        self.checked_table(
+            "other_activities", "OtherActivities", others, 10, 30, period_checks("other_activities")
         )
-        self.declare(sh["Other activities"])
-        self.checked_table("Other activities", "OtherActivities", others, 10, 30, checks)
 
     def lists_sheet(self) -> None:
         # Hidden, read-only option lists backing the dropdowns.
-        s = self.sheets["Lists"]
+        s = self.sheets[self.names["lists"]]
         for i, values in enumerate(self.lists):
             s.put(f"{col(i)}1", [[v] for v in values])
             s.widths[col(i)] = 34
 
     def instructions(self) -> None:
-        ins = self.sheets["Instructions"]
-        heading(
-            ins,
-            "Applicant evidence workbook",
-            "Complete this workbook and submit it together with the documents you reference. "
-            "No macros are required.",
-            end="R",
-        )
+        ins = self.sheets[self.names["instructions"]]
+        heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="R")
         ins.widths.update(A=26, B=32, **{c: 15 for c in "CDEFGH"}, I=3, J=3)
         ins.widths.update(K=24, L=16, M=11, N=12, **{c: 12 for c in "OPQR"})
         body = {"name": "Arial", "size": 11}
+        summary = INSTRUCTIONS["summary"]
+        head, applicant, checks = summary["headers"], summary["applicant_row"], summary["checks"]
+        not_started, provided, none = WORKBOOK["status"]["options"]
         # Section summary, right of the applicant details; its first row checks those details.
         ins.merge("K5:R5")
-        ins.put("K5", [["Section summary"]])
+        ins.put("K5", [[summary["title"]]])
         ins.fmt("K5:R5", font={"bold": True, "size": 14}, height=25)
-        ins.put("K7", [["Section", "Declared status", "Rows entered", "Rows with warnings"]])
+        ins.put("K7", [[head["section"], head["status"], head["rows"], head["warnings"]]])
         ins.merge("O7:R7")
-        ins.put("O7", [["Section check"]])
+        ins.put("O7", [[head["check"]]])
         ins.fmt("K7:R7", fill=HEADER, font={"color": "FFFFFF", "bold": True}, wrap=True)
         last_personal = PERSONAL_START + len(PERSONAL) - 1
         missing = "+".join(f'IF(B{r}="",1,0)' for r in range(PERSONAL_START, last_personal + 1))
@@ -1300,11 +1015,11 @@ class Builder:
             "K8",
             [
                 [
-                    "Applicant details",
-                    "Required",
+                    applicant["section"],
+                    applicant["status"],
                     f"=COUNTA(B{PERSONAL_START}:B{last_personal})",
                     f'=IF({PERSONAL_CHECK_CELL}="",0,1)',
-                    f'=IF({missing}>0,"Complete all required personal fields.","")',
+                    f'=IF({missing}>0,"{applicant["missing"]}","")',
                 ]
             ],
         )
@@ -1315,15 +1030,15 @@ class Builder:
             ts = [t for t in self.tables if t["sheet"] == n]
             rows = "+".join(f"COUNTA('{n}'!B{t['start']}:B{t['end']})" for t in ts)
             warnings = "+".join(
-                f"COUNTIF('{n}'!{t['map']['Check']}{t['start']}:"
-                f'{t["map"]["Check"]}{t["end"]},"?*")'
+                f"COUNTIF('{n}'!{t['map']['check']}{t['start']}:"
+                f'{t["map"]["check"]}{t["end"]},"?*")'
                 for t in ts
             )
             check = (
-                f'=IF(L{r}="Not started","Choose Provided or None",'
-                f'IF(AND(L{r}="None",M{r}>0),"None conflicts with entered rows",'
-                f'IF(AND(L{r}="Provided",M{r}=0),"Add rows or choose None",'
-                f'IF(N{r}>0,"Review red Check cells","Review evidence before submission"))))'
+                f'=IF(L{r}="{not_started}","{checks["not_started"]}",'
+                f'IF(AND(L{r}="{none}",M{r}>0),"{checks["none_conflicts"]}",'
+                f'IF(AND(L{r}="{provided}",M{r}=0),"{checks["provided_empty"]}",'
+                f'IF(N{r}>0,"{checks["warnings"]}","{checks["ok"]}"))))'
             )
             ins.put(f"K{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
         last = 8 + len(categories)
@@ -1339,19 +1054,20 @@ class Builder:
         # Instructions: one compact row per step, below both tables.
         top = max(last, 15) + 2
         ins.merge(f"A{top}:R{top}")
-        ins.put(f"A{top}", [["Instructions"]])
+        ins.put(f"A{top}", [[INSTRUCTIONS["steps_title"]]])
         ins.fmt(
             f"A{top}:R{top}",
             fill=HEADER,
             font={"bold": True, "size": 14, "color": "FFFFFF"},
             height=25,
         )
+        colours = INSTRUCTIONS["colours"]
         legend = [
-            ("A", "A", "Yellow = input", INPUT),
-            ("B", "B", "Blue = guidance", GUIDE),
-            ("C", "D", "Pink = example", EXAMPLE),
-            ("E", "F", "Grey = formula", FORMULA),
-            ("G", "H", "Red = review", ERROR_FILL),
+            ("A", "A", colours["input"], INPUT),
+            ("B", "B", colours["guidance"], GUIDE),
+            ("C", "D", colours["example"], EXAMPLE),
+            ("E", "F", colours["formula"], FORMULA),
+            ("G", "H", colours["review"], ERROR_FILL),
         ]
         for first, end, label, fill in legend:
             ref = f"{first}{top + 1}:{end}{top + 1}"
@@ -1367,22 +1083,23 @@ class Builder:
                 height=20,
             )
         ins.borders(f"A{top + 1}:H{top + 1}")
-        for i, (title, text) in enumerate(STEPS, 1):
+        steps = INSTRUCTIONS["steps"]
+        for i, step in enumerate(steps, 1):
             r = top + 1 + i
             ins.merge(f"A{r}:B{r}")
             ins.merge(f"C{r}:R{r}")
-            ins.put(f"A{r}", [[f"{i}. {title}"]])
-            ins.put(f"C{r}", [[text]])
+            ins.put(f"A{r}", [[f"{i}. {step['title']}"]])
+            ins.put(f"C{r}", [[step["text"]]])
             # ponytail: ~200 characters per line across C:R; tune if wrapping clips text.
             ins.fmt(
                 f"A{r}:R{r}",
                 font={"name": "Arial", "size": 10, "color": TEXT},
                 wrap=True,
                 v="top",
-                height=math.ceil(len(text) / 200) * 13 + 5,
+                height=math.ceil(len(step["text"]) / 200) * 13 + 5,
             )
             ins.fmt(f"A{r}", font={"bold": True})
-        ins.borders(f"A{top + 2}:R{top + 1 + len(STEPS)}")
+        ins.borders(f"A{top + 2}:R{top + 1 + len(steps)}")
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
@@ -1391,7 +1108,7 @@ class Builder:
         self.lists_sheet()
         self.instructions()
         self.personal()
-        names = [*self.lists.values(), ("DegreeIDs", "'Degrees'!$A$10:$A$17")]
+        names = [*self.lists.values(), ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A$17")]
         return self.materialise(names)
 
     def materialise(self, names: list[tuple[str, str]]) -> openpyxl.Workbook:
@@ -1407,7 +1124,7 @@ class Builder:
         side = Side(style="thin", color=argb(BORDER))
         for s in self.sheets.values():
             ws = wb.create_sheet(s.name)
-            if not s.name.startswith("Legend - "):
+            if s.name not in LEGENDS:
                 ws.sheet_properties.tabColor = argb(s.tab)
             unlocked = {rc for ref in s.unlocked for rc in cells(ref)}
             for (r, c), st in s.styles.items():
@@ -1463,9 +1180,9 @@ class Builder:
                         showInputMessage=True,
                         showErrorMessage=True,
                         errorStyle="stop",
-                        errorTitle="Check your entry",
-                        error="Use the listed values or the expected data type.",
-                        promptTitle="How to fill this cell",
+                        errorTitle=WORKBOOK["errors"]["title"],
+                        error=WORKBOOK["errors"]["message"],
+                        promptTitle=WORKBOOK["prompts"]["title"],
                         prompt=prompt[:255],
                     )
                 )
@@ -1511,165 +1228,6 @@ class Builder:
                 selectLockedCells=False,
                 selectUnlockedCells=False,
             )
-            if s.name == "Lists":
+            if s.name == self.names["lists"]:
                 ws.sheet_state = "hidden"
         return wb
-
-
-def id_column(prefix: str) -> Column:
-    return calc(
-        "ID",
-        lambda r, m, start, end: f'=IF(B{r}="","","{prefix}"&TEXT(ROW()-{start - 1},"000"))',
-        "Automatic ID-field; do not edit.",
-    )
-
-
-def other_details() -> Column:
-    return text(
-        "Other details",
-        "",
-        "Other: explain. Same activity elsewhere: cite its ID-field (e.g. Also AB001).",
-    )
-
-
-_ABBREV = (
-    "Write in full; expand national abbreviations, e.g. MD → Mohammed, even if used on your ID."
-)
-_DATE = "Real date; displayed yyyy-mm-dd."
-PERSONAL = [
-    ["First name(s) *", "Alex", _ABBREV],
-    ["Surname(s) *", "Example", _ABBREV],
-    ["Birth date *", "2001-04-15", _DATE],
-    ["Birth place *", "Bologna, Italy", "City and country."],
-    ["Citizenship *", "IT — Italy", "Select your main citizenship."],
-]
-STEPS = [
-    (
-        "Start with your details",
-        "Complete the personal fields above and enter the application deadline as Reference date.",
-    ),
-    (
-        "Edit yellow cells only",
-        (
-            "Everything else is locked. * = required. Click a cell to see how to fill it. "
-            "Increase a row height to read longer entries."
-        ),
-    ),
-    (
-        "Choose the section status",
-        (
-            "On each category sheet choose Provided or None. Provided = records entered; "
-            "None = nothing to declare in that category."
-        ),
-    ),
-    (
-        "Use the empty rows",
-        (
-            "Examples are locked above each table. Start in row 10 on every input table. "
-            "Leave unused rows completely empty."
-        ),
-    ),
-    (
-        "Use dropdowns and real dates",
-        (
-            "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. "
-            "Only month known: 1st of the month for starts, last day for ends; say so in Other details."
-        ),
-    ),
-    (
-        "Report relevant degrees and passed exams",
-        (
-            "Include all degrees and passed exams relevant to eligibility and merit; ideally report "
-            "all passed exams for every degree. Do not report failed attempts. Exam date is the date "
-            "the successful result was recorded. Include qualifications and exams matching the "
-            "non-Other types in the legends: these groups matter for the call’s curricular requirements. "
-            "Do not omit them just because other evidence is in the transcript."
-        ),
-    ),
-    (
-        "Classify honestly",
-        (
-            "Use Degree type and Exam type consistently with the respective legend sheets. Select "
-            "the type containing the official code on your transcript; if no code is stated, select "
-            "the closest subject description. Use Other only when none fits. Declare types honestly: "
-            "the committee will double-check them against your documents. A listed type alone does "
-            "not establish eligibility; the call’s combinations and credit requirements still apply."
-        ),
-    ),
-    (
-        "Qualification cycles and formal duration",
-        (
-            "Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often "
-            "48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale, "
-            "usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification "
-            "combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an "
-            "integrated UK MSci/MEng is often 48 months. Use your institution’s actual official "
-            "duration, not these examples or your elapsed study time. Other qualifications: explain "
-            "in Other details and leave Qualification level blank."
-        ),
-    ),
-    (
-        "Overall average and final degree grade",
-        (
-            "Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded "
-            "exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the "
-            "media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside "
-            "Italy, report the official overall institutional (C)GPA or cumulative average, e.g. "
-            "3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the "
-            "final degree grade only if no overall average is available. If still studying, use the "
-            "average so far. Identify the measure, source and scale direction in Other details."
-        ),
-    ),
-    (
-        "Separate overall and exam grading scales",
-        (
-            "Overall grade scale minimum / pass threshold / maximum describe the reported overall "
-            "average or final grade, not individual exams. Record the institution’s actual values; "
-            "an unknown passing threshold stays blank with an explanation. Example: an overall GPA "
-            "may use 0–4 while individual exams use letters. Italy’s weighted average uses /30, "
-            "whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum "
-            "and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric "
-            "higher is better). Exam rows inherit these defaults; override them when an exam differs."
-        ),
-    ),
-    (
-        "Other and unknown values",
-        (
-            "No option fits: choose Other and explain in Other details. Value unknown and no hint "
-            "gives an estimate: leave it blank and explain why in Other details."
-        ),
-    ),
-    (
-        "Link records using ID-fields",
-        (
-            "ID-columns fill automatically when you enter a row title, assigning a unique row code "
-            "such as D001 or W001. These are row references, not identity documents. They let you "
-            "cross-reference activities and help the committee process records. Enter Degrees first "
-            "and select the matching Degree ID-field for each exam. For the same internship on Work "
-            "experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s "
-            "Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear."
-        ),
-    ),
-    (
-        "Check carried-forward settings",
-        (
-            "A new row copies some values from the row above; exams copy exam grading from their "
-            "degree, not its overall-grade scale. These yellow defaults are editable: check each "
-            "one and overwrite it if different."
-        ),
-    ),
-    (
-        "Check before submitting",
-        (
-            "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details "
-            "explains it. No warnings does not mean complete or verified."
-        ),
-    ),
-    (
-        "Save and submit",
-        (
-            "Save as .xlsx with your name or application number. Keep the provided row order; "
-            "filtering is allowed, sorting and row insertion are blocked."
-        ),
-    ),
-]

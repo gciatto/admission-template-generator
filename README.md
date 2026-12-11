@@ -135,4 +135,7 @@ uv run poe test
 CI uses the Python version in `.python-version` on Linux, Windows and macOS;
 LibreOffice checks cover recalculation and ODS conversion. Programme content lives
 in YAML; shared layout code lives in [tools/build_layout.py](tools/build_layout.py).
+Every text the workbooks show (titles, headers, hints, examples, dropdown options and
+check messages) lives in [tools/strings.yml](tools/strings.yml), one section per sheet;
+edit wording there, keeping its keys, anchors and `{placeholders}`.
 Manage dependencies with `uv add` / `uv add --dev`.
