@@ -506,7 +506,7 @@ class Builder:
             heading(
                 s,
                 sheet.replace("Legend - ", "[Legend] ") + " — read only",
-                "Find the code from your transcript in column B and select that row's cluster. "
+                "Find the code from your transcript in column B and select that row's type. "
                 "Code not listed or no code: choose the closest description. Several codes: the "
                 "one with most credits. Use Other only if nothing fits.",
                 "E",
@@ -527,7 +527,7 @@ class Builder:
                 "A6",
                 [
                     [
-                        "Cluster to select",
+                        "Degree type" if sheet == "Legend - Degree types" else "Exam type",
                         "Included Italian codes",
                         "English names",
                         "Italian names",
@@ -619,9 +619,9 @@ class Builder:
         heading(
             sh["Degrees"],
             "Degrees",
-            "One row per degree, including one still in progress. Degree type: see Legend - "
-            "Degree types. Exam columns describe how this degree grades exams; new exam rows "
-            "copy them. * = required.",
+            "One row per degree, including one still in progress. Classify honestly using Legend - "
+            "Degree types; the committee will verify types. Overall-grade scales and exam grading "
+            "defaults are separate. See Instructions. * = required.",
         )
         self.declare(sh["Degrees"])
         honours = ["Yes", "No", "Not applicable"]
@@ -817,8 +817,9 @@ class Builder:
         heading(
             sh["Exams"],
             "Exams",
-            "Passed exams only; use the recorded success date. Enter Degrees first: each exam "
-            "links to a Degree ID and copies that degree's grading, which you can change.",
+            "Passed exams only: ideally all passed exams for every degree; include those relevant "
+            "to eligibility and merit. Classify honestly using Legend - Exam types; the committee "
+            "will verify classifications. Degree ID-fields load editable exam grading defaults.",
         )
         self.declare(sh["Exams"])
         exam_meta = self.checked_table(
@@ -1507,6 +1508,14 @@ STEPS = [
         "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. Only month known: 1st of the month for starts, last day for ends; say so in Other details.",
     ),
     (
+        "Report relevant degrees and passed exams",
+        "Include all degrees and passed exams relevant to eligibility and merit; ideally report all passed exams for every degree. Do not report failed attempts. Exam date is the date the successful result was recorded. Include qualifications and exams matching the non-Other types in the legends: these groups matter for the call’s curricular requirements. Do not omit them just because other evidence is in the transcript.",
+    ),
+    (
+        "Classify honestly",
+        "Use Degree type and Exam type consistently with the respective legend sheets. Select the type containing the official code on your transcript; if no code is stated, select the closest subject description. Use Other only when none fits. Declare types honestly: the committee will double-check them against your documents. A listed type alone does not establish eligibility; the call’s combinations and credit requirements still apply.",
+    ),
+    (
         "Overall average and final degree grade",
         "Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside Italy, report the official overall institutional (C)GPA or cumulative average, e.g. 3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the final degree grade only if no overall average is available. If still studying, use the average so far. Identify the measure, source and scale direction in Other details.",
     ),
@@ -1529,7 +1538,7 @@ STEPS = [
     ),
     (
         "Check before submitting",
-        "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details explains it. No warnings does not mean complete.",
+        "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details explains it. No warnings does not mean complete or verified.",
     ),
     (
         "Save and submit",
