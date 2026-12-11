@@ -1527,7 +1527,6 @@ STEPS = [
         "Other and unknown values",
         "No option fits: choose Other and explain in Other details. Value unknown and no hint gives an estimate: leave it blank and explain why in Other details.",
     ),
-    ("Attach evidence", "Submit supporting documents separately for every claim."),
     (
         "Link records using ID-fields",
         "ID-columns fill automatically when you enter a row title, assigning a unique row code such as D001 or W001. These are row references, not identity documents. They let you cross-reference activities and help the committee process records. Enter Degrees first and select the matching Degree ID-field for each exam. For the same internship on Work experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear.",

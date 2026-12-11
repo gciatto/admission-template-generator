@@ -188,7 +188,8 @@ def build(config_path, output_dir):
         programme.get(k) for k in ("institution", "academic_year", "url") if programme.get(k)
     ]
     instructions["A3"] = ". ".join(
-        details + ["Complete this workbook and submit the supporting documents separately."]
+        details
+        + ["Complete your details below, then follow the instructions. No macros are required."]
     )
     instructions["A3"].data_type = "s"
     if "deadline" in programme:
