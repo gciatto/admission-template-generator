@@ -9,7 +9,13 @@ from xml.etree import ElementTree as ET
 import openpyxl
 import yaml
 
-from tools.build_layout import PERSONAL_START, QUALIFICATIONS, REFERENCE_CELL, Builder
+from tools.build_layout import (
+    PERSONAL_CHECK_CELL,
+    PERSONAL_START,
+    QUALIFICATIONS,
+    REFERENCE_CELL,
+    Builder,
+)
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
 CONFIG = ROOT / "programmes/digital-transformation-management.yml"
@@ -127,7 +133,7 @@ class GeneratorTests(unittest.TestCase):
                     wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
                     name = "English proficiency" if mode == "english" else "Language skills"
                     self.assertEqual(name in wb.sheetnames, mode != "disabled")
-                    summary = [cell.value for cell in wb["Instructions"]["A"]]
+                    summary = [cell.value for cell in wb["Instructions"]["K"]]
                     self.assertEqual(name in summary, mode != "disabled")
                     if mode != "disabled":
                         ws = wb[name]
@@ -162,6 +168,14 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(instructions["A8"].value, "First name(s) *")
         self.assertFalse(instructions["B10"].protection.locked)
         self.assertEqual(instructions["B10"].number_format, "yyyy-mm-dd")
+        # Section summary sits right of the applicant details; its first row checks them.
+        self.assertEqual(instructions["K7"].value, "Section")
+        self.assertEqual(instructions["K8"].value, "Applicant details")
+        self.assertIn(
+            "Complete all required personal fields.", instructions[PERSONAL_CHECK_CELL].value
+        )
+        self.assertEqual(instructions["K9"].value, "Degrees")
+        self.assertIn("Instructions", [c.value for c in instructions["A"]])
         text = " ".join(str(c.value) for row in instructions for c in row if c.data_type != "f")
         for expected in (
             "ID-columns",

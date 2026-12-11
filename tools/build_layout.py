@@ -74,7 +74,7 @@ MONTH_ONLY = "Day unknown: use the 1st of the month and say so in Other details.
 LEVEL = ["A1", "A2", "B1", "B2", "C1", "C2", "Not assessed", "Other"]
 PERSONAL_START = 8
 REFERENCE_CELL = "B14"
-PERSONAL_CHECK_CELL = "A17"
+PERSONAL_CHECK_CELL = "O8"
 REFERENCE = f"'Instructions'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = "Overall average / final grade"
 QUALIFICATIONS = [
@@ -627,13 +627,6 @@ class Builder:
         p.fmt("B14", fill=INPUT, numfmt="yyyy-mm-dd")
         p.unlocked.append("B14")
         p.validate("B14", DATE_RULE)
-        p.merge("A17:H18")
-        missing = "+".join(
-            f'IF(B{r}="",1,0)' for r in range(PERSONAL_START, PERSONAL_START + len(PERSONAL))
-        )
-        p.put("A17", [[f'=IF({missing}>0,"Complete all required personal fields.","")']])
-        p.fmt("A17:H18", wrap=True)
-        p.conditional.append(("A17:H18", 'A17<>""', False))
 
     def degrees_and_exams(self) -> None:
         sh = self.sheets
@@ -1257,112 +1250,101 @@ class Builder:
             "Applicant evidence workbook",
             "Complete this workbook and submit it together with the documents you reference. "
             "No macros are required.",
+            end="R",
         )
-        ins.widths.update(A=6, B=32, **{c: 15 for c in "CDEFGH"})
-        ins.merge("A20:H20")
+        ins.widths.update(A=26, B=32, **{c: 15 for c in "CDEFGH"}, I=3, J=3)
+        ins.widths.update(K=24, L=16, M=11, N=12, **{c: 12 for c in "OPQR"})
+        body = {"name": "Arial", "size": 11}
+        # Section summary, right of the applicant details; its first row checks those details.
+        ins.merge("K5:R5")
+        ins.put("K5", [["Section summary"]])
+        ins.fmt("K5:R5", font={"bold": True, "size": 14}, height=25)
+        ins.put("K7", [["Section", "Declared status", "Rows entered", "Rows with warnings"]])
+        ins.merge("O7:R7")
+        ins.put("O7", [["Section check"]])
+        ins.fmt("K7:R7", fill=HEADER, font={"color": "FFFFFF", "bold": True}, wrap=True)
+        last_personal = PERSONAL_START + len(PERSONAL) - 1
+        missing = "+".join(f'IF(B{r}="",1,0)' for r in range(PERSONAL_START, last_personal + 1))
         ins.put(
-            "A20",
-            [["Yellow = input. Blue = guidance. Pink = example. Grey = formula. Red = review."]],
-        )
-        ins.fmt("A20:H20", fill=INPUT, font={"bold": True}, height=30)
-        for i, (title, body) in enumerate(STEPS):
-            r = 22 + i * 2
-            ins.merge(f"A{r}:B{r + 1}")
-            ins.merge(f"C{r}:H{r + 1}")
-            ins.put(f"A{r}", [[f"{i + 1}. {title}"]])
-            ins.put(f"C{r}", [[body]])
-            ins.fmt(
-                f"A{r}:H{r + 1}",
-                font={"name": "Arial", "size": 11, "color": TEXT},
-                wrap=True,
-                v="center",
-                height=max(27, math.ceil(len(body) / 78) * 8 + 8),
-            )
-            ins.fmt(f"A{r}", font={"bold": True})
-        note_row = 23 + len(STEPS) * 2
-        ins.merge(f"A{note_row}:H{note_row + 1}")
-        ins.put(
-            f"A{note_row}",
+            "K8",
             [
                 [
-                    (
-                        "Home country: the country where you have spent most of your life. If tied, "
-                        "use the country with the longest residence. Durations are calendar months "
-                        "(days / 30.4375), not awarded points. Overlapping periods and "
-                        "self-classifications require committee review."
-                    )
+                    "Applicant details",
+                    "Required",
+                    f"=COUNTA(B{PERSONAL_START}:B{last_personal})",
+                    f'=IF({PERSONAL_CHECK_CELL}="",0,1)',
+                    f'=IF({missing}>0,"Complete all required personal fields.","")',
                 ]
             ],
         )
-        ins.fmt(
-            f"A{note_row}:H{note_row + 1}",
-            wrap=True,
-            height=27,
-            font={"size": 10, "color": "475569"},
-        )
-        summary_row = note_row + 3
-        ins.put(
-            f"A{summary_row}",
-            [["Section", "Declared status", "Rows entered", "Rows with warnings"]],
-        )
-        ins.fmt(
-            f"A{summary_row}:D{summary_row}",
-            fill=HEADER,
-            font={"color": "FFFFFF", "bold": True},
-            wrap=True,
-            height=42,
-        )
-        categories = [t["sheet"] for t in self.tables]
+        ins.conditional.append(("O8:R8", 'O8<>""', False))
+        categories = list(dict.fromkeys(t["sheet"] for t in self.tables))
         for i, n in enumerate(categories):
-            r = summary_row + 1 + i
+            r = 9 + i
             ts = [t for t in self.tables if t["sheet"] == n]
-            ins.put(f"A{r}", [[n]])
-            ins.put(f"B{r}", [[f"='{n}'!B5"]])
-            ins.put(
-                f"C{r}",
-                [["=" + "+".join(f"COUNTA('{n}'!B{t['start']}:B{t['end']})" for t in ts)]],
+            rows = "+".join(f"COUNTA('{n}'!B{t['start']}:B{t['end']})" for t in ts)
+            warnings = "+".join(
+                f"COUNTIF('{n}'!{t['map']['Check']}{t['start']}:"
+                f'{t["map"]["Check"]}{t["end"]},"?*")'
+                for t in ts
             )
-            ins.put(
-                f"D{r}",
-                [
-                    [
-                        "="
-                        + "+".join(
-                            f"COUNTIF('{n}'!{t['map']['Check']}{t['start']}:"
-                            f'{t["map"]["Check"]}{t["end"]},"?*")'
-                            for t in ts
-                        )
-                    ]
-                ],
+            check = (
+                f'=IF(L{r}="Not started","Choose Provided or None",'
+                f'IF(AND(L{r}="None",M{r}>0),"None conflicts with entered rows",'
+                f'IF(AND(L{r}="Provided",M{r}=0),"Add rows or choose None",'
+                f'IF(N{r}>0,"Review red Check cells","Review evidence before submission"))))'
             )
-        last = summary_row + len(categories)
+            ins.put(f"K{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
+        last = 8 + len(categories)
+        for r in range(8, last + 1):
+            ins.merge(f"O{r}:R{r}")
+        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=30)
+        ins.borders(f"K7:N{last}")
+        ins.borders(f"O7:R{last}", outside=True)
+        # Instructions: one compact row per step, below both tables.
+        top = max(last, 15) + 2
+        ins.merge(f"A{top}:R{top}")
+        ins.put(f"A{top}", [["Instructions"]])
         ins.fmt(
-            f"A{summary_row + 1}:D{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30
+            f"A{top}:R{top}",
+            fill=HEADER,
+            font={"bold": True, "size": 14, "color": "FFFFFF"},
+            height=25,
         )
-        ins.widths["A"] = 26
-        ins.merge(f"E{summary_row}:H{summary_row}")
-        ins.put(f"E{summary_row}", [["Section check"]])
-        for i in range(len(categories)):
-            r = summary_row + 1 + i
-            ins.merge(f"E{r}:H{r}")
-            ins.put(
-                f"E{r}",
-                [
-                    [
-                        (
-                            f'=IF(B{r}="Not started","Choose Provided or None",'
-                            f'IF(AND(B{r}="None",C{r}>0),"None conflicts with entered rows",'
-                            f'IF(AND(B{r}="Provided",C{r}=0),"Add rows or choose None",'
-                            f'IF(D{r}>0,"Review red Check cells","Review evidence before submission"))))'
-                        )
-                    ]
-                ],
+        ins.merge(f"A{top + 1}:R{top + 1}")
+        ins.put(
+            f"A{top + 1}",
+            [["Yellow = input. Blue = guidance. Pink = example. Grey = formula. Red = review."]],
+        )
+        ins.fmt(f"A{top + 1}:R{top + 1}", fill=INPUT, font={"bold": True}, height=20)
+        notes = [
+            (
+                "Home country, durations",
+                (
+                    "Home country: the country where you have spent most of your life. If tied, "
+                    "use the country with the longest residence. Durations are calendar months "
+                    "(days / 30.4375), not awarded points. Overlapping periods and "
+                    "self-classifications require committee review."
+                ),
             )
-        ins.fmt(
-            f"E{summary_row + 1}:H{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30
-        )
-        ins.borders(f"A{summary_row}:D{last}")
-        ins.borders(f"E{summary_row}:H{last}", outside=True)
+        ]
+        for i, (title, text) in enumerate([*STEPS, *notes]):
+            r = top + 2 + i
+            ins.merge(f"A{r}:B{r}")
+            ins.merge(f"C{r}:R{r}")
+            label = f"{i + 1}. {title}" if i < len(STEPS) else title
+            ins.put(f"A{r}", [[label]])
+            ins.put(f"C{r}", [[text]])
+            # ponytail: ~200 characters per line across C:R; tune if wrapping clips text.
+            ins.fmt(
+                f"A{r}:R{r}",
+                font={"name": "Arial", "size": 10, "color": TEXT},
+                wrap=True,
+                v="top",
+                height=math.ceil(len(text) / 200) * 13 + 5,
+            )
+            ins.fmt(f"A{r}", font={"bold": True})
+        ins.borders(f"A{top + 2}:R{top + 1 + len(STEPS) + len(notes)}")
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
