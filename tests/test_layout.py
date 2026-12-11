@@ -7,7 +7,7 @@ from pathlib import Path
 import openpyxl
 from test_generate import CONFIG, SOFFICE
 
-from tools.build_layout import OVERALL_GRADE, REFERENCE_CELL
+from tools.build_layout import OVERALL_GRADE, QUALIFICATIONS, REFERENCE_CELL
 from tools.generate import build
 
 
@@ -167,6 +167,7 @@ class LayoutTests(unittest.TestCase):
         for r, (grade, low, threshold, high, details, _) in enumerate(cases, 10):
             values = {
                 "Degree title": "Test degree",
+                "Qualification level": QUALIFICATIONS[(r - 10) % 3],
                 "Institution": "Example University",
                 "Enrolment date": datetime(2020, 9, 1),
                 "Status": "Graduated",
@@ -189,10 +190,15 @@ class LayoutTests(unittest.TestCase):
             for field, value in values.items():
                 degree[f"{d[field]}{r}"] = value
         exam["B10"], exam["C10"] = "Test exam", "D001"
+        degree["C17"] = "Not a qualification"
         wb.save(path)
         result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
         for r, case in enumerate(cases, 10):
             actual = result["Degrees"][f"{d['Check']}{r}"].value or ""
+            if r == 17:
+                self.assertIn("Invalid choice: Qualification level", actual)
+                continue
+            self.assertNotIn("Invalid choice: Qualification level", actual)
             if case[-1]:
                 self.assertIn(case[-1], actual)
             else:

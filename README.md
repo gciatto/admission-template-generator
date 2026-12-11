@@ -100,6 +100,13 @@ exam average in /30, excluding the separate thesis/final degree mark. Elsewhere 
 the official institutional (C)GPA/average, or the final degree grade only when no
 average is available. Its scale is independent of the exam grading defaults.
 
+The instruction examples use common conventions, not conversion rules: see
+[EducationUSA on GPA](https://educationusa.state.gov/educationusa.state.gov/experience-studying-usa/us-educational-system/frequently-asked-questions-faqs.html),
+[US bachelor’s duration](https://www.educationusa.state.gov/your-5-steps-us-study/research-your-options/undergraduate),
+[UK degree durations](https://www.manchester.ac.uk/study/international/english-education-system/types-degree/),
+and [UK integrated master’s degrees](https://www.kcl.ac.uk/nmes/study-with-us/master-in-science-faqs).
+Always use the awarding institution’s actual grading rules and formal duration.
+
 ![First columns of the blank Exams sheet: pink examples, blue guidance, yellow inputs and grey calculated IDs.](docs/images/exams-preview.png)
 
 [GC's populated examples](https://github.com/gciatto/admission-template-generator/releases)

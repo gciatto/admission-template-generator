@@ -77,6 +77,11 @@ REFERENCE_CELL = "B14"
 PERSONAL_CHECK_CELL = "A17"
 REFERENCE = f"'Instructions'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = "Overall average / final grade"
+QUALIFICATIONS = [
+    "Bachelor’s degree / first-cycle qualification\n(laurea)",
+    "Master’s degree / second-cycle qualification\n(laurea magistrale)",
+    "Single-cycle qualification\n(laurea magistrale a ciclo unico)",
+]
 FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
 # Later rows copy these inputs from the previous row (editable yellow defaults).
 REPEATED_FIELDS = {
@@ -333,7 +338,7 @@ class Builder:
             fill=EXAMPLE,
             font={"name": "Arial", "size": 10, "italic": True, "color": "334155"},
             wrap=True,
-            height=28,
+            height=52 if sheet == "Degrees" else 28,
         )
         s.put(f"A{hints}", [[x.get("hint") or "" for x in cols]])
         s.fmt(
@@ -419,7 +424,7 @@ class Builder:
         self.tables.append(meta)
         for i, x in enumerate(cols):
             c = col(i)
-            if x["h"] == OVERALL_GRADE:
+            if x["h"] in (OVERALL_GRADE, "Qualification level"):
                 s.widths[c] = 38
             elif x["h"].startswith("Total credits") or x["h"] == "Grading system":
                 s.widths[c] = 30
@@ -458,10 +463,18 @@ class Builder:
                         f'IF(AND({v(h)}<>"",NOT(ISNUMBER({v(h)}))),"Invalid number: {h}; ","")'
                     )
                 if x["type"] == "list":
-                    terms.append(
-                        f'IF(AND({v(h)}<>"",COUNTIF({self.list_ref(x)},{v(h)})=0),'
-                        f'"Invalid choice: {h}; ","")'
-                    )
+                    ref = self.list_ref(x)
+                    invalid = f"COUNTIF({ref},{v(h)})=0"
+                    if any("\n" in option for option in x["values"]):
+                        # LibreOffice range comparisons miss multiline labels; scalar equality works.
+                        invalid = (
+                            "AND("
+                            + ",".join(
+                                f"{v(h)}<>INDEX({ref},{i})" for i in range(1, len(x["values"]) + 1)
+                            )
+                            + ")"
+                        )
+                    terms.append(f'IF(AND({v(h)}<>"",{invalid}),"Invalid choice: {h}; ","")')
             if "Other details" in m:
                 terms.append(
                     f'IF(AND(COUNTIF(A{r}:{col(len(original) - 1)}{r},"Other")>0,'
@@ -635,8 +648,9 @@ class Builder:
             ),
             choice(
                 "Qualification level",
-                ["Bachelor / first cycle", "Master / second cycle", "Doctorate", "Other"],
-                hint="Italy: laurea = Bachelor; laurea magistrale (also single-cycle) = Master.",
+                QUALIFICATIONS,
+                hint="Select the cycle, not the subject. See Instructions for examples. "
+                "A different qualification (e.g. doctorate): leave blank and explain in Other details.",
             ),
             text("Institution", "Example University", "Official awarding institution.", True),
             date(
@@ -658,7 +672,7 @@ class Builder:
                 "Formal duration (months)",
                 36,
                 "Official full-time length, not your own time. Italy: laurea 36, magistrale 24, "
-                "single-cycle 60.",
+                "single-cycle usually 60 or 72. UK taught master’s often 12; US bachelor’s often 48.",
                 True,
             ),
             calc(
@@ -1514,6 +1528,10 @@ STEPS = [
     (
         "Classify honestly",
         "Use Degree type and Exam type consistently with the respective legend sheets. Select the type containing the official code on your transcript; if no code is stated, select the closest subject description. Use Other only when none fits. Declare types honestly: the committee will double-check them against your documents. A listed type alone does not establish eligibility; the call’s combinations and credit requirements still apply.",
+    ),
+    (
+        "Qualification cycles and formal duration",
+        "Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often 48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale, usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an integrated UK MSci/MEng is often 48 months. Use your institution’s actual official duration, not these examples or your elapsed study time. Other qualifications: explain in Other details and leave Qualification level blank.",
     ),
     (
         "Overall average and final degree grade",

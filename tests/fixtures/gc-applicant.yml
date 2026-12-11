@@ -8,7 +8,7 @@ reference_date: 2025-07-13
 sections:
   Degrees:
   - Degree title: Ingegneria elettronica, informatica e telecomunicazioni
-    Qualification level: Bachelor / first cycle
+    Qualification level: "Bachelor’s degree / first-cycle qualification\n(laurea)"
     Institution: Alma Mater Studiorum — Università di Bologna
     Enrolment date: null
     Status: Graduated
@@ -47,7 +47,7 @@ sections:
     _classification_basis: L-8 is explicitly listed in the Computing & information engineering cluster
       of both programme definitions.
   - Degree title: Ingegneria e scienze informatiche
-    Qualification level: Master / second cycle
+    Qualification level: "Master’s degree / second-cycle qualification\n(laurea magistrale)"
     Institution: Alma Mater Studiorum — Università di Bologna
     Enrolment date: null
     Status: Graduated
@@ -86,7 +86,7 @@ sections:
     _classification_basis: LM-32 is documented but not listed in either programme definition; Computing
       & information engineering remains a subject-based classification.
   - Degree title: Data science and computation
-    Qualification level: Doctorate
+    Qualification level: null # Doctorate; see Degree title.
     Institution: Alma Mater Studiorum — Università di Bologna
     Enrolment date: null
     Status: Graduated
@@ -103,7 +103,7 @@ sections:
     _source_enrolment_year: 2017
     _cv_start_month: 2017-11
   - Degree title: Percorso formativo - 24 cfu
-    Qualification level: Other
+    Qualification level: null # Other qualification; see Degree title.
     Institution: Alma Mater Studiorum — Università di Bologna
     Enrolment date: null
     Status: Graduated
