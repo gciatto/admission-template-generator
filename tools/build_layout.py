@@ -72,7 +72,10 @@ DATE_RULE = {
 YES = ["Yes", "No"]
 MONTH_ONLY = "Day unknown: use the 1st of the month and say so in Other details."
 LEVEL = ["A1", "A2", "B1", "B2", "C1", "C2", "Not assessed", "Other"]
-REFERENCE = "'Instructions'!$B$56"
+PERSONAL_START = 8
+REFERENCE_CELL = "B14"
+PERSONAL_CHECK_CELL = "A17"
+REFERENCE = f"'Instructions'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
 # Later rows copy these inputs from the previous row (editable yellow defaults).
 REPEATED_FIELDS = {
@@ -553,11 +556,11 @@ class Builder:
 
     def personal(self) -> None:
         p = self.sheets["Instructions"]
-        p.merge("A47:H47")
-        p.put("A47", [["Applicant details"]])
-        p.fmt("A47:H47", font={"bold": True, "size": 14}, height=25)
+        p.merge("A5:H5")
+        p.put("A5", [["Applicant details"]])
+        p.fmt("A5:H5", font={"bold": True, "size": 14}, height=25)
         p.put(
-            "A49",
+            "A7",
             [
                 [
                     "Field",
@@ -569,25 +572,25 @@ class Builder:
                 ]
             ],
         )
-        p.put("A50", [[x[0], None, x[2], None, None, x[1]] for x in PERSONAL])
-        for r in range(49, 55):
+        p.put("A8", [[x[0], None, x[2], None, None, x[1]] for x in PERSONAL])
+        for r in range(7, 13):
             p.merge(f"C{r}:E{r}")
             p.merge(f"F{r}:H{r}")
         p.fmt(
-            "A49:H54",
+            "A7:H12",
             font={"name": "Arial", "size": 11, "color": TEXT},
             height=48,
             wrap=True,
             v="center",
         )
-        p.fmt("A49:H49", fill=HEADER, font={"bold": True, "color": "FFFFFF"})
-        p.fmt("B50:B54", fill=INPUT, numfmt="@")
-        p.unlocked.append("B50:B54")
-        p.fmt("C50:E54", fill=GUIDE)
-        p.fmt("F50:H54", fill=EXAMPLE)
-        p.borders("A49:H54")
+        p.fmt("A7:H7", fill=HEADER, font={"bold": True, "color": "FFFFFF"})
+        p.fmt("B8:B12", fill=INPUT, numfmt="@")
+        p.unlocked.append("B8:B12")
+        p.fmt("C8:E12", fill=GUIDE)
+        p.fmt("F8:H12", fill=EXAMPLE)
+        p.borders("A7:H12")
         for i, (label, _, hint) in enumerate(PERSONAL):
-            r = i + 50
+            r = i + PERSONAL_START
             rule: dict[str, Any] = {"type": "textLength", "operator": "lessThanOrEqual", "f1": 250}
             if label == "Birth date *":
                 p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
@@ -595,18 +598,20 @@ class Builder:
             elif label == "Citizenship *":
                 rule = {"type": "list", "f1": self.add_list(self.countries)}
             p.validate(f"B{r}", rule, hint)
-        p.put("A56", [["Reference date *"]])
-        p.merge("C56:H57")
-        p.put("C56", [["Use the application deadline. All ongoing durations stop on this date."]])
-        p.fmt("C56:H57", fill=GUIDE, wrap=True)
-        p.fmt("B56", fill=INPUT, numfmt="yyyy-mm-dd")
-        p.unlocked.append("B56")
-        p.validate("B56", DATE_RULE)
-        p.merge("A59:H60")
-        missing = "+".join(f'IF(B{r}="",1,0)' for r in range(50, 55))
-        p.put("A59", [[f'=IF({missing}>0,"Complete all required personal fields.","")']])
-        p.fmt("A59:H60", wrap=True)
-        p.conditional.append(("A59:H60", 'A59<>""', False))
+        p.put("A14", [["Reference date *"]])
+        p.merge("C14:H15")
+        p.put("C14", [["Use the application deadline. All ongoing durations stop on this date."]])
+        p.fmt("C14:H15", fill=GUIDE, wrap=True)
+        p.fmt("B14", fill=INPUT, numfmt="yyyy-mm-dd")
+        p.unlocked.append("B14")
+        p.validate("B14", DATE_RULE)
+        p.merge("A17:H18")
+        missing = "+".join(
+            f'IF(B{r}="",1,0)' for r in range(PERSONAL_START, PERSONAL_START + len(PERSONAL))
+        )
+        p.put("A17", [[f'=IF({missing}>0,"Complete all required personal fields.","")']])
+        p.fmt("A17:H18", wrap=True)
+        p.conditional.append(("A17:H18", 'A17<>""', False))
 
     def degrees_and_exams(self) -> None:
         sh = self.sheets
@@ -1179,31 +1184,30 @@ class Builder:
             "No macros are required.",
         )
         ins.widths.update(A=6, B=32, **{c: 15 for c in "CDEFGH"})
-        ins.merge("A6:H6")
+        ins.merge("A20:H20")
         ins.put(
-            "A6",
+            "A20",
             [["Yellow = input. Blue = guidance. Pink = example. Grey = formula. Red = review."]],
         )
-        ins.fmt("A6:H6", fill=INPUT, font={"bold": True}, height=30)
-        for i, (number, title, body) in enumerate(STEPS):
-            r = 8 + i * 2
-            ins.merge(f"A{r}:A{r + 1}")
-            ins.merge(f"B{r}:B{r + 1}")
+        ins.fmt("A20:H20", fill=INPUT, font={"bold": True}, height=30)
+        for i, (title, body) in enumerate(STEPS):
+            r = 22 + i * 2
+            ins.merge(f"A{r}:B{r + 1}")
             ins.merge(f"C{r}:H{r + 1}")
-            ins.put(f"A{r}", [[number]])
-            ins.put(f"B{r}", [[title]])
+            ins.put(f"A{r}", [[f"{i + 1}. {title}"]])
             ins.put(f"C{r}", [[body]])
             ins.fmt(
                 f"A{r}:H{r + 1}",
                 font={"name": "Arial", "size": 11, "color": TEXT},
                 wrap=True,
                 v="center",
-                height=23,
+                height=max(27, math.ceil(len(body) / 78) * 8 + 8),
             )
-            ins.fmt(f"B{r}", font={"bold": True})
-        ins.merge("A34:H35")
+            ins.fmt(f"A{r}", font={"bold": True})
+        note_row = 23 + len(STEPS) * 2
+        ins.merge(f"A{note_row}:H{note_row + 1}")
         ins.put(
-            "A34",
+            f"A{note_row}",
             [
                 [
                     (
@@ -1215,14 +1219,27 @@ class Builder:
                 ]
             ],
         )
-        ins.fmt("A34:H35", wrap=True, height=27, font={"size": 10, "color": "475569"})
-        ins.put("A37", [["Section", "Declared status", "Rows entered", "Rows with warnings"]])
         ins.fmt(
-            "A37:D37", fill=HEADER, font={"color": "FFFFFF", "bold": True}, wrap=True, height=42
+            f"A{note_row}:H{note_row + 1}",
+            wrap=True,
+            height=27,
+            font={"size": 10, "color": "475569"},
+        )
+        summary_row = note_row + 3
+        ins.put(
+            f"A{summary_row}",
+            [["Section", "Declared status", "Rows entered", "Rows with warnings"]],
+        )
+        ins.fmt(
+            f"A{summary_row}:D{summary_row}",
+            fill=HEADER,
+            font={"color": "FFFFFF", "bold": True},
+            wrap=True,
+            height=42,
         )
         categories = [t["sheet"] for t in self.tables]
         for i, n in enumerate(categories):
-            r = 38 + i
+            r = summary_row + 1 + i
             ts = [t for t in self.tables if t["sheet"] == n]
             ins.put(f"A{r}", [[n]])
             ins.put(f"B{r}", [[f"='{n}'!B5"]])
@@ -1243,13 +1260,15 @@ class Builder:
                     ]
                 ],
             )
-        last = 37 + len(categories)
-        ins.fmt(f"A38:D{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30)
+        last = summary_row + len(categories)
+        ins.fmt(
+            f"A{summary_row + 1}:D{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30
+        )
         ins.widths["A"] = 26
-        ins.merge("E37:H37")
-        ins.put("E37", [["Section check"]])
+        ins.merge(f"E{summary_row}:H{summary_row}")
+        ins.put(f"E{summary_row}", [["Section check"]])
         for i in range(len(categories)):
-            r = 38 + i
+            r = summary_row + 1 + i
             ins.merge(f"E{r}:H{r}")
             ins.put(
                 f"E{r}",
@@ -1264,9 +1283,11 @@ class Builder:
                     ]
                 ],
             )
-        ins.fmt(f"E38:H{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30)
-        ins.borders(f"A37:D{last}")
-        ins.borders(f"E37:H{last}", outside=True)
+        ins.fmt(
+            f"E{summary_row + 1}:H{last}", font={"name": "Arial", "size": 11}, wrap=True, height=30
+        )
+        ins.borders(f"A{summary_row}:D{last}")
+        ins.borders(f"E{summary_row}:H{last}", outside=True)
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
@@ -1423,82 +1444,49 @@ PERSONAL = [
     ["Citizenship *", "IT — Italy", "Select your main citizenship."],
 ]
 STEPS = [
-    [
-        "1",
+    (
         "Start with your details",
-        "Enter your personal details below and the application deadline as Reference date.",
-    ],
-    [
-        "2",
+        "Complete the personal fields above and enter the application deadline as Reference date.",
+    ),
+    (
         "Edit yellow cells only",
-        (
-            "Everything else is locked. * = required. Click a cell to see how to fill it. "
-            "Increase a row height to read longer entries."
-        ),
-    ],
-    [
-        "3",
+        "Everything else is locked. * = required. Click a cell to see how to fill it. Increase a row height to read longer entries.",
+    ),
+    (
         "Choose the section status",
         "On each category sheet choose Provided or None. A blank table is not a declaration of no experience.",
-    ],
-    [
-        "4",
+    ),
+    (
         "Use the empty rows",
         "Examples are locked above each table. Start in row 10 on every input table. Leave unused rows completely empty.",
-    ],
-    [
-        "5",
+    ),
+    (
         "Use dropdowns and real dates",
-        (
-            "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. "
-            "Only month known: 1st of the month for starts, last day for ends; say so in Other details."
-        ),
-    ],
-    [
-        "6",
+        "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. Only month known: 1st of the month for starts, last day for ends; say so in Other details.",
+    ),
+    (
         "Other and unknown values",
-        (
-            "No option fits: choose Other and explain in Other details. Value unknown and no hint "
-            "gives an estimate: leave it blank and explain why in Other details."
-        ),
-    ],
-    [
-        "7",
-        "Attach evidence",
-        "Submit supporting documents separately for every claim.",
-    ],
-    [
-        "8",
+        "No option fits: choose Other and explain in Other details. Value unknown and no hint gives an estimate: leave it blank and explain why in Other details.",
+    ),
+    ("Attach evidence", "Submit supporting documents separately for every claim."),
+    (
         "Link your records",
-        (
-            "IDs appear when you enter a title. Pick a Degree ID for each exam. One activity on two "
-            "sheets (e.g. an internship abroad): cite the other ID in Other details."
-        ),
-    ],
-    [
-        "9",
+        "IDs appear when you enter a title. Pick a Degree ID for each exam. One activity on two sheets (e.g. an internship abroad): cite the other ID in Other details.",
+    ),
+    (
         "Check carried-forward settings",
-        (
-            "A new row copies some values from the row above; exams copy grading from their degree. "
-            "These yellow defaults are editable: check each one and overwrite it if different."
-        ),
-    ],
-    [
-        "10",
+        "A new row copies some values from the row above; exams copy grading from their degree. These yellow defaults are editable: check each one and overwrite it if different.",
+    ),
+    (
         "Check before submitting",
-        (
-            "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details "
-            "explains it. No warnings does not mean complete."
-        ),
-    ],
-    [
-        "11",
+        "Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details explains it. No warnings does not mean complete.",
+    ),
+    (
         "Save and submit",
         "Save as .xlsx with your name or application number. Keep the provided row order; filtering is allowed, sorting and row insertion are blocked.",
-    ],
-    [
-        "12",
+    ),
+    (
         "If you run out of rows",
         "Ask the admissions office for an expanded copy. Capacity: 8 degrees, 200 exams, 30 activities per sheet, 20 language records.",
-    ],
+    ),
 ]

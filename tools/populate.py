@@ -11,7 +11,7 @@ import openpyxl
 import yaml
 from openpyxl.utils import range_boundaries
 
-from tools.build_layout import PERSONAL
+from tools.build_layout import PERSONAL, PERSONAL_START, REFERENCE_CELL
 from tools.generate import require
 
 
@@ -79,11 +79,13 @@ def workbook_updates(workbook, data):
     personal = data.get("personal", {})
     labels = [str(x[0]).removesuffix(" *") for x in PERSONAL]
     require(not personal.keys() - set(labels), "Unknown personal fields")
-    for r, label in enumerate(labels, 50):
+    for r, label in enumerate(labels, PERSONAL_START):
         if label in personal:
             updates["Instructions", f"B{r}"] = input_value(instructions[f"B{r}"], personal[label])
     if "reference_date" in data:
-        updates["Instructions", "B56"] = input_value(instructions["B56"], data["reference_date"])
+        updates["Instructions", REFERENCE_CELL] = input_value(
+            instructions[REFERENCE_CELL], data["reference_date"]
+        )
     for name, records in data.get("sections", {}).items():
         require(
             isinstance(records, list) and all(isinstance(r, dict) for r in records),
@@ -153,7 +155,10 @@ def populate(template, data, output_dir):
                 f"{sheet.title}: source template already contains applicant rows",
             )
     require(
-        all(workbook["Instructions"][f"B{r}"].value in (None, "") for r in range(50, 55)),
+        all(
+            workbook["Instructions"][f"B{r}"].value in (None, "")
+            for r in range(PERSONAL_START, PERSONAL_START + len(PERSONAL))
+        ),
         "Source template already contains personal details",
     )
     updates, notices = workbook_updates(workbook, data)

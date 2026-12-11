@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 import openpyxl
 import yaml
 
-from tools.build_layout import Builder
+from tools.build_layout import PERSONAL_START, REFERENCE_CELL, Builder
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
 CONFIG = ROOT / "programmes/digital-transformation-management.yml"
@@ -82,7 +82,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(workbook["Degrees"].sheet_properties.tabColor.rgb[-6:], "AA5500")
         self.assertEqual(workbook["Degrees"]["B10"].fill.fgColor.rgb[-6:], "E0F0D0")
         self.assertEqual(workbook["Degrees"]["B10"].border.left.color.rgb[-6:], "112233")
-        self.assertEqual(workbook["Instructions"]["B56"].value.date().isoformat(), "2027-05-20")
+        self.assertEqual(
+            workbook["Instructions"][REFERENCE_CELL].value.date().isoformat(), "2027-05-20"
+        )
         self.assertTrue(
             any("machine learning" in str(c.value) for c in workbook["Work experience"][8])
         )
@@ -110,7 +112,7 @@ class GeneratorTests(unittest.TestCase):
         )
         self.assertFalse(workbook["Exams"]["L11"].protection.locked)
         self.assertTrue(workbook["Exams"]["G11"].protection.locked)
-        self.assertEqual(workbook["Instructions"]["B52"].number_format, "yyyy-mm-dd")
+        self.assertEqual(workbook["Instructions"]["B10"].number_format, "yyyy-mm-dd")
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
         self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
 
@@ -120,7 +122,7 @@ class GeneratorTests(unittest.TestCase):
             cfg["programme"]["language_skills"] = enabled
             wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
             self.assertEqual("Language skills" in wb.sheetnames, enabled)
-            summary = [wb["Instructions"][f"A{r}"].value for r in range(38, 45)]
+            summary = [cell.value for cell in wb["Instructions"]["A"]]
             self.assertEqual("Language skills" in summary, enabled)
             for name in ("Legend - Degree types", "Legend - Exam types"):
                 self.assertIsNone(wb[name].sheet_properties.tabColor)
@@ -162,7 +164,7 @@ class GeneratorTests(unittest.TestCase):
                     removed.intersection(str(c.value).removesuffix(" *") for c in ws[9])
                 )
         self.assertEqual(
-            [wb["Instructions"][f"A{r}"].value for r in range(50, 55)],
+            [wb["Instructions"][f"A{r}"].value for r in range(PERSONAL_START, PERSONAL_START + 5)],
             ["First name(s) *", "Surname(s) *", "Birth date *", "Birth place *", "Citizenship *"],
         )
 

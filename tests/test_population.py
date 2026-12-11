@@ -127,8 +127,8 @@ class PopulationTests(unittest.TestCase):
                 fields, _, _ = table_fields(result["Exams"])
                 self.assertEqual(result["Exams"].cell(10, fields["Grade"]).value, 0)
                 self.assertIsNone(result["Exams"].cell(11, fields["Scale maximum"]).value)
-                self.assertEqual(result["Instructions"]["B52"].value.date(), date(2000, 1, 2))
-                self.assertEqual(result["Instructions"]["B52"].number_format, "yyyy-mm-dd")
+                self.assertEqual(result["Instructions"]["B10"].value.date(), date(2000, 1, 2))
+                self.assertEqual(result["Instructions"]["B10"].number_format, "yyyy-mm-dd")
                 self.assertGreater(
                     result["Work experience"].row_dimensions[10].height,
                     original["Work experience"].row_dimensions[10].height,

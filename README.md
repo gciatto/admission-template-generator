@@ -79,7 +79,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 
 | Sheet | Contents |
 | --- | --- |
-| Instructions | Guidance, first name, surname, birth date/place, citizenship, reference date and section status summary. |
+| Instructions | Personal details and reference date at the top, then guidance and section status summary. |
 | Degrees | Up to 8 qualifications: credits, duration and credit-weighted GPA, excluding the final thesis mark. |
 | Exams | Up to 200 attempts: linked degree, credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |

@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 import openpyxl
 import yaml
 
-from tools.build_layout import NAMES, Builder
+from tools.build_layout import NAMES, REFERENCE_CELL, Builder
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE = {
@@ -192,8 +192,8 @@ def build(config_path, output_dir):
     )
     instructions["A3"].data_type = "s"
     if "deadline" in programme:
-        workbook["Instructions"]["B56"] = programme["deadline"]
-        workbook["Instructions"]["B56"].number_format = "yyyy-mm-dd"
+        workbook["Instructions"][REFERENCE_CELL] = programme["deadline"]
+        workbook["Instructions"][REFERENCE_CELL].number_format = "yyyy-mm-dd"
     topics = ", ".join(programme["topics"])
     for sheet in workbook:
         for row in sheet:

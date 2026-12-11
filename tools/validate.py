@@ -11,6 +11,7 @@ from pathlib import Path
 import openpyxl
 import yaml
 
+from tools.build_layout import PERSONAL_CHECK_CELL, REFERENCE_CELL
 from tools.generate import require
 from tools.populate import (
     list_values,
@@ -197,7 +198,7 @@ def validate(template, populated, data, executable=None):
                     begin = normalized(c.cell(r, fields["Start date"]).value)
                     finish = normalized(c.cell(r, fields["End date"]).value)
                     ongoing = c.cell(r, fields["Ongoing?"]).value
-                    reference = normalized(cached["Instructions"]["B56"].value)
+                    reference = normalized(cached["Instructions"][REFERENCE_CELL].value)
                     expected_duration = None
                     if (
                         isinstance(begin, date)
@@ -220,9 +221,11 @@ def validate(template, populated, data, executable=None):
                         or abs(actual_duration - expected_duration) > 0.051
                     ):
                         errors.append(f"{sheet.title} row {r}: incorrect calendar duration")
-        personal_warning = cached["Instructions"]["A59"].value
+        personal_warning = cached["Instructions"][PERSONAL_CHECK_CELL].value
         if personal_warning:
-            warnings.append({"sheet": "Instructions", "cell": "A59", "message": personal_warning})
+            warnings.append(
+                {"sheet": "Instructions", "cell": PERSONAL_CHECK_CELL, "message": personal_warning}
+            )
         degree_fields, start, end = table_fields(workbook["Degrees"])
         degree_hours = {
             cached["Degrees"].cell(r, degree_fields["ID"]).value: cached["Degrees"]

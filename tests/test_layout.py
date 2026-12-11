@@ -7,6 +7,7 @@ from pathlib import Path
 import openpyxl
 from test_generate import CONFIG, SOFFICE
 
+from tools.build_layout import REFERENCE_CELL
 from tools.generate import build
 
 
@@ -171,7 +172,7 @@ class LayoutTests(unittest.TestCase):
             ex[e["Exam type"] + "10"] = "Computer science"
             ex[e["Scale minimum"] + "10"], ex[e["Scale maximum"] + "10"] = 0, 30
             ex["B11"] = "Second exam"
-            wb["Instructions"]["B56"] = datetime(2026, 11, 20)
+            wb["Instructions"][REFERENCE_CELL] = datetime(2026, 11, 20)
             work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
             work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
             if override:
