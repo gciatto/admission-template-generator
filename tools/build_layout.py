@@ -1561,8 +1561,4 @@ STEPS = [
         "Save and submit",
         "Save as .xlsx with your name or application number. Keep the provided row order; filtering is allowed, sorting and row insertion are blocked.",
     ),
-    (
-        "If you run out of rows",
-        "Ask the admissions office for an expanded copy. Capacity: 8 degrees, 200 exams, 30 activities per sheet, 20 language records.",
-    ),
 ]
