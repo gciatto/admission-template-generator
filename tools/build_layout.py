@@ -111,6 +111,18 @@ def argb(rgb: str) -> str:
     return "FF" + rgb
 
 
+def readable(rgb: str) -> str:
+    """White or dark text, whichever contrasts more with the rgb background (WCAG)."""
+
+    def luminance(hex_: str) -> float:
+        channels = [int(hex_[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+        lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    bg = luminance(rgb[-6:])
+    return "FFFFFF" if 1.05 / (bg + 0.05) >= (bg + 0.05) / (luminance(TEXT) + 0.05) else TEXT
+
+
 def bounds(ref: str) -> tuple[int, int, int, int]:
     c1, r1, c2, r2 = range_boundaries(ref)
     assert c1 and r1 and c2 and r2, ref
@@ -1299,6 +1311,10 @@ class Builder:
         for r in range(8, last + 1):
             ins.merge(f"O{r}:R{r}")
         ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=30)
+        for i, n in enumerate(categories):
+            # Section names wear their sheet's tab colour.
+            tab = self.sheets[n].tab
+            ins.fmt(f"K{9 + i}", fill=tab, font={"bold": True, "color": readable(tab)})
         ins.borders(f"K7:N{last}")
         ins.borders(f"O7:R{last}", outside=True)
         # Instructions: one compact row per step, below both tables.

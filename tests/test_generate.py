@@ -14,7 +14,9 @@ from tools.build_layout import (
     PERSONAL_START,
     QUALIFICATIONS,
     REFERENCE_CELL,
+    TEXT,
     Builder,
+    readable,
 )
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
@@ -51,6 +53,20 @@ class GeneratorTests(unittest.TestCase):
                     )
                     if cell.data_type == "f":
                         self.assertEqual(cell.value, actual.value)
+
+    def test_section_summary_wears_tab_colours_with_readable_text(self):
+        cfg = deepcopy(self.config)
+        cfg.setdefault("colors", {}).setdefault("tabs", {})["Degrees"] = "#FDE68A"
+        wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
+        ins = wb["Instructions"]
+        cells = {c.value: c for c in ins["K"] if c.value in wb.sheetnames}
+        self.assertIn("Exams", cells)
+        for name, cell in cells.items():
+            tab = wb[name].sheet_properties.tabColor.rgb
+            self.assertEqual(cell.fill.fgColor.rgb[-6:], tab[-6:])
+        self.assertEqual(cells["Degrees"].font.color.rgb[-6:], TEXT)
+        self.assertEqual(cells["Exams"].font.color.rgb[-6:], "FFFFFF")
+        self.assertEqual(readable("A16207"), "FFFFFF")
 
     def test_cluster_lists_can_grow_past_the_original_layout(self):
         config = deepcopy(self.config)

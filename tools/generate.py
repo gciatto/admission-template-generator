@@ -14,8 +14,9 @@ from xml.etree import ElementTree as ET
 
 import openpyxl
 import yaml
+from openpyxl.styles import PatternFill
 
-from tools.build_layout import NAMES, REFERENCE_CELL, Builder
+from tools.build_layout import NAMES, REFERENCE_CELL, Builder, readable
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE = {
@@ -179,6 +180,15 @@ def recolor(workbook, colors):
                     if rule.dxf.font:
                         rule.dxf.font = copy(rule.dxf.font)
                         change(rule.dxf.font.color)
+    # Section-summary names follow their sheet's (possibly customised) tab colour.
+    for row in workbook["Instructions"].iter_rows(min_row=9, min_col=11, max_col=11):
+        cell = row[0]
+        if cell.value in workbook.sheetnames:
+            tab = workbook[cell.value].sheet_properties.tabColor.rgb[-6:]
+            cell.fill = PatternFill("solid", fgColor="FF" + tab)
+            font = copy(cell.font)
+            font.color = "FF" + readable(tab)
+            cell.font = font
 
 
 def build(config_path, output_dir):
