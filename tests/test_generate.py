@@ -157,7 +157,8 @@ class GeneratorTests(unittest.TestCase):
                         self.assertIsNone(wb[legend].sheet_properties.tabColor)
         isi = load_config(ROOT / "programmes/computer-science-engineering-ies.yml")
         self.assertEqual(isi["programme"]["language_skills"], "all")
-        self.assertEqual(self.config["programme"]["language_skills"], "disabled")
+        self.assertEqual(self.config["programme"]["language_skills"], "english")
+        self.assertTrue(self.config["programme"]["language_self_assessment"])
         cfg["programme"].pop("language_skills")
         self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
 

@@ -3,7 +3,8 @@ programme:
   name: Digital Transformation Management
   institution: Alma Mater Studiorum — Università di Bologna
   academic_year: '2027/28'
-  language_skills: disabled
+  language_skills: english
+  language_self_assessment: true
   topics:
   - computer science
   - business
