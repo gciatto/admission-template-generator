@@ -193,6 +193,8 @@ class GeneratorTests(unittest.TestCase):
         )
         self.assertEqual(instructions["K9"].value, "Degrees")
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
+        self.assertIn("home country", wb["Experiences abroad"]["C2"].value)
+        self.assertNotIn("30.4375", " ".join(str(c.value) for c in instructions["C"]))
         legend = {
             c.value: c.fill.fgColor.rgb[-6:]
             for row in instructions

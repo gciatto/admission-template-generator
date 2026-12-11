@@ -1139,6 +1139,25 @@ class Builder:
             "Physical stays outside your home country. Also listed on another sheet (e.g. an "
             "internship in Training)? Add it here too and cite its ID, e.g. T002, in Other details.",
         )
+        # Explain "abroad" beside the title: the title keeps A2:B2, the note takes C2:H2.
+        ab = sh["Experiences abroad"]
+        ab.merges[ab.merges.index("A2:H2")] = "A2:B2"
+        ab.merge("C2:H2")
+        ab.put(
+            "C2",
+            [
+                [
+                    (
+                        "Abroad = outside your home country, i.e. the country where you have "
+                        "spent most of your life (if tied, the one with the longest residence). "
+                        "Durations are calendar months (days / 30.4375), not awarded points. "
+                        "Overlapping periods and self-classifications require committee review."
+                    )
+                ]
+            ],
+        )
+        ab.fmt("C2:H2", fill=GUIDE, font={"size": 10}, wrap=True, v="center", height=32)
+        ab.fmt("A2", v="center")
         self.declare(sh["Experiences abroad"])
         self.checked_table(
             "Experiences abroad",
@@ -1348,23 +1367,11 @@ class Builder:
                 height=20,
             )
         ins.borders(f"A{top + 1}:H{top + 1}")
-        notes = [
-            (
-                "Home country, durations",
-                (
-                    "Home country: the country where you have spent most of your life. If tied, "
-                    "use the country with the longest residence. Durations are calendar months "
-                    "(days / 30.4375), not awarded points. Overlapping periods and "
-                    "self-classifications require committee review."
-                ),
-            )
-        ]
-        for i, (title, text) in enumerate([*STEPS, *notes]):
-            r = top + 2 + i
+        for i, (title, text) in enumerate(STEPS, 1):
+            r = top + 1 + i
             ins.merge(f"A{r}:B{r}")
             ins.merge(f"C{r}:R{r}")
-            label = f"{i + 1}. {title}" if i < len(STEPS) else title
-            ins.put(f"A{r}", [[label]])
+            ins.put(f"A{r}", [[f"{i}. {title}"]])
             ins.put(f"C{r}", [[text]])
             # ponytail: ~200 characters per line across C:R; tune if wrapping clips text.
             ins.fmt(
@@ -1375,7 +1382,7 @@ class Builder:
                 height=math.ceil(len(text) / 200) * 13 + 5,
             )
             ins.fmt(f"A{r}", font={"bold": True})
-        ins.borders(f"A{top + 2}:R{top + 1 + len(STEPS) + len(notes)}")
+        ins.borders(f"A{top + 2}:R{top + 1 + len(STEPS)}")
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
