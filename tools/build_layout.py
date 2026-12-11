@@ -1311,12 +1311,27 @@ class Builder:
             font={"bold": True, "size": 14, "color": "FFFFFF"},
             height=25,
         )
-        ins.merge(f"A{top + 1}:R{top + 1}")
-        ins.put(
-            f"A{top + 1}",
-            [["Yellow = input. Blue = guidance. Pink = example. Grey = formula. Red = review."]],
-        )
-        ins.fmt(f"A{top + 1}:R{top + 1}", fill=INPUT, font={"bold": True}, height=20)
+        legend = [
+            ("A", "A", "Yellow = input", INPUT),
+            ("B", "B", "Blue = guidance", GUIDE),
+            ("C", "D", "Pink = example", EXAMPLE),
+            ("E", "F", "Grey = formula", FORMULA),
+            ("G", "H", "Red = review", ERROR_FILL),
+        ]
+        for first, end, label, fill in legend:
+            ref = f"{first}{top + 1}:{end}{top + 1}"
+            if first != end:
+                ins.merge(ref)
+            ins.put(f"{first}{top + 1}", [[label]])
+            ins.fmt(
+                ref,
+                fill=fill,
+                font={"name": "Arial", "size": 10, "bold": True},
+                h="center",
+                v="center",
+                height=20,
+            )
+        ins.borders(f"A{top + 1}:H{top + 1}")
         notes = [
             (
                 "Home country, durations",

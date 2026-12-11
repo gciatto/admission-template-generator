@@ -177,6 +177,15 @@ class GeneratorTests(unittest.TestCase):
         )
         self.assertEqual(instructions["K9"].value, "Degrees")
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
+        legend = {
+            c.value: c.fill.fgColor.rgb[-6:]
+            for row in instructions
+            for c in row
+            if str(c.value).endswith(
+                ("= input", "= guidance", "= example", "= formula", "= review")
+            )
+        }
+        self.assertEqual(len(set(legend.values())), 5)
         text = " ".join(str(c.value) for row in instructions for c in row if c.data_type != "f")
         for expected in (
             "ID-columns",
