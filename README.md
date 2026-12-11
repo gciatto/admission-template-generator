@@ -80,7 +80,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | Sheet | Contents |
 | --- | --- |
 | Instructions | Personal details and reference date at the top, then guidance and section status summary. |
-| Degrees | Up to 8 qualifications: credits, duration and credit-weighted GPA, excluding the final thesis mark. |
+| Degrees | Up to 8 qualifications: credits, duration, overall average or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 attempts: linked degree, credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
 | Language skills | Optional, up to 20 records: native language, certification and separate CEFR self-assessments. |
@@ -93,6 +93,12 @@ A hidden, protected **Lists** sheet supports dropdowns. Yellow inputs are editab
 IDs, lookups, durations and checks are locked. Carried-forward defaults remain
 editable, and exam grading defaults come from the linked degree. Protection
 prevents accidental edits; it does not encrypt applicant data or verify claims.
+
+Overall average / final grade identifies the programme-wide result. State its measure,
+source and scale direction in Other details. Italian qualifications use the weighted
+exam average in /30, excluding the separate thesis/final degree mark. Elsewhere use
+the official institutional (C)GPA/average, or the final degree grade only when no
+average is available. Its scale is independent of the exam grading defaults.
 
 ![First columns of the blank Exams sheet: pink examples, blue guidance, yellow inputs and grey calculated IDs.](docs/images/exams-preview.png)
 

@@ -11,6 +11,7 @@ import openpyxl
 import yaml
 from test_generate import CONFIG, SOFFICE
 
+from tools.build_layout import OVERALL_GRADE
 from tools.generate import build
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.validate import main as validate_main
@@ -225,9 +226,7 @@ class PopulationTests(unittest.TestCase):
             average = sum(r["Grade"] * r["Credits"] for r in numeric) / sum(
                 r["Credits"] for r in numeric
             )
-            self.assertAlmostEqual(
-                degree["Cumulative Grade Point Average (GPA)"], average, delta=0.006
-            )
+            self.assertAlmostEqual(degree[OVERALL_GRADE], average, delta=0.006)
             for row in rows:
                 sectors = row["_scientific_sectors"]
                 if sectors:

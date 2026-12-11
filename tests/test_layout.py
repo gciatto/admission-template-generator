@@ -7,7 +7,7 @@ from pathlib import Path
 import openpyxl
 from test_generate import CONFIG, SOFFICE
 
-from tools.build_layout import REFERENCE_CELL
+from tools.build_layout import OVERALL_GRADE, REFERENCE_CELL
 from tools.generate import build
 
 
@@ -148,6 +148,58 @@ class LayoutTests(unittest.TestCase):
                     self.assertNotEqual(
                         cell.data_type, "e", (ws.title, cell.coordinate, cell.value)
                     )
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_overall_grade_scale_is_checked_and_never_used_for_exam_defaults(self):
+        path = build(CONFIG, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        degree, exam = wb["Degrees"], wb["Exams"]
+        d, e = headers(degree), headers(exam)
+        cases = [
+            (3.6, 0, 2, 4, "Institutional GPA, official transcript; higher is better", ""),
+            (5, 0, 2, 4, "Institutional GPA", "Overall grade outside range"),
+            (3, 4, 2, 0, "Institutional GPA", "Invalid overall grade scale"),
+            (3, None, 2, 4, "Institutional GPA", "Complete overall grade scale"),
+            (3, 0, 5, 4, "Institutional GPA", "Invalid overall grade pass threshold"),
+            (3, 0, 2, 4, "", "Identify overall grade measure"),
+            (0, -1, 0, 1, "Weighted average", ""),
+            (2, 1, None, 5, "Lower is better; passing threshold not documented", ""),
+        ]
+        for r, (grade, low, threshold, high, details, _) in enumerate(cases, 10):
+            values = {
+                "Degree title": "Test degree",
+                "Institution": "Example University",
+                "Enrolment date": datetime(2020, 9, 1),
+                "Status": "Graduated",
+                "Graduation date": datetime(2023, 9, 1),
+                "Formal duration (months)": 36,
+                "Degree type": "Computing & information engineering",
+                "Hours per credit": 25,
+                "Total credits in the programme": 180,
+                "Total credits acquired by the candidate": 180,
+                OVERALL_GRADE: grade,
+                "Overall grade scale minimum": low,
+                "Overall grade pass threshold": threshold,
+                "Overall grade scale maximum": high,
+                "Exam scale minimum": 0,
+                "Exam pass threshold": 18,
+                "Exam scale maximum": 30,
+                "Exam grading system": "Numeric (higher is better)",
+                "Other details": details,
+            }
+            for field, value in values.items():
+                degree[f"{d[field]}{r}"] = value
+        exam["B10"], exam["C10"] = "Test exam", "D001"
+        wb.save(path)
+        result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
+        for r, case in enumerate(cases, 10):
+            actual = result["Degrees"][f"{d['Check']}{r}"].value or ""
+            if case[-1]:
+                self.assertIn(case[-1], actual)
+            else:
+                self.assertEqual(actual, "")
+        self.assertEqual(result["Exams"][f"{e['Scale maximum']}10"].value, 30)
+        self.assertEqual(result["Exams"][f"{e['Pass threshold']}10"].value, 18)
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_formulas_recalculate_as_designed(self):

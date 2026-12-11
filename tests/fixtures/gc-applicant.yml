@@ -18,7 +18,10 @@ sections:
     Hours per credit: null
     Total credits in the programme: 180
     Total credits acquired by the candidate: 180
-    Cumulative Grade Point Average (GPA): 28.91
+    Overall average / final grade: 28.91
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
     Other details: Documented class L-8. Exact enrolment day and hours per credit are not documented.
       CGPA excludes the final assessment.
     _source: gc/gc-career-0000622963.html
@@ -54,7 +57,10 @@ sections:
     Hours per credit: null
     Total credits in the programme: 120
     Total credits acquired by the candidate: 120
-    Cumulative Grade Point Average (GPA): 29.88
+    Overall average / final grade: 29.88
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
     Other details: Documented class LM-32 is absent from both legends; closest type selected by description.
       Exact enrolment day and hours per credit are not documented.
     _source: gc/gc-career-0000746243.html
@@ -90,7 +96,7 @@ sections:
     Hours per credit: null
     Total credits in the programme: null
     Total credits acquired by the candidate: null
-    Cumulative Grade Point Average (GPA): null
+    Overall average / final grade: null
     Other details: Subject-based type; official class not supplied. Exact enrolment day, hours per credit
       and full credit totals are not documented.
     _source: gc/gc-career-0000830369.html
@@ -107,7 +113,10 @@ sections:
     Hours per credit: null
     Total credits in the programme: 24
     Total credits acquired by the candidate: 24
-    Cumulative Grade Point Average (GPA): 28.5
+    Overall average / final grade: 28.5
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
     Other details: Teacher-training qualification, not an academic degree. Exact dates and hours per credit
       are not documented.
     _source: gc/gc-career-0000864113.html

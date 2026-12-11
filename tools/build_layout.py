@@ -76,6 +76,7 @@ PERSONAL_START = 8
 REFERENCE_CELL = "B14"
 PERSONAL_CHECK_CELL = "A17"
 REFERENCE = f"'Instructions'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
+OVERALL_GRADE = "Overall average / final grade"
 FREEZE_ROWS_ONLY = {"Instructions", "Legend - Degree types", "Legend - Exam types"}
 # Later rows copy these inputs from the previous row (editable yellow defaults).
 REPEATED_FIELDS = {
@@ -418,7 +419,7 @@ class Builder:
         self.tables.append(meta)
         for i, x in enumerate(cols):
             c = col(i)
-            if x["h"] == "Cumulative Grade Point Average (GPA)":
+            if x["h"] == OVERALL_GRADE:
                 s.widths[c] = 38
             elif x["h"].startswith("Total credits") or x["h"] == "Grading system":
                 s.widths[c] = 30
@@ -693,11 +694,26 @@ class Builder:
                 True,
             ),
             num(
-                "Cumulative Grade Point Average (GPA)",
+                OVERALL_GRADE,
                 27.5,
-                "Credit-weighted average of numeric exam grades over the whole programme, so far "
-                "if graduating. Exclude pass/fail activities and the thesis final mark. Italy: "
-                "base di laurea in 30esimi.",
+                "Italy: weighted exam average in /30, excluding the final thesis mark. Elsewhere: "
+                "official overall (C)GPA / average; final degree grade only if no average is available. "
+                "Identify the measure and source in Other details; do not convert it.",
+            ),
+            num(
+                "Overall grade scale minimum",
+                0,
+                "Lowest possible value on the reported overall grade’s scale; not necessarily the exam scale.",
+            ),
+            num(
+                "Overall grade pass threshold",
+                18,
+                "Minimum passing overall grade (or maximum passing value if lower is better). Unknown: leave blank and explain in Other details.",
+            ),
+            num(
+                "Overall grade scale maximum",
+                30,
+                "Highest possible value on the reported overall grade’s scale, excluding honours. See Instructions for examples.",
             ),
             num("Exam scale minimum", 0, "Lowest possible exam grade. Italy: 0."),
             num("Exam pass threshold", 18, "Lowest passing grade. Italy: 18."),
@@ -708,7 +724,11 @@ class Builder:
                 GRADING_SYSTEMS[0],
                 "How most exams of this degree are graded. Italy: Numeric (higher is better).",
             ),
-            other_details(),
+            text(
+                "Other details",
+                "Weighted exam average, /30, higher is better; official transcript.",
+                "Identify the overall grade measure, source and scale direction. Explain missing values or Other types.",
+            ),
         ]
         self.checked_table(
             "Degrees",
@@ -732,6 +752,7 @@ class Builder:
                 lambda r, m, v: (
                     f'IF(AND({v("Hours per credit")}="",{v("Other details")}=""),"Add hours per credit or explain in Other details; ","")'
                 ),
+                lambda r, m, v: self.overall_grade_check(v),
             ],
         )
         degree_ids = choice(
@@ -742,7 +763,6 @@ class Builder:
             True,
         )
         degree_ids["ref"] = "DegreeIDs"
-        lookup = "Degrees!$A$10:$T$17"
         exam = [
             id_column("EX"),
             text(
@@ -764,7 +784,7 @@ class Builder:
             calc(
                 "Hours per credit",
                 lambda r, *_: (
-                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",VLOOKUP(C{r},{lookup},12,FALSE)),""))'
+                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",INDEX(Degrees!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))),""))'
                 ),
                 "From the linked degree.",
             ),
@@ -841,6 +861,26 @@ class Builder:
             f'IF(AND({system}="Pass/fail",OR(AND({grade}="Pass",{v("Result")}="Failed"),AND({grade}="Fail",{v("Result")}="Passed"))),"Grade conflicts with Result; ","")',
         ]
         return "&".join(terms)
+
+    @staticmethod
+    def overall_grade_check(v: Callable[[str], str]) -> str:
+        grade = v(OVERALL_GRADE)
+        low, threshold, high = (
+            v(h)
+            for h in (
+                "Overall grade scale minimum",
+                "Overall grade pass threshold",
+                "Overall grade scale maximum",
+            )
+        )
+        complete = f'AND(ISNUMBER({low}),ISNUMBER({high}),{low}<>"",{high}<>"")'
+        return (
+            f'IF({grade}="","",'
+            f'IF({v("Other details")}="","Identify overall grade measure and source in Other details; ","")&'
+            f'IF({complete},IF({low}>={high},"Invalid overall grade scale; ",'
+            f'IF(OR({grade}<{low},{grade}>{high}),"Overall grade outside range; ","")),"Complete overall grade scale; ")&'
+            f'IF(AND({complete},{threshold}<>"",ISNUMBER({threshold})),IF(OR({threshold}<{low},{threshold}>{high}),"Invalid overall grade pass threshold; ",""),""))'
+        )
 
     @staticmethod
     def score_scale_check(v: Callable[[str], str]) -> str:
@@ -1465,6 +1505,14 @@ STEPS = [
         "Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format. Only month known: 1st of the month for starts, last day for ends; say so in Other details.",
     ),
     (
+        "Overall average and final degree grade",
+        "Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside Italy, report the official overall institutional (C)GPA or cumulative average, e.g. 3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the final degree grade only if no overall average is available. If still studying, use the average so far. Identify the measure, source and scale direction in Other details.",
+    ),
+    (
+        "Separate overall and exam grading scales",
+        "Overall grade scale minimum / pass threshold / maximum describe the reported overall average or final grade, not individual exams. Record the institution’s actual values; an unknown passing threshold stays blank with an explanation. Example: an overall GPA may use 0–4 while individual exams use letters. Italy’s weighted average uses /30, whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric higher is better). Exam rows inherit these defaults; override them when an exam differs.",
+    ),
+    (
         "Other and unknown values",
         "No option fits: choose Other and explain in Other details. Value unknown and no hint gives an estimate: leave it blank and explain why in Other details.",
     ),
@@ -1475,7 +1523,7 @@ STEPS = [
     ),
     (
         "Check carried-forward settings",
-        "A new row copies some values from the row above; exams copy grading from their degree. These yellow defaults are editable: check each one and overwrite it if different.",
+        "A new row copies some values from the row above; exams copy exam grading from their degree, not its overall-grade scale. These yellow defaults are editable: check each one and overwrite it if different.",
     ),
     (
         "Check before submitting",
