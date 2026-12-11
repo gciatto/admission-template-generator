@@ -125,8 +125,7 @@ sections:
   Exams:
   - Exam title: Fondamenti di informatica a
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-01-29
+    Exam date: 2012-01-29
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -148,8 +147,7 @@ sections:
       credits: 9
   - Exam title: Fisica generale a
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-10-01
+    Exam date: 2012-10-01
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 28
@@ -170,8 +168,7 @@ sections:
       credits: 6
   - Exam title: Elettrotecnica
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-06-14
+    Exam date: 2012-06-14
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -193,8 +190,7 @@ sections:
       credits: 6
   - Exam title: Analisi matematica per l'ingegneria informatica
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-06-22
+    Exam date: 2012-06-22
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -215,8 +211,7 @@ sections:
       credits: 6
   - Exam title: Analisi matematica a
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-01-20
+    Exam date: 2012-01-20
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 28
@@ -237,8 +232,7 @@ sections:
       credits: 9
   - Exam title: Fondamenti di informatica b
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-07-04
+    Exam date: 2012-07-04
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -260,8 +254,7 @@ sections:
       credits: 9
   - Exam title: Geometria e algebra
     Degree ID: D001
-    Result: Passed
-    Result date: 2011-12-14
+    Exam date: 2011-12-14
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 25
@@ -282,8 +275,7 @@ sections:
       credits: 6
   - Exam title: Idoneita' lingua inglese b - 1
     Degree ID: D001
-    Result: Passed
-    Result date: 2012-06-12
+    Exam date: 2012-06-12
     Credits: 3
     Grading system: Pass/fail
     Grade: Pass
@@ -302,8 +294,7 @@ sections:
     _scientific_sectors: []
   - Exam title: Fisica generale b
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-02-10
+    Exam date: 2013-02-10
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 26
@@ -324,8 +315,7 @@ sections:
       credits: 6
   - Exam title: Elaborazione dei segnali
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-09-18
+    Exam date: 2013-09-18
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -347,8 +337,7 @@ sections:
       credits: 9
   - Exam title: Economia e organizzazione aziendale
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-06-19
+    Exam date: 2013-06-19
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 22
@@ -370,8 +359,7 @@ sections:
       credits: 6
   - Exam title: Controlli automatici
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-07-10
+    Exam date: 2013-07-10
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -393,8 +381,7 @@ sections:
       credits: 9
   - Exam title: Calcolatori elettronici
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-06-21
+    Exam date: 2013-06-21
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -416,8 +403,7 @@ sections:
       credits: 9
   - Exam title: Ricerca operativa
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-05-31
+    Exam date: 2013-05-31
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -438,8 +424,7 @@ sections:
       credits: 6
   - Exam title: Sistemi operativi
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-01-26
+    Exam date: 2013-01-26
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -461,8 +446,7 @@ sections:
       credits: 9
   - Exam title: Sistemi informativi
     Degree ID: D001
-    Result: Passed
-    Result date: 2013-07-11
+    Exam date: 2013-07-11
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 28
@@ -484,8 +468,7 @@ sections:
       credits: 9
   - Exam title: Calcolo combinatorio e probabilita'
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-06-18
+    Exam date: 2014-06-18
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 25
@@ -506,8 +489,7 @@ sections:
       credits: 6
   - Exam title: Elettronica digitale
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-06-20
+    Exam date: 2014-06-20
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -529,8 +511,7 @@ sections:
       credits: 9
   - Exam title: Ingegneria del software
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-02-27
+    Exam date: 2014-02-27
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -552,8 +533,7 @@ sections:
       credits: 9
   - Exam title: Tirocinio
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-03-15
+    Exam date: 2014-03-15
     Credits: 6
     Grading system: Pass/fail
     Grade: Pass
@@ -572,8 +552,7 @@ sections:
     _scientific_sectors: []
   - Exam title: Reti di calcolatori (c.i.)
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-02-04
+    Exam date: 2014-02-04
     Credits: 12
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -601,8 +580,7 @@ sections:
       page: 2
   - Exam title: Sistemi distribuiti
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-07-09
+    Exam date: 2014-07-09
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -624,8 +602,7 @@ sections:
       credits: 9
   - Exam title: Mobile web design
     Degree ID: D001
-    Result: Passed
-    Result date: 2014-07-20
+    Exam date: 2014-07-20
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -646,8 +623,7 @@ sections:
       credits: 6
   - Exam title: Idoneita' lingua inglese b - 2
     Degree ID: D002
-    Result: Passed
-    Result date: 2015-01-30
+    Exam date: 2015-01-30
     Credits: 6
     Grading system: Pass/fail
     Grade: Pass
@@ -666,8 +642,7 @@ sections:
     _scientific_sectors: []
   - Exam title: Visione artificiale e riconoscimento
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-03-23
+    Exam date: 2016-03-23
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -689,8 +664,7 @@ sections:
       credits: 6
   - Exam title: Sistemi intelligenti robotici
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-12-11
+    Exam date: 2016-12-11
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -712,8 +686,7 @@ sections:
       credits: 6
   - Exam title: Sistemi informativi e business intelligence (c.i.)
     Degree ID: D002
-    Result: Passed
-    Result date: 2015-03-22
+    Exam date: 2015-03-22
     Credits: 12
     Grading system: Numeric (higher is better)
     Grade: 29
@@ -741,8 +714,7 @@ sections:
       page: 1
   - Exam title: Sistemi distribuiti
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-02-19
+    Exam date: 2016-02-19
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -764,8 +736,7 @@ sections:
       credits: 9
   - Exam title: Sistemi autonomi
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-03-06
+    Exam date: 2016-03-06
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -787,8 +758,7 @@ sections:
       credits: 6
   - Exam title: Programmazione avanzata e paradigmi
     Degree ID: D002
-    Result: Passed
-    Result date: 2015-07-24
+    Exam date: 2015-07-24
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -810,8 +780,7 @@ sections:
       credits: 6
   - Exam title: Intelligenza artificiale
     Degree ID: D002
-    Result: Passed
-    Result date: 2015-06-09
+    Exam date: 2015-06-09
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -833,8 +802,7 @@ sections:
       credits: 6
   - Exam title: Linguaggi di programmazione e modelli computazionali
     Degree ID: D002
-    Result: Passed
-    Result date: 2015-02-28
+    Exam date: 2015-02-28
     Credits: 12
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -855,8 +823,7 @@ sections:
       credits: 12
   - Exam title: Ingegneria dei sistemi software adattativi complessi
     Degree ID: D002
-    Result: Passed
-    Result date: 2017-01-23
+    Exam date: 2017-01-23
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -878,8 +845,7 @@ sections:
       credits: 6
   - Exam title: Ingegneria dei sistemi software
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-02-10
+    Exam date: 2016-02-10
     Credits: 9
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -901,8 +867,7 @@ sections:
       credits: 9
   - Exam title: Attivita' propedeutica alla prova finale
     Degree ID: D002
-    Result: Passed
-    Result date: 2017-01-06
+    Exam date: 2017-01-06
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -924,8 +889,7 @@ sections:
       credits: 6
   - Exam title: Applicazioni e servizi web
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-09-07
+    Exam date: 2016-09-07
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -947,8 +911,7 @@ sections:
       credits: 6
   - Exam title: Sicurezza delle reti
     Degree ID: D002
-    Result: Passed
-    Result date: 2016-06-11
+    Exam date: 2016-06-11
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -970,8 +933,7 @@ sections:
       credits: 6
   - Exam title: Antropologia
     Degree ID: D004
-    Result: Passed
-    Result date: 2018-07-12
+    Exam date: 2018-07-12
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 27
@@ -987,8 +949,7 @@ sections:
     _original_outcome: '27'
   - Exam title: Psicologia
     Degree ID: D004
-    Result: Passed
-    Result date: 2018-07-18
+    Exam date: 2018-07-18
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -1004,8 +965,7 @@ sections:
     _original_outcome: '30'
   - Exam title: Pedagogia, pedagogia speciale e didattica dell'inclusione
     Degree ID: D004
-    Result: Passed
-    Result date: 2018-07-07
+    Exam date: 2018-07-07
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 27
@@ -1021,8 +981,7 @@ sections:
     _original_outcome: '27'
   - Exam title: Metodologie e tecnologie didattiche generali
     Degree ID: D004
-    Result: Passed
-    Result date: 2018-07-17
+    Exam date: 2018-07-17
     Credits: 6
     Grading system: Numeric (higher is better)
     Grade: 30
@@ -1423,7 +1382,7 @@ provenance:
     fields:
     - personal.Birth date (month and day)
     - personal.Birth place
-    - sections.Exams[].Result date
+    - sections.Exams[].Exam date
     exam_max_shift_days: 14
     exam_years_preserved: true
     exam_upper_bounds:

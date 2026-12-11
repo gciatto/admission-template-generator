@@ -90,7 +90,7 @@ class GeneratorTests(unittest.TestCase):
         )
         for name, column, expected in [
             ("Degrees", "K", "Statistics"),
-            ("Exams", "N", "Computer science"),
+            ("Exams", "M", "Computer science"),
         ]:
             s = workbook[name]
             dv = next(d for d in s.data_validations.dataValidation if f"{column}10" in d)
@@ -106,12 +106,12 @@ class GeneratorTests(unittest.TestCase):
         self.assertTrue(all(s.protection.sheet for s in workbook))
         self.assertEqual(workbook["Lists"].sheet_state, "hidden")
         self.assertTrue(
-            workbook["Exams"]["L11"].value.startswith(
+            workbook["Exams"]["K11"].value.startswith(
                 '=IF(OR($B11="",$C11=""),"",IF(AND($C11=$C10,'
             )
         )
-        self.assertFalse(workbook["Exams"]["L11"].protection.locked)
-        self.assertTrue(workbook["Exams"]["G11"].protection.locked)
+        self.assertFalse(workbook["Exams"]["K11"].protection.locked)
+        self.assertTrue(workbook["Exams"]["F11"].protection.locked)
         self.assertEqual(workbook["Instructions"]["B10"].number_format, "yyyy-mm-dd")
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
         self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
@@ -203,7 +203,7 @@ class GeneratorTests(unittest.TestCase):
         xlsx = build(CONFIG, self.root)
         workbook = openpyxl.load_workbook(xlsx)
         s = workbook["Exams"]
-        s["B10"], s["C10"], s["L10"], s["B11"] = "Algorithms", "D001", 30, "Networks"
+        s["B10"], s["C10"], s["K10"], s["B11"] = "Algorithms", "D001", 30, "Networks"
         workbook.save(xlsx)
         ods = convert_ods(xlsx, SOFFICE)
         verify_ods(ods)
@@ -224,7 +224,7 @@ class GeneratorTests(unittest.TestCase):
                 col_index = 0
                 for cell in row:
                     count = int(cell.get(f"{{{ns['t']}}}number-columns-repeated", "1"))
-                    if col_index < 12 <= col_index + count:
+                    if col_index < 11 <= col_index + count:
                         value = cell.get(f"{{{ns['o']}}}value")
                         break
                     col_index += count

@@ -81,7 +81,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | --- | --- |
 | Instructions | Personal details and reference date at the top, then guidance and section status summary. |
 | Degrees | Up to 8 qualifications: credits, duration, overall average or final grade with its own scale, and separate exam grading defaults. |
-| Exams | Up to 200 attempts: linked degree, credits, grade, grading system, honours and exam type. |
+| Exams | Up to 200 passed exams: linked degree, exam date, credits, grade, grading system, honours and exam type; supports eligibility and merit review. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
 | Language skills | Optional, up to 20 records: native language, certification and separate CEFR self-assessments. |
 | Experiences abroad | Up to 30 physical stays abroad for study, work, research or other activities. |

@@ -772,14 +772,12 @@ class Builder:
                 True,
             ),
             degree_ids,
-            choice(
-                "Result",
-                ["Passed", "Failed"],
-                "Passed",
-                "Every attempt with a result, failed ones too. Skip courses not yet taken.",
+            date(
+                "Exam date",
+                "2024-06-20",
+                "Date the successful exam result was recorded on the transcript. Passed exams only.",
                 True,
             ),
-            date("Result date", "2024-06-20", "Date of this attempt on the transcript.", True),
             num("Credits", 6, "Course credits in the degree's system (Italy: CFU).", True),
             calc(
                 "Hours per credit",
@@ -799,8 +797,8 @@ class Builder:
             text(
                 "Grade",
                 28,
-                "Numeric: a number within the scale (30 e lode: 30, Honours Yes). Pass/fail: "
-                "Pass or Fail. Attendance only: Attended or Not attended. Otherwise: as written.",
+                "Passed exams only. Numeric: the recorded grade (30 e lode: 30, Honours Yes). "
+                "Pass/fail: Pass. Attendance only: Attended. Letter/other: as recorded.",
                 True,
             ),
             num("Scale minimum", 0, "Lowest possible grade. Italy: 0."),
@@ -819,7 +817,7 @@ class Builder:
         heading(
             sh["Exams"],
             "Exams",
-            "One row per exam attempt, failed ones included. Enter Degrees first: each exam "
+            "Passed exams only; use the recorded success date. Enter Degrees first: each exam "
             "links to a Degree ID and copies that degree's grading, which you can change.",
         )
         self.declare(sh["Exams"])
@@ -854,11 +852,10 @@ class Builder:
         terms = [
             f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"Invalid numeric scale; ",""),"Complete numeric scale; "),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"Clear non-numeric scale; ",""))',
             f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"Grade outside range; ",""),""),"Grade must be numeric; "),"")',
-            f'IF(AND({system}="Pass/fail",{grade}<>"",{grade}<>"Pass",{grade}<>"Fail"),"Grade must be Pass or Fail; ","")',
-            f'IF(AND({system}="Attendance only",{grade}<>"",{grade}<>"Attended",{grade}<>"Not attended"),"Grade must be Attended or Not attended; ","")',
+            f'IF(AND({system}="Pass/fail",{grade}<>"",{grade}<>"Pass"),"Passed exams only: grade must be Pass; ","")',
+            f'IF(AND({system}="Attendance only",{grade}<>"",{grade}<>"Attended"),"Passed exams only: grade must be Attended; ","")',
             f'IF(AND({system}="Letter grade",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"Grade must be a letter grade; ","")',
-            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{GRADING_SYSTEMS[0]}",OR(AND({v("Result")}="Passed",{grade}<{threshold}),AND({v("Result")}="Failed",{grade}>={threshold}))),AND({system}="{GRADING_SYSTEMS[1]}",OR(AND({v("Result")}="Passed",{grade}>{threshold}),AND({v("Result")}="Failed",{grade}<={threshold})))),"Grade conflicts with Result; ",""),"")',
-            f'IF(AND({system}="Pass/fail",OR(AND({grade}="Pass",{v("Result")}="Failed"),AND({grade}="Fail",{v("Result")}="Passed"))),"Grade conflicts with Result; ","")',
+            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{GRADING_SYSTEMS[0]}",{grade}<{threshold}),AND({system}="{GRADING_SYSTEMS[1]}",{grade}>{threshold})),"Passed exams only: grade does not meet pass threshold; ",""),"")',
         ]
         return "&".join(terms)
 

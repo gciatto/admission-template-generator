@@ -48,8 +48,7 @@ def applicant():
                 {
                     "Exam title": "Numeric exam",
                     "Degree ID": "D001",
-                    "Result": "Passed",
-                    "Result date": date(2023, 6, 1),
+                    "Exam date": date(2023, 6, 1),
                     "Credits": 6,
                     "Grading system": "Numeric (higher is better)",
                     "Grade": 0,
@@ -61,8 +60,7 @@ def applicant():
                 {
                     "Exam title": "Pass/fail exam",
                     "Degree ID": "D001",
-                    "Result": "Passed",
-                    "Result date": date(2023, 6, 2),
+                    "Exam date": date(2023, 6, 2),
                     "Credits": 3,
                     "Grading system": "Pass/fail",
                     "Grade": "Pass",
@@ -231,7 +229,7 @@ class PopulationTests(unittest.TestCase):
                 sectors = row["_scientific_sectors"]
                 if sectors:
                     self.assertEqual(sum(s["credits"] for s in sectors), row["Credits"])
-                self.assertLessEqual(row["Result date"], degree["Graduation date"])
+                self.assertLessEqual(row["Exam date"], degree["Graduation date"])
         networks = next(
             r for r in exams if r["Degree ID"] == "D001" and r["_course_code"] == "31962"
         )
