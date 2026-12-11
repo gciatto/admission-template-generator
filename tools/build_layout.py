@@ -759,7 +759,7 @@ class Builder:
             "Degree ID",
             [],
             "D001",
-            "ID from the Degrees sheet (D001 = first degree). Loads that degree's grading.",
+            "Select the ID-field code from Degrees (D001 = first degree). Loads its exam grading defaults, not its overall-grade scale.",
             True,
         )
         degree_ids["ref"] = "DegreeIDs"
@@ -1465,11 +1465,16 @@ def id_column(prefix: str) -> Column:
     return calc(
         "ID",
         lambda r, m, start, end: f'=IF(B{r}="","","{prefix}"&TEXT(ROW()-{start - 1},"000"))',
+        "Automatic ID-field; do not edit.",
     )
 
 
 def other_details() -> Column:
-    return text("Other details", "", "Required when any category is Other.")
+    return text(
+        "Other details",
+        "",
+        "Other: explain. Same activity elsewhere: cite its ID-field (e.g. Also AB001).",
+    )
 
 
 _ABBREV = (
@@ -1518,8 +1523,8 @@ STEPS = [
     ),
     ("Attach evidence", "Submit supporting documents separately for every claim."),
     (
-        "Link your records",
-        "IDs appear when you enter a title. Pick a Degree ID for each exam. One activity on two sheets (e.g. an internship abroad): cite the other ID in Other details.",
+        "Link records using ID-fields",
+        "ID-columns fill automatically when you enter a row title, assigning a unique row code such as D001 or W001. These are row references, not identity documents. They let you cross-reference activities and help the committee process records. Enter Degrees first and select the matching Degree ID-field for each exam. For the same internship on Work experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear.",
     ),
     (
         "Check carried-forward settings",
