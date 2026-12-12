@@ -16,14 +16,17 @@ workbook:
     default: Use the specified format or choose a listed value.
     empty: Choose a listed value or use the specified format.
     title: How to fill this cell
-    date_suffix: Shown as yyyy-mm-dd.
+    date_suffix: Shown as YYYY-MM-DD.
   errors:
     title: Check your entry
     message: Use the listed values or the expected data type.
   status:
     label: Status *
-    options: [Not started, Provided, 'None']
-    guide: Provided = you entered rows below. None = nothing to declare here.
+    options: [Incomplete, Completed, Deliberately empty]
+    guide: >-
+      'Incomplete' = you have not filled the section entirely.
+      'Completed' = you filled the section entirely. 
+      'Deliberately empty' = you have nothing to declare here.
   id_hint: Automatic ID-field; do not edit.
   check:
     header: Check
@@ -39,8 +42,7 @@ instructions:
   title: Applicant evidence workbook
   note: >-
     Complete this workbook and submit it together with the documents you reference.
-    No macros are required.
-  programme_note: Complete your details below, then follow the instructions. No macros are required.
+  programme_note: Complete your details below, then follow the instructions.
   applicant_details:
     title: &applicant_details Applicant details
     headers:
@@ -53,8 +55,9 @@ instructions:
         label: First name(s) *
         example: Alex
         hint: &write_in_full >-
-          Write in full; expand national abbreviations, e.g. MD → Mohammed, even if used on
-          your ID.
+          Write in full; expand national abbreviations, 
+          e.g. MD → Mohammed, 
+          even if used on your ID document.
       surname:
         label: Surname(s) *
         example: Example
@@ -62,7 +65,7 @@ instructions:
       birth_date:
         label: Birth date *
         example: '2001-04-15'
-        hint: Real date; displayed yyyy-mm-dd.
+        hint: Real date; displayed YYYY-MM-DD.
       birth_place:
         label: Birth place *
         example: Bologna, Italy
@@ -73,7 +76,9 @@ instructions:
         hint: Select your main citizenship.
     reference_date:
       label: Reference date *
-      hint: Use the application deadline. All ongoing durations stop on this date.
+      hint: >-
+        Use you application date or the application deadline date.
+        This will be useful on other sections to compute durations and checks for ongoing activities.
   summary:
     title: Section summary
     headers:
@@ -87,104 +92,223 @@ instructions:
       status: Required
       missing: Complete all required personal fields.
     checks:
-      not_started: Choose Provided or None
+      not_started: >-
+        Mark the section as 'Completed' or 'Deliberately empty' 
+        (in cell B6 of the corresponding sheet).
       none_conflicts: None conflicts with entered rows
-      provided_empty: Add rows or choose None
+      provided_empty: Add rows or choose 'None'
       warnings: Review red Check cells
       ok: Review evidence before submission
   steps_title: Instructions
   colours:
-    input: Yellow = input
-    guidance: Blue = guidance
-    example: Pink = example
-    formula: Grey = formula
-    review: Red = review
+    input: >-
+      Yellow cells are the only ones you can edit.
+    guidance: >-
+      Blue cells are your guidance: they explain what to write in the yellow cells.
+    example: >-
+      Pink cells provide examples to clarify the guidance cells.
+    formula: >-
+      Grey cells are computed automatically via formulas: do not override them.
+    review: >-
+      Red cells denote warnings or errors. 
+      Check them and fix what you can; 
+      explaining the rest in 'Other details' column, if possible.
   steps:
-    - title: Start with your details
+    - title: Help us identify your application file by entering your personal details
       text: >-
-        Complete the personal fields above and enter the application deadline as Reference date.
-    - title: Edit yellow cells only
+        Complete the personal fields above and enter the application deadline as the 'Reference date'.
+    - title: In each section (sheet), edit YELLOW cells only
       text: >-
-        Everything else is locked. * = required. Click a cell to see how to fill it.
-        Increase a row height to read longer entries.
-    - title: Choose the section status
+        Everything else is locked. 
+        The asterisk (*) means some information is required. 
+        You can increase a row height to read longer entries.
+    - title: >- 
+        Sections (sheets) are 'Incomplete', by default. 
+        Mark them as 'Completed' or 'Deliberately empty' when you're done with them.
       text: >-
-        On each category sheet choose Provided or None. Provided = records entered;
-        None = nothing to declare in that category.
-    - title: Use the empty rows
+        You can fill the sections in any order, but the more you fill the better.
+        Leave them empty only if you have nothing to declare.
+        Leaving a sectiom empty implies the admission committee will have nothing to evaluate in that section.
+        
+        Double-check which and how many sections you have completed
+        in the Section summary of the Instructions sheet.
+        The summary will report the presence of warnings or errors in each completed section,
+        unless they are good or you mark them as 'Deliberately empty'.
+    - title: Fill the empty YELLOW rows of each section's table
       text: >-
-        Examples are locked above each table. Start in row 10 on every input table.
-        Leave unused rows completely empty.
-    - title: Use dropdowns and real dates
+        Each sheet in this application form has a table that you should fill.
+        You should only fill the YELLOW rows of the tables, as per their column name (header).
+        The YELLOW rows are way more than necessary, so it is OK to leave some of them empty after you declared all relevant information for that section.
+        Each column of each table comes with a guidance cell (BLUE) on top of that column's header,
+        and an example cell (PINK) on top of that as well.
+        Read the guidance and example cells to understand what to write in the YELLOW cells.
+        Do not fill any cell aside the YELLOW ones.
+        Some YELLOW cells come with formulas that fill them automatically with common values:
+        you are free to overwrite them if they are not correct for your case.
+    - title: >-
+        Some YELLOW cells come with constraints on their admissible values: use dropdowns, numbers, or ISO-formatted dates
       text: >-
-        Dates show as yyyy-mm-dd; if typing that stays text, type a date in your local format.
-        Only month known: 1st of the month for starts, last day for ends; say so in Other details.
-    - title: Report relevant degrees and passed exams
+        Some cell formats are constrained (e.g. date, number, dropdown lists).
+        Click on a dropdown cell to see the available options.
+        Otherwise, look for the expected format in the guidance row.
+        Dates should appear as YYYY-MM-DD automatically.
+        If you insert dates in your local format, Excel may convert them into YYYY-MM-DD automatically:
+        double-check that the converted date is correct.
+        When you are unsure about an exact date, try to estimate the month and year at least.
+        For estimated dates, insert the 1st of the month for starts dates (e.g. YYYY-MM-01) 
+        and the last day of the month for end dates (e.g. YYYY-MM-31) instead of leaving them blank.
+        Clarify that you are estimating a date in the 'Other details' column when present.
+    - title: >-
+        Help us assess your eligibility and your merit by 
+        reporting (and by classifying) relevant degrees of yours 
+        and the exams you passed to get them
       text: >-
-        Include all degrees and passed exams relevant to eligibility and merit; ideally report
-        all passed exams for every degree. Do not report failed attempts. Exam date is the date
-        the successful result was recorded. Include qualifications and exams matching the
-        non-Other types in the legends: these groups matter for the call’s curricular requirements.
-        Do not omit them just because other evidence is in the transcript.
-    - title: Classify honestly
+        Use the 'Degrees' and 'Exams' sheets to declare all your degrees and passed exams relevant to {topics}.
+        Do not report failed attempts. 
+        Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
+        If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
+        If no degree or exam type fits, select 'Other'.
+    - title: Classify exams and degrees honestly and consistently 
       text: >-
-        Use Degree type and Exam type consistently with the respective legend sheets. Select
-        the type containing the official code on your transcript; if no code is stated, select
-        the closest subject description. Use Other only when none fits. Declare types honestly:
-        the committee will double-check them against your documents. A listed type alone does
-        not establish eligibility; the call’s combinations and credit requirements still apply.
-    - title: Qualification cycles and formal duration
+        Degree and exam type classifications are crucial for the timely and fair evaluation
+        of your eligibility and merit.
+        Please take this task seriously.
+
+        * For candidates holding an ITALIAN degree: 
+        your degree certificate already reports the official degree type 
+        (laurea, laurea magistrale, laurea magistrale a ciclo unico),
+        as well as the offical degree class 
+        (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
+        and the official scientific-disciplinary sector (SSD) of each exam you passed
+        (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
+        Use the Legend sheets to find the closest degree and exam type for your case,
+        and report them accordingly in the 'Degrees' and 'Exams' sheets.
+        If none applies, select 'Other'.
+
+        Example: "Ingegneria e scienze informatiche" is a degree type "Computing & information engineering",
+        whereas "Scienze psicologiche" is "Other".
+        Similarly, "Sistemi operativi" is an exam type "Computer science", 
+        whereas "Idoneità lingua inglese" is "Other".
+
+        * For candidates holding a NON-ITALIAN degree:
+        read the Legend sheets and, in particular, the 'Plain-language guide' column corresponding to each degree and exam type,
+        to find the closest degree or exam type for your case,
+        and report them accordingly in the 'Degrees' and 'Exams' sheets.
+        If unsure, pick the closest type and motivate your choice in the 'Other details' column.
+        If none fits, select 'Other'.
+
+        Example: "BsC in Software Engineering" is a degree type "Computing & information engineering",
+        whereas "BSc in Psychology" is "Other".
+        Similarly, "Operating systems" is an exam type "Computer science",
+        whereas "Muslim studies" is "Other".
+    - title: Help us understand what kind of qualification cycle your current degree belongs to
+      text: >
+        * Bachelor’s degree (first cycle, "laurea" or "laurea triennale" in Italian): 
+          usually 36 months in Europe; often 48 months in the US; may be 24 months in some countries. 
+          In most countries, one enrols in a first-cycle degree after high school or secondary school.
+        
+        * Master’s degree (second cycle, "laurea magistrale" in Italian):
+          follows a first-cycle degree, and it is commonly 24 months in Europe; 
+          often 12 months in the UK; may be 18 months in some countries.
+          In most countries, one needs a first-cycle degree to enrol in a second-cycle degree.
+
+        * Single-cycle qualification combines the first and second cycles.
+          In Italian, we call them "laurea magistrale a ciclo unico", often 60 or 72 months;
+          an integrated UK MSci/MEng is often 48 months. 
+
+        * Third-cycle degree (PhD, "dottorato di ricerca" in Italian):
+          follows a second-cycle degree, and it is commonly 36 months in Europe; 
+          often 48 months in the US; may be 60 months in some countries.
+          In most countries, one needs a second- or single-cycle degree to enrol in a third-cycle degree.
+
+        Do not guess the cycle based on the formal duration of your degree. 
+        Most commonly, the cycle is stated on your degree certificate or transcript.
+    - title: Help us better understand your academing grades, scores, or marks
       text: >-
-        Bachelor’s degree / first cycle: Italy laurea, usually 36 months; a US bachelor’s often
-        48 months. Master’s degree / second cycle follows a first degree: Italy laurea magistrale,
-        usually 24 months; a UK taught master’s often 12 months. Single-cycle qualification
-        combines the cycles: Italy laurea magistrale a ciclo unico, often 60 or 72 months; an
-        integrated UK MSci/MEng is often 48 months. Use your institution’s actual official
-        duration, not these examples or your elapsed study time. Other qualifications: explain
-        in Other details and leave Qualification level blank.
-    - title: Overall average and final degree grade
+        * Weighted exam average = sum of (exam_grade × exam_credits) for all exams / sum of (exam_credits) for all exams.
+          This is commonly called "media ponderata" or "base di laurea" in Italy,
+          or "cumulative grade point average" (CGPA) in other countries.
+        
+        * Final degree grade = the final mark on your degree certificate, which may be different,
+          e.g. because it includes your final thesis mark.
+          For instance, Italian degrees report a final degree mark in /110, 
+          commonly called "voto di laurea", computed by converting the weighted exam average in /30 into /110,
+          and by adding a few extra points for the final thesis defense mark.
+
+        * Honours (or "cum laude", or "lode" in Italian) = a distinction for excellent performance, 
+          which may be reported close to your final degree grade.
+
+        Most commonly, we are interested in the weighted exam average, especially when you are about to graduate,
+        so you do not have a final degree grade yet.
+
+        Despite weighted exam averages and final degree grades being numbers, 
+        they may be scaled differently across countries and institutions.
+        So we need you to indicate: 
+        the minimum, the passing threshold, and the maximum values of the scale 
+        used for weighted exam averages and final degree grades.
+        
+
+        For instance, in the Italian system:
+
+        - exam grades and their averages are numbers from 0 (minimum) to 30 (maximum), 
+          with 18 being the passing threshold;
+
+        - final degree grades are numbers from 0 (minimum) to 110 (maximum),
+          with 66 being the passing threshold.
+    - title: Also help us understand the grading system used for your individual exams
       text: >-
-        Weighted exam average = sum(grade × credits) / sum(credits) for numerically graded
-        exams; exclude pass/fail activities and a separate final thesis mark. Italy: report the
-        media ponderata in /30 (e.g. 27.5/30), not a final degree mark such as 105/110. Outside
-        Italy, report the official overall institutional (C)GPA or cumulative average, e.g.
-        3.6 on a 0–4 scale or an institution-reported 78/100. Do not convert grades. Use the
-        final degree grade only if no overall average is available. If still studying, use the
-        average so far. Identify the measure, source and scale direction in Other details.
-    - title: Separate overall and exam grading scales
+        We also care about your individual exams' grades, scores, or marks,
+        and, in particular: the minumum, passing threshold, and maximum values of their passing scales.
+
+        In particular, we need you to indicate the grading system used for each exam of yours:
+        
+        * Numeric (higher is better) = a numeric scale where higher values are better, 
+          e.g. 0–30 in Italy, 0–100 in the US, or 0–5 in some countries.
+        
+        * Numeric (lower is better) = a numeric scale where lower values are better,
+          e.g. 1–5 in some countries, where 1 is the best grade and 5 is the worst.
+        
+        * Pass/fail = a binary scale where only two values are possible: Pass or Fail.
+          e.g. "Idoneità" in Italy, or ungraded entries in the transcript.
+
+        * Letter grade = a scale where grades are letters, e.g. A, B, C, D, E, F.
+          The passing threshold is the lowest letter that is considered passing.
+          E.g. in some countries, A is the maximum, F is the minimum, and D is the passing threshold.
+
+        * Attendance only = a scale where the only possible value is Attended.
+          No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
+    - title: Cross-reference activities across sheets using their generated ID-fields
       text: >-
-        Overall grade scale minimum / pass threshold / maximum describe the reported overall
-        average or final grade, not individual exams. Record the institution’s actual values;
-        an unknown passing threshold stays blank with an explanation. Example: an overall GPA
-        may use 0–4 while individual exams use letters. Italy’s weighted average uses /30,
-        whereas the final degree grade uses /110. Exam scale minimum / pass threshold / maximum
-        and Exam grading system are separate defaults for exams (Italy: 0 / 18 / 30, numeric
-        higher is better). Exam rows inherit these defaults; override them when an exam differs.
-    - title: Other and unknown values
+        Each table's first column is an ID-field that uniquely identifies each row.
+        Such ID-fields are generated automatically by Excel:
+        ID values are useful for us to clearly identify and distinguish your activities in the evaluation process.
+
+        You may use ID-fields to cross-reference activities across sheets, 
+        e.g. to clarify that a Work experience (W001) is the same activity as an Experience abroad (AB001).
+        
+        We would appreciate it if you could cross-reference your rows across sheets whenever they
+        belong to the same activity.
+    - title: Check carried-forward values and overwrite them if needed
       text: >-
-        No option fits: choose Other and explain in Other details. Value unknown and no hint
-        gives an estimate: leave it blank and explain why in Other details.
-    - title: Link records using ID-fields
-      text: >-
-        ID-columns fill automatically when you enter a row title, assigning a unique row code
-        such as D001 or W001. These are row references, not identity documents. They let you
-        cross-reference activities and help the committee process records. Enter Degrees first
-        and select the matching Degree ID-field for each exam. For the same internship on Work
-        experience (W001) and Experiences abroad (AB001), write ‘Also AB001’ in the work row’s
-        Other details and ‘Also W001’ in the abroad row’s Other details to make the overlap clear.
-    - title: Check carried-forward settings
-      text: >-
-        A new row copies some values from the row above; exams copy exam grading from their
-        degree, not its overall-grade scale. These yellow defaults are editable: check each
-        one and overwrite it if different.
+        In some sheets, we put formulas to simplify your reporting.
+        When values are commonly similar across the same column,
+        we configure each row to copy the value of that column from the row above it.
+        For instance, in the 'Degrees' sheet, the 'Hours per credit' column is carried forward across rows,
+        as well as the 'Grading system' column in the 'Exams' sheet.
+        Of course, you can and should overwrite these carried-forward values if they are not correct for your case.
+        When you want to override a carried-forward value, simply type the correct value in the cell.
+        Pay attention because the rows below will still carry forward the value you just typed, which may not be correct for them.
     - title: Check before submitting
       text: >-
-        Fix every red Check cell you can. A warning you cannot fix is acceptable if Other details
-        explains it. No warnings does not mean complete or verified.
+        Fix every red Check cell you can. 
+        A warning you cannot fix is acceptable if Other details explains it. 
+        Lack of warnings does not guarantee that your application is complete or correct,
+        but it is a good sign.
     - title: Save and submit
       text: >-
-        Save as .xlsx with your name or application number. Keep the provided row order;
-        filtering is allowed, sorting and row insertion are blocked.
+        Save as .xlsx or .ods with your name and application number,
+        e.g. `application-1234567-smith-john.xlsx`, and submit it on SOL,
+        along with the evidence documents.
 
 degrees:
   name: Degrees
