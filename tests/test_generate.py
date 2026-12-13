@@ -102,6 +102,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(target.name, "data-science-ay27-28-applicant-template.xlsx")
         workbook = openpyxl.load_workbook(target)
         self.assertEqual(workbook["Instructions"]["A2"].value, "Data Science")
+        guidance = " ".join(str(c.value) for row in workbook["Instructions"] for c in row)
+        self.assertIn("passed exams relevant to machine learning.", guidance)
+        self.assertNotIn("{topics}", guidance)
         self.assertEqual(workbook["Degrees"].sheet_properties.tabColor.rgb[-6:], "AA5500")
         self.assertEqual(workbook["Degrees"]["B10"].fill.fgColor.rgb[-6:], "E0F0D0")
         self.assertEqual(workbook["Degrees"]["B10"].border.left.color.rgb[-6:], "112233")
@@ -188,9 +191,13 @@ class GeneratorTests(unittest.TestCase):
         )
         self.assertTrue(legend.alignment.wrap_text)
         self.assertGreater(ws.row_dimensions[legend.row].height, 20)
+        self.assertLess(ws.row_dimensions[legend.row].height, 65)
+        self.assertIn(f"N{legend.row}:R{legend.row}", ws.merged_cells)
         for row in ws:
             if str(row[0].value).startswith("8. Help us understand"):
-                self.assertGreaterEqual(ws.row_dimensions[row[0].row].height, 13 * 16)
+                self.assertEqual(len(row[2].value.splitlines()), 5)
+                self.assertNotIn("\n ", row[2].value)
+                self.assertLess(ws.row_dimensions[row[0].row].height, 120)
 
     def test_review_guidance_personal_layout_and_grade_scales(self):
         wb = Builder(self.config).build()

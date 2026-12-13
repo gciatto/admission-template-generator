@@ -1070,17 +1070,20 @@ class Builder:
         )
         colours = INSTRUCTIONS["colours"]
         legend = [
-            ("A", "A", colours["input"], INPUT),
-            ("B", "B", colours["guidance"], GUIDE),
-            ("C", "D", colours["example"], EXAMPLE),
-            ("E", "F", colours["formula"], FORMULA),
-            ("G", "H", colours["review"], ERROR_FILL),
+            ("A", "B", colours["input"], INPUT),
+            ("C", "F", colours["guidance"], GUIDE),
+            ("G", "J", colours["example"], EXAMPLE),
+            ("K", "M", colours["formula"], FORMULA),
+            ("N", "R", colours["review"], ERROR_FILL),
         ]
         for first, end, label, fill in legend:
             ref = f"{first}{top + 1}:{end}{top + 1}"
             if first != end:
                 ins.merge(ref)
             ins.put(f"{first}{top + 1}", [[label]])
+            c1, _, c2, _ = bounds(ref)
+            width = sum(ins.widths[col(c - 1)] for c in range(c1, c2 + 1))
+            height = max(ins.heights.get(top + 1, 0), text_height(label, int(width * 0.85)))
             ins.fmt(
                 ref,
                 fill=fill,
@@ -1088,11 +1091,15 @@ class Builder:
                 h="center",
                 v="center",
                 wrap=True,
-                height=max(text_height(label, 22) for _, _, label, _ in legend),
+                height=height,
             )
-        ins.borders(f"A{top + 1}:H{top + 1}")
+        ins.borders(f"A{top + 1}:R{top + 1}")
         steps = INSTRUCTIONS["steps"]
         for i, step in enumerate(steps, 1):
+            step = {
+                key: value.replace("{topics}", ", ".join(self.config["programme"]["topics"]))
+                for key, value in step.items()
+            }
             r = top + 1 + i
             ins.merge(f"A{r}:B{r}")
             ins.merge(f"C{r}:R{r}")
@@ -1104,8 +1111,8 @@ class Builder:
                 wrap=True,
                 v="top",
                 height=max(
-                    text_height(f"{i}. {step['title']}", 48),
-                    text_height(step["text"], 170),
+                    text_height(f"{i}. {step['title']}", 60),
+                    text_height(step["text"], 250),
                 ),
             )
             ins.fmt(f"A{r}", font={"bold": True})

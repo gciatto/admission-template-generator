@@ -119,24 +119,24 @@ instructions:
         Complete the personal fields above and enter the application deadline as the 'Reference date'.
     - title: In each section (sheet), edit YELLOW cells only
       text: >-
-        Everything else is locked. 
-        The asterisk (*) means some information is required. 
+        Everything else is locked.
+        The asterisk (*) means some information is required.
         You can increase a row height to read longer entries.
-    - title: >- 
-        Sections (sheets) are 'Incomplete', by default. 
+    - title: >-
+        Sections (sheets) are 'Incomplete', by default.
         Mark them as 'Completed' or 'Deliberately empty' when you're done with them.
       text: >-
         You can fill the sections in any order, but the more you fill the better.
         Leave them empty only if you have nothing to declare.
         Leaving a sectiom empty implies the admission committee will have nothing to evaluate in that section.
-        
+
         Double-check which and how many sections you have completed
         in the Section summary of the Instructions sheet.
         The summary will report the presence of warnings or errors in each completed section,
         unless they are good or you mark them as 'Deliberately empty'.
     - title: Fill the empty YELLOW rows of each section's table
       text: >-
-        Each sheet in this application form has a table that you should fill.
+        Each sheet in this application form has a table that you should fill—except legend ones.
         You should only fill the YELLOW rows of the tables, as per their column name (header).
         The YELLOW rows are way more than necessary, so it is OK to leave some of them empty after you declared all relevant information for that section.
         Each column of each table comes with a guidance cell (BLUE) on top of that column's header,
@@ -155,88 +155,88 @@ instructions:
         If you insert dates in your local format, Excel may convert them into YYYY-MM-DD automatically:
         double-check that the converted date is correct.
         When you are unsure about an exact date, try to estimate the month and year at least.
-        For estimated dates, insert the 1st of the month for starts dates (e.g. YYYY-MM-01) 
+        For estimated dates, insert the 1st of the month for starts dates (e.g. YYYY-MM-01)
         and the last day of the month for end dates (e.g. YYYY-MM-31) instead of leaving them blank.
         Clarify that you are estimating a date in the 'Other details' column when present.
     - title: >-
-        Help us assess your eligibility and your merit by 
-        reporting (and by classifying) relevant degrees of yours 
+        Help us assess your eligibility and your merit by
+        reporting (and by classifying) relevant degrees of yours
         and the exams you passed to get them
       text: >-
         Use the 'Degrees' and 'Exams' sheets to declare all your degrees and passed exams relevant to {topics}.
-        Do not report failed attempts. 
+        Do not report failed attempts.
         Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
-    - title: Classify exams and degrees honestly and consistently 
+    - title: Classify exams and degrees honestly and consistently
       text: >-
         Degree and exam type classifications are crucial for the timely and fair evaluation
         of your eligibility and merit.
         Please take this task seriously.
 
-        * For candidates holding an ITALIAN degree: 
-          your degree certificate already reports the official degree type
-          (laurea, laurea magistrale, laurea magistrale a ciclo unico),
-          as well as the offical degree class
-          (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
-          and the official scientific-disciplinary sector (SSD) of each exam you passed
-          (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
-          Use the Legend sheets to find the closest degree and exam type for your case,
-          and report them accordingly in the 'Degrees' and 'Exams' sheets.
-          If none applies, select 'Other'.
+        * For candidates holding an ITALIAN degree:
+        your degree certificate already reports the official degree type
+        (laurea, laurea magistrale, laurea magistrale a ciclo unico),
+        as well as the offical degree class
+        (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
+        and the official scientific-disciplinary sector (SSD) of each exam you passed
+        (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
+        Use the Legend sheets to find the closest degree and exam type for your case,
+        and report them accordingly in the 'Degrees' and 'Exams' sheets.
+        If none applies, select 'Other'.
 
         Example: "Ingegneria e scienze informatiche" is a degree type "Computing & information engineering",
         whereas "Scienze psicologiche" is "Other".
-        Similarly, "Sistemi operativi" is an exam type "Computer science", 
+        Similarly, "Sistemi operativi" is an exam type "Computer science",
         whereas "Idoneità lingua inglese" is "Other".
 
         * For candidates holding a NON-ITALIAN degree:
-          read the Legend sheets and, in particular, the 'Plain-language guide' column corresponding to each degree and exam type,
-          to find the closest degree or exam type for your case,
-          and report them accordingly in the 'Degrees' and 'Exams' sheets.
-          If unsure, pick the closest type and motivate your choice in the 'Other details' column.
-          If none fits, select 'Other'.
+        read the Legend sheets and, in particular, the 'Plain-language guide' column corresponding to each degree and exam type,
+        to find the closest degree or exam type for your case,
+        and report them accordingly in the 'Degrees' and 'Exams' sheets.
+        If unsure, pick the closest type and motivate your choice in the 'Other details' column.
+        If none fits, select 'Other'.
 
         Example: "BsC in Software Engineering" is a degree type "Computing & information engineering",
         whereas "BSc in Psychology" is "Other".
         Similarly, "Operating systems" is an exam type "Computer science",
         whereas "Muslim studies" is "Other".
     - title: Help us understand what kind of qualification cycle your current degree belongs to
-      text: >
-        * Bachelor’s degree (first cycle, "laurea" or "laurea triennale" in Italian): 
-          usually 36 months in Europe; often 48 months in the US; may be 24 months in some countries. 
-          In most countries, one enrols in a first-cycle degree after high school or secondary school.
-        
+      text: >-
+        * Bachelor’s degree (first cycle, "laurea" or "laurea triennale" in Italian):
+        usually 36 months in Europe; often 48 months in the US; may be 24 months in some countries.
+        In most countries, one enrols in a first-cycle degree after high school or secondary school.
+
         * Master’s degree (second cycle, "laurea magistrale" in Italian):
-          follows a first-cycle degree, and it is commonly 24 months in Europe; 
-          often 12 months in the UK; may be 18 months in some countries.
-          In most countries, one needs a first-cycle degree to enrol in a second-cycle degree.
+        follows a first-cycle degree, and it is commonly 24 months in Europe;
+        often 12 months in the UK; may be 18 months in some countries.
+        In most countries, one needs a first-cycle degree to enrol in a second-cycle degree.
 
         * Single-cycle qualification combines the first and second cycles.
-          In Italian, we call them "laurea magistrale a ciclo unico", often 60 or 72 months;
-          an integrated UK MSci/MEng is often 48 months. 
+        In Italian, we call them "laurea magistrale a ciclo unico", often 60 or 72 months;
+        an integrated UK MSci/MEng is often 48 months.
 
         * Third-cycle degree (PhD, "dottorato di ricerca" in Italian):
-          follows a second-cycle degree, and it is commonly 36 months in Europe; 
-          often 48 months in the US; may be 60 months in some countries.
-          In most countries, one needs a second- or single-cycle degree to enrol in a third-cycle degree.
+        follows a second-cycle degree, and it is commonly 36 months in Europe;
+        often 48 months in the US; may be 60 months in some countries.
+        In most countries, one needs a second- or single-cycle degree to enrol in a third-cycle degree.
 
-        Do not guess the cycle based on the formal duration of your degree. 
+        Do not guess the cycle based on the formal duration of your degree.
         Most commonly, the cycle is stated on your degree certificate or transcript.
     - title: Help us better understand your academing grades, scores, or marks
       text: >-
         * Weighted exam average = sum of (exam_grade × exam_credits) for all exams / sum of (exam_credits) for all exams.
-          This is commonly called "media ponderata" or "base di laurea" in Italy,
-          or "cumulative grade point average" (CGPA) in other countries.
-        
-        * Final degree grade = the final mark on your degree certificate, which may be different,
-          e.g. because it includes your final thesis mark.
-          For instance, Italian degrees report a final degree mark in /110, 
-          commonly called "voto di laurea", computed by converting the weighted exam average in /30 into /110,
-          and by adding a few extra points for the final thesis defense mark.
+        This is commonly called "media ponderata" or "base di laurea" in Italy,
+        or "cumulative grade point average" (CGPA) in other countries.
 
-        * Honours (or "cum laude", or "lode" in Italian) = a distinction for excellent performance, 
-          which may be reported close to your final degree grade.
+        * Final degree grade = the final mark on your degree certificate, which may be different,
+        e.g. because it includes your final thesis mark.
+        For instance, Italian degrees report a final degree mark in /110,
+        commonly called "voto di laurea", computed by converting the weighted exam average in /30 into /110,
+        and by adding a few extra points for the final thesis defense mark.
+
+        * Honours (or "cum laude", or "lode" in Italian) = a distinction for excellent performance,
+        which may be reported close to your final degree grade.
 
         In Italy, report your weighted exam average in /30, excluding the final thesis mark.
         Elsewhere, report your official overall (C)GPA or average;
@@ -244,52 +244,51 @@ instructions:
         If you are still studying, report your average so far.
         Identify the measure and source in 'Other details'; do not convert it.
 
-        Despite weighted exam averages and final degree grades being numbers, 
+        Despite weighted exam averages and final degree grades being numbers,
         they may be scaled differently across countries and institutions.
-        So we need you to indicate: 
-        the minimum, the passing threshold, and the maximum values of the scale 
+        So we need you to indicate:
+        the minimum, the passing threshold, and the maximum values of the scale
         used for the one result you report, whether it is an overall average or a final degree grade.
         These values describe that result's scale, independently of the exam grading defaults.
-        
 
         For instance, in the Italian system:
 
-        - exam grades and their averages are numbers from 0 (minimum) to 30 (maximum), 
-          with 18 being the passing threshold;
+        - exam grades and their averages are numbers from 0 (minimum) to 30 (maximum),
+        with 18 being the passing threshold;
 
         - final degree grades are numbers from 0 (minimum) to 110 (maximum),
-          with 66 being the passing threshold.
+        with 66 being the passing threshold.
     - title: Also help us understand the grading system used for your individual exams
       text: >-
         We also care about your individual exams' grades, scores, or marks,
         and, in particular: the minumum, passing threshold, and maximum values of their passing scales.
 
         In particular, we need you to indicate the grading system used for each exam of yours:
-        
-        * Numeric (higher is better) = a numeric scale where higher values are better, 
-          e.g. 0–30 in Italy, 0–100 in the US, or 0–5 in some countries.
-        
+
+        * Numeric (higher is better) = a numeric scale where higher values are better,
+        e.g. 0–30 in Italy, 0–100 in the US, or 0–5 in some countries.
+
         * Numeric (lower is better) = a numeric scale where lower values are better,
-          e.g. 1–5 in some countries, where 1 is the best grade and 5 is the worst.
-        
+        e.g. 1–5 in some countries, where 1 is the best grade and 5 is the worst.
+
         * Pass/fail = a binary scale where only two values are possible: Pass or Fail.
-          e.g. "Idoneità" in Italy, or ungraded entries in the transcript.
+        e.g. "Idoneità" in Italy, or ungraded entries in the transcript.
 
         * Letter grade = a scale where grades are letters, e.g. A, B, C, D, E, F.
-          The passing threshold is the lowest letter that is considered passing.
-          E.g. in some countries, A is the maximum, F is the minimum, and D is the passing threshold.
+        The passing threshold is the lowest letter that is considered passing.
+        E.g. in some countries, A is the maximum, F is the minimum, and D is the passing threshold.
 
         * Attendance only = a scale where the only possible value is Attended.
-          No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
+        No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
     - title: Cross-reference activities across sheets using their generated ID-fields
       text: >-
         Each table's first column is an ID-field that uniquely identifies each row.
         Such ID-fields are generated automatically by Excel:
         ID values are useful for us to clearly identify and distinguish your activities in the evaluation process.
 
-        You may use ID-fields to cross-reference activities across sheets, 
+        You may use ID-fields to cross-reference activities across sheets,
         e.g. to clarify that a Work experience (W001) is the same activity as an Experience abroad (AB001).
-        
+
         We would appreciate it if you could cross-reference your rows across sheets whenever they
         belong to the same activity.
     - title: Check carried-forward values and overwrite them if needed
@@ -305,14 +304,14 @@ instructions:
         Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
     - title: Check before submitting
       text: >-
-        Fix every red Check cell you can. 
-        A warning you cannot fix is acceptable if Other details explains it. 
+        Fix every red Check cell you can.
+        A warning you cannot fix is acceptable if Other details explains it.
         Lack of warnings does not guarantee that your application is complete or correct,
         but it is a good sign.
     - title: Save and submit
       text: >-
         Save as .xlsx or .ods with your name and application number,
-        e.g. `application-1234567-smith-john.xlsx`, and submit it on SOL,
+        e.g. application-1234567-smith-john.xlsx, and submit it on SOL,
         along with the evidence documents.
 
 degrees:
