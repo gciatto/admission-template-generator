@@ -70,6 +70,7 @@ PERSONAL_CHECK_CELL = "O8"
 REFERENCE = f"'{NAMES[0]}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = STRINGS["degrees"]["columns"]["overall_grade"]["header"]
 QUALIFICATIONS = STRINGS["degrees"]["columns"]["qualification_level"]["options"]
+AWARD = STRINGS["other_activities"]["columns"]["activity_type"]["options"][3]
 # Personal fields as [label, example, hint]; tools/populate.py matches them by label.
 PERSONAL = [
     [f["label"], f["example"], f["hint"]]
@@ -476,6 +477,8 @@ class Builder:
             # Word wrapping wastes space: assume fewer characters per line than the width.
             hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 0.85))
             s.heights[start - 2] = max(s.heights[start - 2], hint_lines * 12 + 6)
+        status_width = sum(s.widths[col(i)] for i in range(2, 8))
+        s.heights[5] = text_height(WORKBOOK["status"]["guide"], max(1, int(status_width * 0.85)))
         s.freeze = 9
         return meta
 
@@ -495,11 +498,20 @@ class Builder:
             def v(key: str) -> str:
                 return f"{m[key]}{r}"
 
-            terms = [
-                f'IF({v(x["key"])}="","{msg["missing"].format(header=x["h"])}","")'
-                for x in original
-                if x.get("req")
-            ]
+            terms = []
+            for x in original:
+                if not x.get("req"):
+                    continue
+                missing = f'{v(x["key"])}=""'
+                if section == "degrees" and x["key"] in ("total_credits", "credits_acquired"):
+                    exempt = (
+                        f'AND({v("total_credits")}="",{v("credits_acquired")}="",'
+                        f'{v("other_details")}<>"")'
+                    )
+                    missing = f"AND({missing},NOT({exempt}))"
+                if section == "other_activities" and x["key"] == "start_date":
+                    missing = f'AND({missing},OR({v("activity_type")}<>"{AWARD}",{v("other_details")}=""))'
+                terms.append(f'IF({missing},"{msg["missing"].format(header=x["h"])}","")')
             for x in original:
                 key, h = x["key"], x["h"]
                 if x["type"] == "date":
@@ -541,8 +553,13 @@ class Builder:
                     return f"${m[key]}${start}:${m[key]}${end}"
 
                 until = f'MIN(IF({v("ongoing")}="{YES}",{REFERENCE},{v("end_date")}),{REFERENCE})'
+                period_row = (
+                    f'OR({v("activity_type")}<>"{AWARD}",{v("end_date")}<>""),'
+                    if section == "other_activities"
+                    else ""
+                )
                 terms.append(
-                    f'IF(AND(ISNUMBER({v("start_date")}),{REFERENCE}<>"",'
+                    f'IF(AND({period_row}ISNUMBER({v("start_date")}),{REFERENCE}<>"",'
                     f'COUNTIFS({span("start_date")},"<="&{until},{span("end_date")},'
                     f'">="&{v("start_date")})+COUNTIFS({span("start_date")},"<="&{until},'
                     f'{span("end_date")},"",{span("ongoing")},"{YES}")>1),'
@@ -563,7 +580,7 @@ class Builder:
         s.validate("B5", {"type": "list", "f1": self.add_list(status["options"])})
         s.merge("C5:H5")
         s.put("C5", [[status["guide"]]])
-        s.fmt("C5:H5", fill=GUIDE)
+        s.fmt("C5:H5", fill=GUIDE, wrap=True, v="center")
 
     def legends(self) -> None:
         for section, field in [
@@ -809,7 +826,7 @@ class Builder:
 
         def period_checks(section: str) -> list[Callable[[int, dict[str, str], Any], str]]:
             msg = STRINGS[section]["checks"]
-            return [
+            checks: list[Callable[[int, dict[str, str], Any], str]] = [
                 lambda r, m, v: (
                     f'IF(AND({v("ongoing")}="{NO}",{v("end_date")}=""),"{msg["end_date"]}","")'
                 ),
@@ -823,6 +840,12 @@ class Builder:
                     f'IF({REFERENCE}="","{msg["reference_date"]}",IF({v("start_date")}>{REFERENCE},"{msg["after_reference"]}",""))'
                 ),
             ]
+            if section == "other_activities":
+                checks[0] = lambda r, m, v: (
+                    f'IF(AND({v("activity_type")}<>"{AWARD}",'
+                    f'{v("ongoing")}="{NO}",{v("end_date")}=""),"{msg["end_date"]}","")'
+                )
+            return checks
 
         def duration(r: int, m: dict[str, str], *_: int) -> str:
             s, e, o = f"{m['start_date']}{r}", f"{m['end_date']}{r}", f"{m['ongoing']}{r}"

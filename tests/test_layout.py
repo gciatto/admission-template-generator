@@ -41,6 +41,66 @@ class LayoutTests(unittest.TestCase):
         return out
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
+        path = build(CONFIG, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        wb["Instructions"][REFERENCE_CELL] = datetime(2025, 7, 13)
+        degrees, others = wb["Degrees"], wb["Other activities"]
+        d, o = headers(degrees), headers(others)
+        cases = [
+            (QUALIFICATIONS[3], None, None, "Programme without a credit system", False),
+            (QUALIFICATIONS[3], None, None, None, True),
+            (QUALIFICATIONS[0], None, None, "Programme without credits", False),
+            (QUALIFICATIONS[0], None, None, None, True),
+            (QUALIFICATIONS[3], None, 40, "Required total unknown", True),
+        ]
+        for row, (qualification, total, acquired, details, _) in enumerate(cases, 10):
+            values = {
+                "Degree title": "Test qualification",
+                "Qualification level": qualification,
+                "Total credits in the programme": total,
+                "Total credits acquired by the candidate": acquired,
+                "Other details": details,
+            }
+            for field, value in values.items():
+                degrees[f"{d[field]}{row}"] = value
+        activities = [
+            ("Competition / award", None, "Award year 2025", "No"),
+            ("Competition / award", datetime(2025, 6, 4), "Award dated June 2025", "No"),
+            ("Other", None, "Activity year 2025", "No"),
+            ("Competition / award", None, None, "No"),
+            ("Open-source contribution", datetime(2020, 1, 1), "Ongoing project", "Yes"),
+        ]
+        for row, (kind, start, details, ongoing) in enumerate(activities, 10):
+            values = {
+                "Activity title": "Test activity",
+                "Activity type": kind,
+                "Start date": start,
+                "End date": None,
+                "Ongoing?": ongoing,
+                "Other details": details,
+            }
+            for field, value in values.items():
+                others[f"{o[field]}{row}"] = value
+        wb.save(path)
+        output = self.recalculate(path)
+        result = openpyxl.load_workbook(output / path.name, data_only=True)
+        for row, case in enumerate(cases, 10):
+            check = result["Degrees"][f"{d['Check']}{row}"].value or ""
+            self.assertEqual("Missing Total credits" in check, case[-1])
+        for row in (10, 11):
+            check = result["Other activities"][f"{o['Check']}{row}"].value or ""
+            self.assertNotIn("Start date", check)
+            self.assertNotIn("end date", check)
+            self.assertNotIn("Overlapping", check)
+            self.assertIn(
+                result["Other activities"][f"{o['Duration (months)']}{row}"].value, (None, "")
+            )
+        for row in (12, 13):
+            check = result["Other activities"][f"{o['Check']}{row}"].value or ""
+            self.assertIn("Missing Start date", check)
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_grading_systems_and_score_scale_recalculate(self):
         config = CONFIG.with_name("computer-science-engineering-ies.yml")
         path = build(config, self.root / "input")

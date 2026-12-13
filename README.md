@@ -105,6 +105,11 @@ IDs, lookups, durations and checks are locked. Carried-forward defaults remain
 editable, and exam grading defaults come from the linked degree. Protection
 prevents accidental edits; it does not encrypt applicant data or verify claims.
 
+Programmes without a credit system may leave both credit totals blank with an
+explanation. Credit hours must identify their basis (total workload or contact time)
+in Other details. For awards with only a year known, put the year in Other details;
+a single-date or year-only award does not require an end date or claim a duration.
+
 Overall average / final grade identifies the programme-wide result. State its measure,
 source and scale direction in Other details. Italian qualifications use the weighted
 exam average in /30, excluding the separate thesis/final degree mark. Elsewhere use

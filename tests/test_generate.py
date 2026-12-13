@@ -215,6 +215,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(instructions["K9"].value, "Degrees")
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
         self.assertIn("home country", wb["Experiences abroad"]["C2"].value)
+        for name in ("Degrees", "Exams", "Work experience", "Other activities"):
+            self.assertTrue(wb[name]["C5"].alignment.wrap_text)
+            self.assertGreater(wb[name].row_dimensions[5].height, 15)
         self.assertNotIn("30.4375", " ".join(str(c.value) for c in instructions["C"]))
         legend = {
             c.value: c.fill.fgColor.rgb[-6:]

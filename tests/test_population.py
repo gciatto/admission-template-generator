@@ -276,6 +276,26 @@ class PopulationTests(unittest.TestCase):
             load_applicant(path)
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_award_periods_remain_valid_when_both_dates_are_provided(self):
+        data = applicant()
+        data["sections"]["Other activities"] = [
+            {
+                "Activity title": "Test award",
+                "Activity type": "Competition / award",
+                "Organisation / context": "Example conference",
+                "Country": "IT — Italy",
+                "Start date": date(2024, 1, 1),
+                "End date": date(2024, 1, 31),
+                "Ongoing?": "No",
+                "Role / why relevant": "Research award",
+                "Other details": "Event dates, not a continuous work period",
+            }
+        ]
+        target, _ = populate(self.templates[0], data, self.output)
+        report = validate(self.templates[0], target, data, SOFFICE)
+        self.assertEqual(report["errors"], [])
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_validator_recalculates_both_programmes_and_reports_tampering(self):
         for template in self.templates:
             data = applicant()

@@ -377,17 +377,22 @@ degrees:
     hours_per_credit:
       header: &hours_per_credit Hours per credit
       example: 25
-      hint: 'Total study workload per credit. Not stated? Italy (CFU) and ECTS: 25.'
+      hint: >-
+        Hours per credit in this qualification's system. State workload or contact hours in
+        Other details. Italian CFU default: 25 study hours.
     total_credits:
       header: Total credits in the programme
       example: 180
       hint: >-
         Credits needed to graduate, in this degree's own system. Italy: laurea 180,
-        magistrale 120. No credits (e.g. PhD): leave blank, explain in Other details.
+        magistrale 120. Programme without a credit system: leave both credit totals blank
+        and explain in Other details.
     credits_acquired:
       header: Total credits acquired by the candidate
       example: 180
-      hint: Passed or recognised credits so far, including the final exam / thesis if done.
+      hint: >-
+        Passed or recognised credits so far, including the final exam / thesis if done.
+        Programme without credits: leave both totals blank and explain in Other details.
     overall_grade:
       header: Overall average / final grade
       example: 27.5
@@ -418,15 +423,15 @@ degrees:
     exam_scale_minimum:
       header: Exam scale minimum
       example: 0
-      hint: 'Lowest possible exam grade. Italy: 0.'
+      hint: 'Lowest numeric exam value. Italy: 0.'
     exam_pass_threshold:
       header: Exam pass threshold
       example: 18
-      hint: &italy_pass 'Lowest passing grade. Italy: 18.'
+      hint: &italy_pass 'Passing boundary; highest passing value if lower is better. Italy: 18.'
     exam_scale_maximum:
       header: Exam scale maximum
       example: 30
-      hint: &italy_max 'Highest grade, without honours. Italy: 30.'
+      hint: &italy_max 'Highest numeric value, excluding honours. Italy: 30.'
     exam_grading_system:
       header: Exam grading system
       options: &grading_systems
@@ -501,7 +506,7 @@ exams:
     scale_minimum:
       header: Scale minimum
       example: 0
-      hint: 'Lowest possible grade. Italy: 0.'
+      hint: 'Lowest numeric grade value. Italy: 0.'
     pass_threshold:
       header: Pass threshold
       example: 18
@@ -642,7 +647,9 @@ language_skills:
       header: Certified CEFR
       options: [A1, A2, B1, B2, C1, C2, Not assessed, *other, Not stated]
       example: B2
-      hint: 'No certificate: Not assessed. Certificate without a CEFR level: Not stated.'
+      hint: >-
+        CEFR level explicitly stated by a language certificate or transcript language exam.
+        Self-assessment only: Not assessed. Evidence without a CEFR level: Not stated.
     self_assessment:
       header: "{skill} self-assessment"
       skills: [Speaking, Reading, Writing, Listening]
@@ -808,15 +815,33 @@ other_activities:
       header: Organisation / context
       example: Independent
       hint: Enter the organisation name, or Independent if you worked independently.
-    country: *country_column
-    start_date: *start_date_column
-    end_date: *end_date_column
+    country:
+      <<: *country_column
+      hint: >-
+        Country where you were based. For awards: country of the awarding event or organisation;
+        this does not establish a physical stay abroad.
+    start_date:
+      <<: *start_date_column
+      hint: >-
+        Day unknown: use the 1st of the month and explain in Other details.
+        Award with only a year known: leave blank and state the year in Other details.
+    end_date:
+      <<: *end_date_column
+      hint: >-
+        Blank for a single-date/year-only award or an ongoing activity.
+        Day unknown: use the last day of the month.
     ongoing: *ongoing_column
-    duration: *duration_column
+    duration:
+      <<: *duration_column
+      hint: >-
+        Calendar duration through reference date when a period is supplied.
+        Single-date/year-only awards have no duration. Not an eligibility score.
     total_hours:
       header: *total_hours
       example: 120
-      hint: 'Estimate: hours per week × weeks. Explain the basis in Other details.'
+      hint: >-
+        Estimate: hours per week × weeks. Explain the basis in Other details.
+        Awards: leave blank; no activity hours are claimed.
     relevance: *relevance_column
     other_details: *other_details_column
   checks: *period_checks
