@@ -167,7 +167,7 @@ class LayoutTests(unittest.TestCase):
         for r, (grade, low, threshold, high, details, _) in enumerate(cases, 10):
             values = {
                 "Degree title": "Test degree",
-                "Qualification level": QUALIFICATIONS[(r - 10) % 3],
+                "Qualification level": QUALIFICATIONS[(r - 10) % len(QUALIFICATIONS)],
                 "Institution": "Example University",
                 "Enrolment date": datetime(2020, 9, 1),
                 "Status": "Graduated",

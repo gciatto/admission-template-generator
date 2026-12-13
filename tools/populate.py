@@ -11,7 +11,7 @@ import openpyxl
 import yaml
 from openpyxl.utils import range_boundaries
 
-from tools.build_layout import PERSONAL, PERSONAL_START, REFERENCE_CELL
+from tools.build_layout import PERSONAL, PERSONAL_START, REFERENCE_CELL, WORKBOOK
 from tools.generate import require
 
 
@@ -116,7 +116,7 @@ def workbook_updates(workbook, data):
         fields, start, end = table_fields(sheet)
         require(len(records) <= end - start + 1, f"{name}: too many records")
         if records:
-            updates[name, "B5"] = "Provided"
+            updates[name, "B5"] = WORKBOOK["status"]["options"][1]
         for r, record in enumerate(records, start):
             values = {k: v for k, v in record.items() if not k.startswith("_")}
             if name in ("Language skills", "English proficiency"):

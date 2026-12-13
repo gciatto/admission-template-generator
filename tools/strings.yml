@@ -94,9 +94,9 @@ instructions:
     checks:
       not_started: >-
         Mark the section as 'Completed' or 'Deliberately empty' 
-        (in cell B6 of the corresponding sheet).
-      none_conflicts: None conflicts with entered rows
-      provided_empty: Add rows or choose 'None'
+        (in cell B5 of the corresponding sheet).
+      none_conflicts: "'Deliberately empty' conflicts with the rows you entered."
+      provided_empty: Add rows or choose 'Deliberately empty'
       warnings: Review red Check cells
       ok: Review evidence before submission
   steps_title: Instructions
@@ -175,15 +175,15 @@ instructions:
         Please take this task seriously.
 
         * For candidates holding an ITALIAN degree: 
-        your degree certificate already reports the official degree type 
-        (laurea, laurea magistrale, laurea magistrale a ciclo unico),
-        as well as the offical degree class 
-        (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
-        and the official scientific-disciplinary sector (SSD) of each exam you passed
-        (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
-        Use the Legend sheets to find the closest degree and exam type for your case,
-        and report them accordingly in the 'Degrees' and 'Exams' sheets.
-        If none applies, select 'Other'.
+          your degree certificate already reports the official degree type
+          (laurea, laurea magistrale, laurea magistrale a ciclo unico),
+          as well as the offical degree class
+          (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
+          and the official scientific-disciplinary sector (SSD) of each exam you passed
+          (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
+          Use the Legend sheets to find the closest degree and exam type for your case,
+          and report them accordingly in the 'Degrees' and 'Exams' sheets.
+          If none applies, select 'Other'.
 
         Example: "Ingegneria e scienze informatiche" is a degree type "Computing & information engineering",
         whereas "Scienze psicologiche" is "Other".
@@ -191,11 +191,11 @@ instructions:
         whereas "Idoneità lingua inglese" is "Other".
 
         * For candidates holding a NON-ITALIAN degree:
-        read the Legend sheets and, in particular, the 'Plain-language guide' column corresponding to each degree and exam type,
-        to find the closest degree or exam type for your case,
-        and report them accordingly in the 'Degrees' and 'Exams' sheets.
-        If unsure, pick the closest type and motivate your choice in the 'Other details' column.
-        If none fits, select 'Other'.
+          read the Legend sheets and, in particular, the 'Plain-language guide' column corresponding to each degree and exam type,
+          to find the closest degree or exam type for your case,
+          and report them accordingly in the 'Degrees' and 'Exams' sheets.
+          If unsure, pick the closest type and motivate your choice in the 'Other details' column.
+          If none fits, select 'Other'.
 
         Example: "BsC in Software Engineering" is a degree type "Computing & information engineering",
         whereas "BSc in Psychology" is "Other".
@@ -238,14 +238,18 @@ instructions:
         * Honours (or "cum laude", or "lode" in Italian) = a distinction for excellent performance, 
           which may be reported close to your final degree grade.
 
-        Most commonly, we are interested in the weighted exam average, especially when you are about to graduate,
-        so you do not have a final degree grade yet.
+        In Italy, report your weighted exam average in /30, excluding the final thesis mark.
+        Elsewhere, report your official overall (C)GPA or average;
+        use the final degree grade only if no overall average is available.
+        If you are still studying, report your average so far.
+        Identify the measure and source in 'Other details'; do not convert it.
 
         Despite weighted exam averages and final degree grades being numbers, 
         they may be scaled differently across countries and institutions.
         So we need you to indicate: 
         the minimum, the passing threshold, and the maximum values of the scale 
-        used for weighted exam averages and final degree grades.
+        used for the one result you report, whether it is an overall average or a final degree grade.
+        These values describe that result's scale, independently of the exam grading defaults.
         
 
         For instance, in the Italian system:
@@ -293,11 +297,12 @@ instructions:
         In some sheets, we put formulas to simplify your reporting.
         When values are commonly similar across the same column,
         we configure each row to copy the value of that column from the row above it.
-        For instance, in the 'Degrees' sheet, the 'Hours per credit' column is carried forward across rows,
-        as well as the 'Grading system' column in the 'Exams' sheet.
+        For instance, in the 'Degrees' sheet, the 'Hours per credit' column is carried forward across rows.
+        In the 'Exams' sheet, grading settings carry forward only while the Degree ID stays the same.
+        Changing Degree ID loads the newly linked degree's grading defaults.
         Of course, you can and should overwrite these carried-forward values if they are not correct for your case.
         When you want to override a carried-forward value, simply type the correct value in the cell.
-        Pay attention because the rows below will still carry forward the value you just typed, which may not be correct for them.
+        Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
     - title: Check before submitting
       text: >-
         Fix every red Check cell you can. 
@@ -330,9 +335,10 @@ degrees:
         - "Bachelor’s degree / first-cycle qualification\n(laurea)"
         - "Master’s degree / second-cycle qualification\n(laurea magistrale)"
         - "Single-cycle qualification\n(laurea magistrale a ciclo unico)"
+        - "Doctorate / PhD / third-cycle qualification\n(dottorato di ricerca)"
       hint: >-
         Select the cycle, not the subject. See Instructions for examples. A different
-        qualification (e.g. doctorate): leave blank and explain in Other details.
+        qualification: leave blank and explain in Other details.
     institution:
       header: &institution Institution
       example: Example University
@@ -363,7 +369,7 @@ degrees:
         single-cycle usually 60 or 72. UK taught master’s often 12; US bachelor’s often 48.
     actual_duration:
       header: Actual duration (months)
-      hint: Completed only; elapsed days / 30.4375.
+      hint: Calculated for graduated degrees only; elapsed days / 30.4375.
     degree_type:
       header: &degree_type Degree type
       hint: >-
@@ -389,7 +395,9 @@ degrees:
       hint: >-
         Italy: weighted exam average in /30, excluding the final thesis mark. Elsewhere:
         official overall (C)GPA / average; final degree grade only if no average is available.
-        Identify the measure and source in Other details; do not convert it.
+        If still studying, report your average so far. Describe this one result's scale in the
+        overall grade scale columns. Identify the measure and source in Other details;
+        do not convert it.
     overall_scale_minimum:
       header: Overall grade scale minimum
       example: 0
@@ -482,8 +490,9 @@ exams:
       header: Grading system
       options: *grading_systems
       hint: >-
-        Copied from the linked degree; change it if this exam differs. Numeric needs
-        minimum, pass and maximum; otherwise leave them blank.
+        Carried forward from the previous exam for the same degree. Changing Degree ID loads
+        the linked degree's default. Change it if this exam differs. Numeric needs minimum,
+        pass and maximum; otherwise leave them blank.
     grade:
       header: Grade
       example: 28
@@ -546,7 +555,7 @@ work_experience:
     position:
       header: Position
       example: Junior data analyst
-      hint: Short role title.
+      hint: Enter a short title for your role.
     employer:
       header: Employer
       example: Example Ltd
@@ -744,7 +753,7 @@ training:
         - Language course
         - *other
       example: Summer school
-      hint: Select closest category.
+      hint: Select the closest category for your activity.
     institution:
       header: *institution
       example: Example Institute
@@ -799,7 +808,7 @@ other_activities:
     organisation:
       header: Organisation / context
       example: Independent
-      hint: Organisation or Independent.
+      hint: Enter the organisation name, or Independent if you worked independently.
     country: *country_column
     start_date: *start_date_column
     end_date: *end_date_column

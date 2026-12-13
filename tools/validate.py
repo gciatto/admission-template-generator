@@ -177,7 +177,7 @@ def validate(template, populated, data, executable=None):
             ]
             sections[sheet.title] = {"rows": len(entered), "rows_with_warnings": 0}
             if not entered:
-                notices.append(f"{sheet.title}: no records supplied; status remains Not started")
+                notices.append(f"{sheet.title}: no records supplied; status remains Incomplete")
             prefix = {
                 "Degrees": "D",
                 "Exams": "EX",

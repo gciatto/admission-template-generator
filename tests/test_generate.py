@@ -17,6 +17,7 @@ from tools.build_layout import (
     TEXT,
     Builder,
     readable,
+    text_height,
 )
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
@@ -178,6 +179,19 @@ class GeneratorTests(unittest.TestCase):
         cfg["programme"].pop("language_skills")
         self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
 
+    def test_instruction_rows_allow_explicit_breaks_and_long_headings(self):
+        self.assertEqual(text_height("one\n\ntwo", 170), 45)
+        self.assertGreater(text_height("word " * 50, 48), text_height("word " * 50, 170))
+        ws = Builder(self.config).build()["Instructions"]
+        legend = next(
+            cell for row in ws for cell in row if str(cell.value).startswith("Yellow cells")
+        )
+        self.assertTrue(legend.alignment.wrap_text)
+        self.assertGreater(ws.row_dimensions[legend.row].height, 20)
+        for row in ws:
+            if str(row[0].value).startswith("8. Help us understand"):
+                self.assertGreaterEqual(ws.row_dimensions[row[0].row].height, 13 * 16)
+
     def test_review_guidance_personal_layout_and_grade_scales(self):
         wb = Builder(self.config).build()
         instructions = wb["Instructions"]
@@ -199,18 +213,18 @@ class GeneratorTests(unittest.TestCase):
             c.value: c.fill.fgColor.rgb[-6:]
             for row in instructions
             for c in row
-            if str(c.value).endswith(
-                ("= input", "= guidance", "= example", "= formula", "= review")
+            if str(c.value).startswith(
+                ("Yellow cells", "Blue cells", "Pink cells", "Grey cells", "Red cells")
             )
         }
         self.assertEqual(len(set(legend.values())), 5)
         text = " ".join(str(c.value) for row in instructions for c in row if c.data_type != "f")
         for expected in (
-            "ID-columns",
+            "ID-field",
             "W001",
             "AB001",
-            "3.6",
-            "105/110",
+            "weighted exam average in /30",
+            "final degree mark in /110",
             "double-check",
             "passed exams",
         ):
@@ -222,6 +236,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(
             [c.value for row in wb["Lists"] for c in row if c.value in QUALIFICATIONS],
             QUALIFICATIONS,
+        )
+        self.assertIn(
+            "Doctorate / PhD / third-cycle qualification\n(dottorato di ricerca)", QUALIFICATIONS
         )
         degree_fields = {c.value for c in wb["Degrees"][9]}
         self.assertIn("Overall grade scale maximum", degree_fields)

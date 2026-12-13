@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import textwrap
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, Literal
@@ -134,6 +135,12 @@ def col(n: int) -> str:
 def cells(ref: str) -> list[tuple[int, int]]:
     c1, r1, c2, r2 = bounds(ref)
     return [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
+
+
+def text_height(text: str, width: int) -> int:
+    # shortcut: approximate font widths; rerender after font or column-width changes.
+    lines = sum(max(1, len(textwrap.wrap(line, width))) for line in text.split("\n"))
+    return lines * 13 + 6
 
 
 class Sheet:
@@ -1080,7 +1087,8 @@ class Builder:
                 font={"name": "Arial", "size": 10, "bold": True},
                 h="center",
                 v="center",
-                height=20,
+                wrap=True,
+                height=max(text_height(label, 22) for _, _, label, _ in legend),
             )
         ins.borders(f"A{top + 1}:H{top + 1}")
         steps = INSTRUCTIONS["steps"]
@@ -1090,13 +1098,15 @@ class Builder:
             ins.merge(f"C{r}:R{r}")
             ins.put(f"A{r}", [[f"{i}. {step['title']}"]])
             ins.put(f"C{r}", [[step["text"]]])
-            # ponytail: ~200 characters per line across C:R; tune if wrapping clips text.
             ins.fmt(
                 f"A{r}:R{r}",
                 font={"name": "Arial", "size": 10, "color": TEXT},
                 wrap=True,
                 v="top",
-                height=math.ceil(len(step["text"]) / 200) * 13 + 5,
+                height=max(
+                    text_height(f"{i}. {step['title']}", 48),
+                    text_height(step["text"], 170),
+                ),
             )
             ins.fmt(f"A{r}", font={"bold": True})
         ins.borders(f"A{top + 2}:R{top + 1 + len(steps)}")
