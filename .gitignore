@@ -155,3 +155,4 @@ dmypy.json
 
 # Private, user-supplied test evidence; never publish with the generator.
 /gc/
+/msg/
