@@ -546,25 +546,6 @@ class Builder:
                     f'IF(AND(COUNTIF(A{r}:{col(len(original) - 1)}{r},"{OTHER}")>0,'
                     f'{v("other_details")}=""),"{msg["specify_other"]}","")'
                 )
-            if "start_date" in m:
-                end = start + count - 1
-
-                def span(key: str) -> str:
-                    return f"${m[key]}${start}:${m[key]}${end}"
-
-                until = f'MIN(IF({v("ongoing")}="{YES}",{REFERENCE},{v("end_date")}),{REFERENCE})'
-                period_row = (
-                    f'OR({v("activity_type")}<>"{AWARD}",{v("end_date")}<>""),'
-                    if section == "other_activities"
-                    else ""
-                )
-                terms.append(
-                    f'IF(AND({period_row}ISNUMBER({v("start_date")}),{REFERENCE}<>"",'
-                    f'COUNTIFS({span("start_date")},"<="&{until},{span("end_date")},'
-                    f'">="&{v("start_date")})+COUNTIFS({span("start_date")},"<="&{until},'
-                    f'{span("end_date")},"",{span("ongoing")},"{YES}")>1),'
-                    f'"{msg["overlapping"]}","")'
-                )
             terms += [f(r, m, v) for f in extra]
             return f'=IF(B{r}="","",{"&".join(terms) if terms else chr(34) * 2})'
 

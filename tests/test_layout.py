@@ -92,7 +92,6 @@ class LayoutTests(unittest.TestCase):
             check = result["Other activities"][f"{o['Check']}{row}"].value or ""
             self.assertNotIn("Start date", check)
             self.assertNotIn("end date", check)
-            self.assertNotIn("Overlapping", check)
             self.assertIn(
                 result["Other activities"][f"{o['Duration (months)']}{row}"].value, (None, "")
             )

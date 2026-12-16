@@ -296,6 +296,24 @@ class PopulationTests(unittest.TestCase):
         self.assertEqual(report["errors"], [])
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_overlapping_work_experiences_do_not_trigger_warnings(self):
+        data = applicant()
+        work = data["sections"]["Work experience"]
+        work.extend(
+            [
+                {**work[0], "Position": "Concurrent role", "End date": None, "Ongoing?": "Yes"},
+                {**work[0], "Position": "Invalid dates", "End date": date(2024, 12, 31)},
+            ]
+        )
+        target, _ = populate(self.templates[0], data, self.output)
+        report = validate(self.templates[0], target, data, SOFFICE)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(
+            [(w["sheet"], w["row"]) for w in report["warnings"]], [("Work experience", 12)]
+        )
+        self.assertIn("End before start", report["warnings"][0]["message"])
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_validator_recalculates_both_programmes_and_reports_tampering(self):
         for template in self.templates:
             data = applicant()

@@ -35,7 +35,6 @@ workbook:
     invalid_number: "Invalid number: {header}; "
     invalid_choice: "Invalid choice: {header}; "
     specify_other: "Specify Other; "
-    overlapping: "Overlapping dates: committee review; "
 
 instructions:
   name: Instructions
@@ -158,6 +157,7 @@ instructions:
         For estimated dates, insert the 1st of the month for starts dates (e.g. YYYY-MM-01)
         and the last day of the month for end dates (e.g. YYYY-MM-31) instead of leaving them blank.
         Clarify that you are estimating a date in the 'Other details' column when present.
+        You can report activities and experiences whose dates overlap.
     - title: >-
         Help us assess your eligibility and your merit by
         reporting (and by classifying) relevant degrees of yours
@@ -700,8 +700,7 @@ experiences_abroad:
   home_country: >-
     Abroad = outside your home country, i.e. the country where you have spent most of your
     life (if tied, the one with the longest residence). Durations are calendar months
-    (days / 30.4375), not awarded points. Overlapping periods and self-classifications
-    require committee review.
+    (days / 30.4375), not awarded points. Self-classifications require committee review.
   columns:
     id: *id_column
     experience_type:
