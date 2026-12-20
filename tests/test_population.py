@@ -144,6 +144,28 @@ class PopulationTests(unittest.TestCase):
             ):
                 self.assertIn(f"Exams!{address}: {problem}", errors)
 
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_submission_preflight_accepts_excel_save_rewrites(self):
+        template = self.templates[0]
+        clean, _ = populate(template, applicant(), self.output)
+        workbook = openpyxl.load_workbook(clean)
+        # Rewrites seen after a plain save in desktop Excel.
+        for sheet in workbook:
+            for rule in sheet.data_validations.dataValidation:
+                if rule.operator == "between":
+                    rule.operator = None
+                rule.errorStyle = None
+            for row in sheet:
+                for cell in row:
+                    if cell.data_type == "f":
+                        cell.value = cell.value.replace("'Degrees'!", "Degrees!")
+                    cell.number_format = cell.number_format.replace("yyyy-mm-dd", r"yyyy\-mm\-dd")
+        workbook["Exams"]["A10"] = '="EX001"'
+        workbook.save(clean)
+        workbook.close()
+        errors = validation.preflight(template, clean, SOFFICE)["errors"]
+        self.assertEqual(errors, ["Exams!A10: protected formula changed"])
+
     def test_population_preserves_formulas_zero_dates_and_optional_language(self):
         data = applicant()
         data["sections"]["Exams"][0]["Exam type"] = "Mathematics"
