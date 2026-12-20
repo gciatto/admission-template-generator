@@ -11,7 +11,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Eastern Coast University of Foreign Studies
+    Institution: Guangdong University of Foreign Studies
     Enrolment date: 2021-01-21
     Status: Graduated
     Graduation date: 2024-10-18
@@ -20,7 +20,7 @@ sections:
     Hours per credit: 15
     Total credits in the programme: 163
     Total credits acquired by the candidate: 163
-    Overall average / final grade: 3.1
+    Overall average / final grade: 3.04
     Overall grade scale minimum: 0
     Overall grade pass threshold: 1
     Overall grade scale maximum: 4
@@ -34,7 +34,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Eastern Coast University of Foreign Studies
+    Institution: Guangdong University of Foreign Studies
     Enrolment date: 2022-01-21
     Status: Graduated
     Graduation date: 2024-10-18
@@ -43,7 +43,7 @@ sections:
     Hours per credit: 15
     Total credits in the programme: 48
     Total credits acquired by the candidate: 48
-    Overall average / final grade: 3.84
+    Overall average / final grade: 3.8
     Overall grade scale minimum: 0
     Overall grade pass threshold: 1
     Overall grade scale maximum: 4
@@ -54,44 +54,7 @@ sections:
     Other details: 'Minor programme completed alongside D001. Overall grade: GPA on a 4 scale; exams are
       scored 0–100. Hours per credit are contact hours.'
   Exams:
-  - Exam title: Coltivazione ideologica e morale e basi giuridiche
-    Degree ID: D001
-    Exam date: 2021-05-31
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Introduzione al pensiero di Mao Zedong e al sistema teorico del socialismo con caratteristiche
-      cinesi
-    Degree ID: D001
-    Exam date: 2021-05-31
-    Credits: 5
-    Grading system: Numeric (higher is better)
-    Grade: 95
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Educazione fisica
-    Degree ID: D001
-    Exam date: 2021-05-31
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 95
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Fondamenti di applicazioni informatiche
+  - Exam title: Formazione morale e fondamenti del diritto
     Degree ID: D001
     Exam date: 2021-05-31
     Credits: 3
@@ -101,359 +64,59 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Audiovisivo dell'inglese I
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Pensiero di Mao Zedong e socialismo con caratteristiche cinesi
+    Degree ID: D001
+    Exam date: 2021-05-31
+    Credits: 5
+    Grading system: Numeric (higher is better)
+    Grade: 92
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Attività sportiva
+    Degree ID: D001
+    Exam date: 2021-05-31
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 99
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Informatica applicata di base
     Degree ID: D001
     Exam date: 2021-05-31
     Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 86
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale I
-    Degree ID: D001
-    Exam date: 2021-05-31
-    Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 80
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Lingua italiana di base I
-    Degree ID: D001
-    Exam date: 2021-05-31
-    Credits: 8
-    Grading system: Numeric (higher is better)
-    Grade: 82
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Tucidide e la storia della guerra del Peloponneso
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 2
     Grading system: Numeric (higher is better)
     Grade: 91
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Storia ed etimologia delle lingue romanze
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 91
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Psicologia della personalità contemporanea
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 96
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Schema della storia cinese moderna e contemporanea
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 86
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Cinese moderno
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 79
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Educazione fisica
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 95
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Programmazione Python
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 89
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Audiovisivo dell'inglese II
+  - Exam title: Inglese audiovisivo I
     Degree ID: D001
-    Exam date: 2021-11-30
+    Exam date: 2021-05-31
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 86
+    Grade: 85
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale II
+  - Exam title: Lingua inglese I
     Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 80
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Lingua italiana di base II
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 8
-    Grading system: Numeric (higher is better)
-    Grade: 75
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Conservazione dell'italiano I
-    Degree ID: D001
-    Exam date: 2021-11-30
-    Credits: 1.5
-    Grading system: Numeric (higher is better)
-    Grade: 81
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Sport invernali (bilingue)
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 93
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Cina nel mondo
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 86
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Letteratura cinese antica
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 87
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Educazione fisica
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 96
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale III
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 80
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Lingua italiana di base III
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 8
-    Grading system: Numeric (higher is better)
-    Grade: 77
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Letteratura italiana I
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 83
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Conservazione dell'italiano II
-    Degree ID: D001
-    Exam date: 2022-05-31
-    Credits: 1.5
-    Grading system: Numeric (higher is better)
-    Grade: 76
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Principi fondamentali del Marxismo
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 98
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Educazione fisica
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 96
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale IV
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Lingua italiana di base IV
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 8
-    Grading system: Numeric (higher is better)
-    Grade: 75
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Audiovisivo italiano I
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 1.5
-    Grading system: Numeric (higher is better)
-    Grade: 82
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Letteratura italiana II
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 86
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Italia moderna
-    Degree ID: D001
-    Exam date: 2022-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 79
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale V
-    Degree ID: D001
-    Exam date: 2023-05-31
+    Exam date: 2021-05-31
     Credits: 4
     Grading system: Numeric (higher is better)
     Grade: 84
@@ -463,10 +126,202 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Audiovisivo italiano II
+  - Exam title: Italiano di base I
     Degree ID: D001
-    Exam date: 2023-05-31
+    Exam date: 2021-05-31
+    Credits: 8
+    Grading system: Numeric (higher is better)
+    Grade: 81
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Tucidide e la guerra del Peloponneso
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 95
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Etimologia e storia delle lingue romanze
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 95
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Psicologia della personalità
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 92
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Storia della Cina moderna e contemporanea
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 85
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Lingua cinese moderna
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 75
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Attività sportiva
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 91
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Programmare in Python
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 93
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Inglese audiovisivo II
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 89
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Lingua inglese II
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 76
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano di base II
+    Degree ID: D001
+    Exam date: 2021-11-30
+    Credits: 8
+    Grading system: Numeric (higher is better)
+    Grade: 77
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Conversazione in italiano I
+    Degree ID: D001
+    Exam date: 2021-11-30
     Credits: 1.5
+    Grading system: Numeric (higher is better)
+    Grade: 77
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Sport invernali
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 95
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: La Cina e il mondo
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 82
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Letteratura cinese classica
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 83
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Attività sportiva
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 97
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Lingua inglese III
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 4
     Grading system: Numeric (higher is better)
     Grade: 83
     Scale minimum: 0
@@ -475,7 +330,151 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Italiano avanzato I
+  - Exam title: Italiano di base III
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 8
+    Grading system: Numeric (higher is better)
+    Grade: 78
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Storia della letteratura italiana I
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 80
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Conversazione in italiano II
+    Degree ID: D001
+    Exam date: 2022-05-31
+    Credits: 1.5
+    Grading system: Numeric (higher is better)
+    Grade: 77
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Fondamenti del marxismo
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 99
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Attività sportiva
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 98
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Lingua inglese IV
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 91
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano di base IV
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 8
+    Grading system: Numeric (higher is better)
+    Grade: 74
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano audiovisivo I
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 1.5
+    Grading system: Numeric (higher is better)
+    Grade: 84
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Storia della letteratura italiana II
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 85
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: L'Italia contemporanea
+    Degree ID: D001
+    Exam date: 2022-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 78
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Lingua inglese V
+    Degree ID: D001
+    Exam date: 2023-05-31
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 86
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano audiovisivo II
+    Degree ID: D001
+    Exam date: 2023-05-31
+    Credits: 1.5
+    Grading system: Numeric (higher is better)
+    Grade: 80
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano superiore I
     Degree ID: D001
     Exam date: 2023-05-31
     Credits: 6
@@ -487,115 +486,79 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Teoria e pratica della traduzione I
+  - Exam title: 'Traduzione: teoria e pratica I'
     Degree ID: D001
     Exam date: 2023-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 80
+    Grade: 76
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Storia italiana I
+  - Exam title: Storia d'Italia I
     Degree ID: D001
     Exam date: 2023-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 80
+    Grade: 83
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Sintassi italiana
+  - Exam title: Sintassi dell'italiano
     Degree ID: D001
     Exam date: 2023-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 68
+    Grade: 70
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Lettura selezionata delle opere letterarie italiane
+  - Exam title: Letture scelte di opere italiane
     Degree ID: D001
     Exam date: 2023-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 82
+    Grade: 84
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Inglese generale VI
+  - Exam title: Lingua inglese VI
     Degree ID: D001
     Exam date: 2023-11-30
     Credits: 4
     Grading system: Numeric (higher is better)
-    Grade: 81
+    Grade: 80
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Italiano avanzato II
+  - Exam title: Italiano superiore II
     Degree ID: D001
     Exam date: 2023-11-30
     Credits: 6
     Grading system: Numeric (higher is better)
-    Grade: 67
+    Grade: 69
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Teoria e pratica della traduzione II
-    Degree ID: D001
-    Exam date: 2023-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 78
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Storia italiana II
-    Degree ID: D001
-    Exam date: 2023-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 66
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Storia dell'arte italiana
-    Degree ID: D001
-    Exam date: 2023-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 74
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Scrittura applicata in italiano
+  - Exam title: 'Traduzione: teoria e pratica II'
     Degree ID: D001
     Exam date: 2023-11-30
     Credits: 2
@@ -607,127 +570,46 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Italiano avanzato III
+  - Exam title: Storia d'Italia II
+    Degree ID: D001
+    Exam date: 2023-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 69
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: 'Arte italiana: storia'
+    Degree ID: D001
+    Exam date: 2023-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 76
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano scritto applicato
+    Degree ID: D001
+    Exam date: 2023-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 75
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Italiano superiore III
     Degree ID: D001
     Exam date: 2024-05-31
     Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 82
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Teoria e pratica della traduzione III
-    Degree ID: D001
-    Exam date: 2024-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 85
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Scrittura italiana I
-    Degree ID: D001
-    Exam date: 2024-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 74
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Storia italiana moderna I
-    Degree ID: D001
-    Exam date: 2024-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 92
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Situazione e politica
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Pratica di innovazione e imprenditorialità
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 2
-    Grading system: Pass/fail
-    Grade: Pass
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Tirocinio professionale e tirocinio di laurea
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 88
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Tesi (Progettazione) di laurea
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 4
-    Grading system: Numeric (higher is better)
-    Grade: 85
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Teoria e pratica della traduzione IV
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 88
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Scrittura italiana II
-    Degree ID: D001
-    Exam date: 2024-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 72
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Calcolo I
-    Degree ID: D002
-    Exam date: 2021-10-31
-    Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 80
     Scale minimum: 0
@@ -735,22 +617,34 @@ sections:
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
-    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Microeconomia I
-    Degree ID: D002
-    Exam date: 2021-10-31
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: 'Traduzione: teoria e pratica III'
+    Degree ID: D001
+    Exam date: 2024-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 94
+    Grade: 86
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Economics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Studio di gestione
-    Degree ID: D002
-    Exam date: 2021-10-31
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Composizione in italiano I
+    Degree ID: D001
+    Exam date: 2024-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 73
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Storia dell'Italia moderna I
+    Degree ID: D001
+    Exam date: 2024-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
     Grade: 91
@@ -758,119 +652,11 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Calcolo II
-    Degree ID: D002
-    Exam date: 2022-05-31
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
     Exam type: Other
-    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Microeconomia II
-    Degree ID: D002
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 96
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Economics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Marketing
-    Degree ID: D002
-    Exam date: 2022-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 89
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Gestione strategica e governance aziendale
-    Degree ID: D002
-    Exam date: 2022-05-31
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 98
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Psicologia
-    Degree ID: D002
-    Exam date: 2023-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 96
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Algebra lineare
-    Degree ID: D002
-    Exam date: 2023-05-31
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Programmazione aziendale
-    Degree ID: D002
-    Exam date: 2023-05-31
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 90
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Gestione delle risorse umane e comportamento organizzato
-    Degree ID: D002
-    Exam date: 2023-05-31
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 89
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Business & management
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Introduzione alle scienze cognitive e del cervello
-    Degree ID: D002
-    Exam date: 2023-11-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 95
-    Scale minimum: 0
-    Pass threshold: 60
-    Scale maximum: 100
-    Honours: 'No'
-    Exam type: Other
-    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Teoria della probabilità e statistica matematica
-    Degree ID: D002
-    Exam date: 2023-11-30
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Attualità e politica
+    Degree ID: D001
+    Exam date: 2024-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
     Grade: 87
@@ -879,22 +665,139 @@ sections:
     Scale maximum: 100
     Honours: 'No'
     Exam type: Other
-    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Gestione dell'imprenditorialità
-    Degree ID: D002
-    Exam date: 2023-11-30
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Laboratorio di innovazione e impresa
+    Degree ID: D001
+    Exam date: 2024-09-30
+    Credits: 2
+    Grading system: Pass/fail
+    Grade: Pass
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Tirocinio professionale e di laurea
+    Degree ID: D001
+    Exam date: 2024-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 89
+    Grade: 92
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Business & management
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Contabilità e finanza aziendale
+  - Exam title: Progetto di tesi di laurea
+    Degree ID: D001
+    Exam date: 2024-09-30
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 84
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Humanities. Date not on transcript; estimated as the end of the semester.
+  - Exam title: 'Traduzione: teoria e pratica IV'
+    Degree ID: D001
+    Exam date: 2024-09-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 91
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Composizione in italiano II
+    Degree ID: D001
+    Exam date: 2024-09-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 73
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Analisi matematica I
     Degree ID: D002
-    Exam date: 2023-11-30
+    Exam date: 2021-10-31
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 84
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Teoria microeconomica I
+    Degree ID: D002
+    Exam date: 2021-10-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 95
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Economics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Studi di management
+    Degree ID: D002
+    Exam date: 2021-10-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 93
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Analisi matematica II
+    Degree ID: D002
+    Exam date: 2022-05-31
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 88
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Teoria microeconomica II
+    Degree ID: D002
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 92
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Economics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Marketing Management
+    Degree ID: D002
+    Exam date: 2022-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 87
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Strategia e governo d'impresa
+    Degree ID: D002
+    Exam date: 2022-05-31
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 94
@@ -904,22 +807,46 @@ sections:
     Honours: 'No'
     Exam type: Business & management
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Ricerca della letteratura e scrittura tesi
+  - Exam title: Psicologia generale
     Degree ID: D002
-    Exam date: 2024-05-31
+    Exam date: 2023-05-31
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 95
+    Grade: 99
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Algebra delle matrici
+    Degree ID: D002
+    Exam date: 2023-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 92
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Pianificazione aziendale
+    Degree ID: D002
+    Exam date: 2023-05-31
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 86
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
     Exam type: Business & management
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Analisi dei dati aziendali
+  - Exam title: Risorse umane e comportamento organizzativo
     Degree ID: D002
-    Exam date: 2024-05-31
-    Credits: 4
+    Exam date: 2023-05-31
+    Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 93
     Scale minimum: 0
@@ -928,24 +855,96 @@ sections:
     Honours: 'No'
     Exam type: Business & management
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Introduzione all'intelligenza artificiale
+  - Exam title: Neuroscienze e scienze cognitive
     Degree ID: D002
-    Exam date: 2024-05-31
+    Exam date: 2023-11-30
     Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 97
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Psychology. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Probabilità e statistica
+    Degree ID: D002
+    Exam date: 2023-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 84
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Other
+    Other details: Mathematics. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Imprenditorialità
+    Degree ID: D002
+    Exam date: 2023-11-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 88
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Contabilità e finanza d'impresa
+    Degree ID: D002
+    Exam date: 2023-11-30
+    Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 92
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Metodologia della ricerca e scrittura della tesi
+    Degree ID: D002
+    Exam date: 2024-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 99
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Analisi dei dati d'impresa
+    Degree ID: D002
+    Exam date: 2024-05-31
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 94
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Fondamenti di intelligenza artificiale
+    Degree ID: D002
+    Exam date: 2024-05-31
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 96
+    Scale minimum: 0
+    Pass threshold: 60
+    Scale maximum: 100
+    Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Tesi del titolo di studio
+  - Exam title: Tesi di laurea (minor)
     Degree ID: D002
     Exam date: 2024-08-31
     Credits: 4
     Grading system: Numeric (higher is better)
-    Grade: 82
+    Grade: 84
     Scale minimum: 0
     Pass threshold: 60
     Scale maximum: 100
@@ -997,7 +996,8 @@ provenance:
   purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
   programme: digital-transformation-management
   anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
-    moved by a fixed per-fixture offset in months and days.
+    moved by a fixed per-fixture offset in months and days; course titles reworded; grades moved within
+    their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#8 semester-end date estimates'
   - '#13 pass/fail result within a numeric degree'

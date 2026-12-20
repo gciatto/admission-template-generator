@@ -11,7 +11,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Bosphorus Bay University
+    Institution: Yaşar University
     Enrolment date: 2016-10-23
     Status: Graduated
     Graduation date: 2021-08-23
@@ -20,28 +20,28 @@ sections:
     Hours per credit: 20
     Total credits in the programme: 240
     Total credits acquired by the candidate: 240
-    Overall average / final grade: 3.11
+    Overall average / final grade: 3.12
     Overall grade scale minimum: 0
     Overall grade pass threshold: 2
     Overall grade scale maximum: 4
     Exam grading system: Letter grade
     Other details: 'Overall grade: cumulative GPA on a 4.00 scale. Hours per credit as stated by the applicant.'
   Exams:
-  - Exam title: Computer basics
+  - Exam title: Basic Computer Skills
     Degree ID: D001
     Credits: 6
     Grading system: Letter grade
-    Grade: B-
+    Grade: A-
     Honours: Not applicable
     Exam type: Computer science
-  - Exam title: Programming
+  - Exam title: Computer Programming
     Degree ID: D001
     Credits: 5
     Grading system: Letter grade
     Grade: A-
     Honours: Not applicable
     Exam type: Computer science
-  - Exam title: Calculus
+  - Exam title: Differential and Integral Calculus
     Degree ID: D001
     Credits: 6
     Grading system: Letter grade
@@ -49,7 +49,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Mathematics.
-  - Exam title: Internship
+  - Exam title: Curricular Internship
     Degree ID: D001
     Credits: 6
     Grading system: Pass/fail
@@ -57,12 +57,12 @@ sections:
     Honours: Not applicable
     Exam type: Business & management
     Other details: Curricular internship recorded as pass/fail.
-  - Exam title: Accounting
+  - Exam title: Introductory Accounting
     Degree ID: D001
     Exam date: 2021-08-21
     Credits: 4
     Grading system: Numeric (higher is better)
-    Grade: 81
+    Grade: 83
     Scale minimum: 0
     Pass threshold: 40
     Scale maximum: 100
@@ -117,7 +117,7 @@ sections:
   Other activities:
   - Activity title: Hiking
     Activity type: Other
-    Organisation / context: Bosphorus Bay University Camping Club
+    Organisation / context: Yaşar University Camping Club
     Country: TR — Türkiye
     Start date: 2019-06-14
     End date: 2021-07-24
@@ -135,7 +135,8 @@ provenance:
   purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
   programme: digital-transformation-management
   anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
-    moved by a fixed per-fixture offset in months and days.
+    moved by a fixed per-fixture offset in months and days; course titles reworded; grades moved within
+    their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#8 undated exams'
   - '#12 letter grades without numeric bounds'

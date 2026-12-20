@@ -11,7 +11,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Indus Institute of Business and Technology
+    Institution: Lahore University of Management Sciences
     Enrolment date: 2021-11-25
     Status: Graduated
     Graduation date: 2025-11-11
@@ -19,7 +19,7 @@ sections:
     Degree type: Computing & information engineering
     Total credits in the programme: 131
     Total credits acquired by the candidate: 132
-    Overall average / final grade: 3.23
+    Overall average / final grade: 3.22
     Overall grade scale minimum: 0
     Overall grade pass threshold: 2
     Overall grade scale maximum: 4
@@ -29,7 +29,7 @@ sections:
       programme minimum.'
     Hours per credit: Unavailable
   Exams:
-  - Exam title: INTRODUCTION TO PROGRAMMING
+  - Exam title: FOUNDATIONS OF PROGRAMMING
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
@@ -37,7 +37,7 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Failed; no credits earned. Date not on transcript.
-  - Exam title: SOCIOECONOMIC PHILOSOPHY OF ISLAM
+  - Exam title: ISLAMIC SOCIAL AND ECONOMIC THOUGHT
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -45,23 +45,23 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities. Date not on transcript.
-  - Exam title: CALCULUS - I
+  - Exam title: DIFFERENTIAL AND INTEGRAL CALCULUS - I
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: B-
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
-  - Exam title: INTRODUCTION TO COMPUTING
+  - Exam title: COMPUTING FUNDAMENTALS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B+
+    Grade: A-
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: ENGLISH GRAMMAR & COMPOSITION
+  - Exam title: ENGLISH WRITING AND GRAMMAR
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -69,7 +69,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Communication. Date not on transcript.
-  - Exam title: INTRODUCTION TO PROGRAMMING [G]
+  - Exam title: FOUNDATIONS OF PROGRAMMING [G]
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
@@ -77,215 +77,127 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Retake of EX001. Date not on transcript.
-  - Exam title: SPEECH COMMUNICATION
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Communication. Date not on transcript.
-  - Exam title: INTRODUCTION TO STATISTICS
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Date not on transcript.
-  - Exam title: OBJECT ORIENTED PROGRAMMING TECHNIQUES
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: CALCULUS - II
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: C-
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Date not on transcript.
-  - Exam title: PHYSICS
+  - Exam title: PUBLIC SPEAKING
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B+
     Honours: Not applicable
-    Exam type: Physics
-    Other details: Date not on transcript.
-  - Exam title: DISCRETE MATHEMATICS
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Date not on transcript.
-  - Exam title: STATISTICAL INFERENCE
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Date not on transcript.
-  - Exam title: LINEAR ALGEBRA
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Date not on transcript.
-  - Exam title: DATA STRUCTURES
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: B-
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: DIGITAL LOGIC DESIGN
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: NUMERICAL ANALYSIS
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: W
-    Honours: Not applicable
-    Exam type: Mathematics
-    Other details: Withdrawn; no credits earned. Date not on transcript.
-  - Exam title: INTRODUCTION TO ARTIFICIAL INTELLIGENCE
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: C+
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: COMPUTER COMMUNICATIONS AND NETWORKING
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: C+
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: PAKISTAN HISTORY
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
     Exam type: Other
-    Other details: Humanities. Date not on transcript.
-  - Exam title: COMPUTER ARCHITECTURE & ASSEMBLY LANGUAGE
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: THEORY OF AUTOMATA
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: W
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Withdrawn; no credits earned. Date not on transcript.
-  - Exam title: THEORY OF AUTOMATA
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Retake of EX022. Date not on transcript.
-  - Exam title: SOFTWARE ENGINEERING
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: NETWORK SECURITY
+    Other details: Communication. Date not on transcript.
+  - Exam title: FOUNDATIONS OF STATISTICS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: A
     Honours: Not applicable
-    Exam type: Computer science
+    Exam type: Mathematics
     Other details: Date not on transcript.
-  - Exam title: BUSINESS COMMUNICATION
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Communication. Date not on transcript.
-  - Exam title: DATABASE SYSTEMS
+  - Exam title: OBJECT-ORIENTED PROGRAMMING METHODS
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
-    Grade: B-
+    Grade: B+
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: OPERATING SYSTEMS
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A-
-    Honours: Not applicable
-    Exam type: Computer science
-    Other details: Date not on transcript.
-  - Exam title: PRINCIPLES OF ACCOUNTING
+  - Exam title: DIFFERENTIAL AND INTEGRAL CALCULUS - II
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: C-
     Honours: Not applicable
-    Exam type: Other
-    Other details: Accounting. Date not on transcript.
-  - Exam title: PARALLEL AND DISTRIBUTED COMPUTING
+    Exam type: Mathematics
+    Other details: Date not on transcript.
+  - Exam title: GENERAL PHYSICS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Physics
+    Other details: Date not on transcript.
+  - Exam title: DISCRETE STRUCTURES
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A-
+    Honours: Not applicable
+    Exam type: Mathematics
+    Other details: Date not on transcript.
+  - Exam title: INFERENTIAL STATISTICS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A-
+    Honours: Not applicable
+    Exam type: Mathematics
+    Other details: Date not on transcript.
+  - Exam title: MATRIX ALGEBRA
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Mathematics
+    Other details: Date not on transcript.
+  - Exam title: DATA STRUCTURES AND ABSTRACTIONS
     Degree ID: D001
     Credits: 4
+    Grading system: Letter grade
+    Grade: C+
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: DIGITAL CIRCUIT DESIGN
+    Degree ID: D001
+    Credits: 4
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: NUMERICAL METHODS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: W
+    Honours: Not applicable
+    Exam type: Mathematics
+    Other details: Withdrawn; no credits earned. Date not on transcript.
+  - Exam title: FOUNDATIONS OF INTELLIGENT SYSTEMS
+    Degree ID: D001
+    Credits: 3
     Grading system: Letter grade
     Grade: B-
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: COMPUTER SECURITY
+  - Exam title: DATA COMMUNICATIONS AND NETWORKING
     Degree ID: D001
-    Credits: 3
+    Credits: 4
     Grading system: Letter grade
-    Grade: A-
+    Grade: C-
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: INTRODUCTION TO CRYPTOGRAPHY
+  - Exam title: HISTORY OF PAKISTAN
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: A-
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Humanities. Date not on transcript.
+  - Exam title: COMPUTER ORGANIZATION & ASSEMBLY LANGUAGE
+    Degree ID: D001
+    Credits: 4
+    Grading system: Letter grade
+    Grade: B+
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: DESIGN & ANALYSIS OF ALGORITHMS
+  - Exam title: AUTOMATA THEORY
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -293,7 +205,15 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Withdrawn; no credits earned. Date not on transcript.
-  - Exam title: DESIGN PATTERNS
+  - Exam title: AUTOMATA THEORY
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Retake of EX022. Date not on transcript.
+  - Exam title: SOFTWARE DEVELOPMENT METHODS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -301,7 +221,7 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: ESSENTIALS OF INFORMATION SECURITY
+  - Exam title: SECURING NETWORKS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -309,7 +229,87 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: DESIGN & ANALYSIS OF ALGORITHMS
+  - Exam title: PROFESSIONAL COMMUNICATION
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Communication. Date not on transcript.
+  - Exam title: DATA MANAGEMENT SYSTEMS
+    Degree ID: D001
+    Credits: 4
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: OPERATING SYSTEMS CONCEPTS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A-
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: ELEMENTS OF ACCOUNTING
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: C+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Accounting. Date not on transcript.
+  - Exam title: PARALLEL AND DISTRIBUTED SYSTEMS
+    Degree ID: D001
+    Credits: 4
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: CYBERSECURITY
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A-
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: FOUNDATIONS OF CRYPTOLOGY
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: ALGORITHM DESIGN AND ANALYSIS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: W
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Withdrawn; no credits earned. Date not on transcript.
+  - Exam title: SOFTWARE DESIGN PATTERNS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: INFORMATION SECURITY ESSENTIALS
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Computer science
+    Other details: Date not on transcript.
+  - Exam title: ALGORITHM DESIGN AND ANALYSIS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -317,47 +317,47 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Retake of EX033. Date not on transcript.
-  - Exam title: HUMAN COMPUTER INTERACTION
+  - Exam title: INTERACTION DESIGN
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B+
+    Grade: A-
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: NUMERICAL ANALYSIS
+  - Exam title: NUMERICAL METHODS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: C+
+    Grade: C-
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Retake of EX017. Date not on transcript.
-  - Exam title: INTRODUCTION TO ASTRONOMY
+  - Exam title: FOUNDATIONS OF ASTRONOMY
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B+
+    Grade: A-
     Honours: Not applicable
     Exam type: Other
     Other details: Natural sciences. Date not on transcript.
-  - Exam title: INFORMATION SECURITY AND ETHICS
+  - Exam title: ETHICS AND INFORMATION SECURITY
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B+
+    Grade: A-
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: PERSIAN LEVEL-1
+  - Exam title: PERSIAN I
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
-    Grade: B
+    Grade: B-
     Honours: Not applicable
     Exam type: Other
     Other details: Language course. Date not on transcript.
-  - Exam title: COMPUTER SCIENCE PROJECT II
+  - Exam title: CAPSTONE PROJECT II
     Degree ID: D001
     Credits: 6
     Grading system: Letter grade
@@ -365,15 +365,15 @@ sections:
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: SOFTWARE ARCHITECTURE & DESIGN
+  - Exam title: SOFTWARE DESIGN AND ARCHITECTURE
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B+
+    Grade: B
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
-  - Exam title: INTERNET OF THINGS (IOT)
+  - Exam title: IOT SYSTEMS
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -394,7 +394,7 @@ sections:
     Role / why relevant: This role was majorly relevant to Computer Security and Networking combined with
       Consultation.
   - Position: Teaching/Research Assistant
-    Employer: Indus Institute of Business and Technology
+    Employer: Lahore University of Management Sciences
     Country: PK — Pakistan
     City: Lahore
     Start date: 2024-11-05
@@ -444,7 +444,8 @@ provenance:
   purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
   programme: computer-science-engineering-ies
   anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
-    moved by a fixed per-fixture offset in months and days.
+    moved by a fixed per-fixture offset in months and days; course titles reworded; grades moved within
+    their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#19 earned credits above the programme total'
   - '#26 Unavailable hours per credit'

@@ -11,7 +11,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Pacific Archipelago University
+    Institution: University of San Carlos
     Enrolment date: 2014-08-02
     Status: Graduated
     Graduation date: 2018-07-12
@@ -20,7 +20,7 @@ sections:
     Hours per credit: Unavailable
     Total credits in the programme: 140
     Total credits acquired by the candidate: 140
-    Overall average / final grade: 3.49
+    Overall average / final grade: 3.51
     Overall grade scale minimum: 0
     Overall grade pass threshold: 1
     Overall grade scale maximum: 4
@@ -29,7 +29,7 @@ sections:
       per week for a semester; total hours per unit are not published. Letter grades A, B+, B, C+, C,
       D, F; exam dates are not on the transcript.'
   Exams:
-  - Exam title: Communication in English I
+  - Exam title: English Communication I
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -37,15 +37,15 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Language course.
-  - Exam title: Introduction to Fiction
+  - Exam title: Reading Fiction
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: B+
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Sining ng Pakikipagtalastasan sa Filipino I
+  - Exam title: Masining na Pakikipagtalastasan sa Filipino I
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -53,15 +53,15 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Language course.
-  - Exam title: Introduction to Environmental Sciences, Lecture
+  - Exam title: Foundations of Environmental Sciences, Lectures
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: B+
     Honours: Not applicable
     Exam type: Other
     Other details: Natural sciences.
-  - Exam title: Introduction to Environmental Sciences, Laboratory
+  - Exam title: Foundations of Environmental Sciences, Lab
     Degree ID: D001
     Credits: 1
     Grading system: Letter grade
@@ -69,7 +69,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Natural sciences.
-  - Exam title: Principles of Modern Mathematics I
+  - Exam title: Elements of Modern Mathematics I
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -77,23 +77,23 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Mathematics.
-  - Exam title: Principles of Modern Mathematics II
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Mathematics.
-  - Exam title: Communication in English II
+  - Exam title: Elements of Modern Mathematics II
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B+
     Honours: Not applicable
     Exam type: Other
+    Other details: Mathematics.
+  - Exam title: English Communication II
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Other
     Other details: Language course.
-  - Exam title: Introduction to Poetry and Drama
+  - Exam title: Foundations of Poetry and Drama
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -101,54 +101,54 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Sining ng Pakikipagtalastasan sa Filipino II
+  - Exam title: Masining na Pakikipagtalastasan sa Filipino II
     Degree ID: D001
     Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Language course.
-  - Exam title: General Chemistry, Lecture
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B+
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Natural sciences.
-  - Exam title: General Chemistry, Laboratory
-    Degree ID: D001
-    Credits: 1
-    Grading system: Letter grade
-    Grade: A
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Natural sciences.
-  - Exam title: Mathematical Analysis I
-    Degree ID: D001
-    Credits: 6
     Grading system: Letter grade
     Grade: C+
     Honours: Not applicable
     Exam type: Other
-    Other details: Mathematics.
-  - Exam title: Information Technology Application Programming
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Computer science
-  - Exam title: Basic French Language and Culture
+    Other details: Language course.
+  - Exam title: Basic Chemistry, Lectures
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B+
     Honours: Not applicable
     Exam type: Other
+    Other details: Natural sciences.
+  - Exam title: Basic Chemistry, Lab
+    Degree ID: D001
+    Credits: 1
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Natural sciences.
+  - Exam title: Calculus and Analysis I
+    Degree ID: D001
+    Credits: 6
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Mathematics.
+  - Exam title: IT Application Programming
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: C+
+    Honours: Not applicable
+    Exam type: Computer science
+  - Exam title: French Language and Culture I
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Other
     Other details: Language course.
-  - Exam title: Science and Society
+  - Exam title: Science, Technology and Society
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -156,11 +156,11 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Mathematical Analysis II
+  - Exam title: Calculus and Analysis II
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: C+
     Honours: Not applicable
     Exam type: Other
     Other details: Mathematics.
@@ -171,7 +171,7 @@ sections:
     Grade: B+
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: An Introduction to Doing a Catholic Theology
+  - Exam title: 'Doing Catholic Theology: An Introduction'
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -179,52 +179,52 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Basic Economics, Agrarian Reform and Taxation
+  - Exam title: Economics, Land Reform and Taxation
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Economics
+  - Exam title: Philosophy of the Person I
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Humanities.
+  - Exam title: Introductory Psychology
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Social sciences.
+  - Exam title: Foundations of Sociology and Anthropology
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Social sciences.
+  - Exam title: Management Accounting
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: C+
     Honours: Not applicable
-    Exam type: Economics
-  - Exam title: Philosophy of the Human Person I
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Humanities.
-  - Exam title: General Psychology
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B+
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Social sciences.
-  - Exam title: Introduction to Sociology and Anthropology
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Social sciences.
-  - Exam title: Managerial Accounting
+    Exam type: Business & management
+  - Exam title: Elements of Marketing
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: Principles of Marketing
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B+
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Elementary Probability Theory
+  - Exam title: Basic Probability Theory
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -232,21 +232,21 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Mathematics.
-  - Exam title: Intermediate Macroeconomic Theory
+  - Exam title: Applied Macroeconomics
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: C+
+    Grade: B
     Honours: Not applicable
     Exam type: Economics
-  - Exam title: Financial Management
+  - Exam title: Corporate Financial Management
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: C+
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: Ecotourism
+  - Exam title: Sustainable Tourism
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
@@ -254,28 +254,28 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Business Communication
+  - Exam title: Professional Communication
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
     Grade: A
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: Marketing Research
-    Degree ID: D001
-    Credits: 4
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Brand Management
+  - Exam title: Market Research
     Degree ID: D001
     Credits: 4
     Grading system: Letter grade
     Grade: B+
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: Panitikang ng Pilipinas
+  - Exam title: Branding
+    Degree ID: D001
+    Credits: 4
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Business & management
+  - Exam title: Panitikang Pilipino
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -283,7 +283,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Western History
+  - Exam title: History of the West
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -291,37 +291,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Philosophy of the Human Person II
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Humanities.
-  - Exam title: Business Research and Statistical Modeling
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B+
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Intermediate Operations Research
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Marriage, Family Life and Human Sexuality in a Catholic Perspective
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Other
-    Other details: Humanities.
-  - Exam title: Rizal and the Emergence of the Philippine Nation
+  - Exam title: Philosophy of the Person II
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -329,37 +299,67 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Foundations of Moral Value
+  - Exam title: Business Research and Statistical Models
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Business & management
+  - Exam title: Applied Operational Research
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: A
     Honours: Not applicable
-    Exam type: Other
-    Other details: Humanities.
-  - Exam title: Politics and Governance
+    Exam type: Business & management
+  - Exam title: Marriage and Family in Catholic Perspective
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: C+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Humanities.
+  - Exam title: Rizal and the Rise of the Filipino Nation
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Humanities.
+  - Exam title: 'Moral Values: Foundations'
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Humanities.
+  - Exam title: Governance and Politics
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
     Honours: Not applicable
     Exam type: Other
     Other details: Social sciences.
-  - Exam title: Organizational Behavior
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: B
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Advanced Operations Research
+  - Exam title: Organisational Behaviour
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B+
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: 'The Catholic Commitment of Today''s Filipino: A Synthesis'
+  - Exam title: Further Operational Research
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B
+    Honours: Not applicable
+    Exam type: Business & management
+  - Exam title: Catholic Commitment of the Contemporary Filipino
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -367,14 +367,14 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Language course.
-  - Exam title: Development Economics
+  - Exam title: Economics of Development
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
-    Grade: B
+    Grade: C+
     Honours: Not applicable
     Exam type: Economics
-  - Exam title: Philippine History
+  - Exam title: History of the Philippines
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -382,7 +382,7 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Philosophy of Religion
+  - Exam title: Religion and Philosophy
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -390,28 +390,28 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities.
-  - Exam title: Strategic Management
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: C+
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Intermediate Production Operations Management
-    Degree ID: D001
-    Credits: 3
-    Grading system: Letter grade
-    Grade: A
-    Honours: Not applicable
-    Exam type: Business & management
-  - Exam title: Operations Research Modelling Application
+  - Exam title: Strategy
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
     Grade: B
     Honours: Not applicable
     Exam type: Business & management
-  - Exam title: A Theology of the Catholic Social Vision
+  - Exam title: Applied Production and Operations Management
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Business & management
+  - Exam title: Applied Operational Research Modelling
+    Degree ID: D001
+    Credits: 3
+    Grading system: Letter grade
+    Grade: B+
+    Honours: Not applicable
+    Exam type: Business & management
+  - Exam title: Catholic Social Teaching
     Degree ID: D001
     Credits: 3
     Grading system: Letter grade
@@ -460,14 +460,14 @@ sections:
     Listening self-assessment: C1
     Evidence route: English-taught qualification
     Certificate type: Other
-    Issuer: Pacific Archipelago University
+    Issuer: University of San Carlos
     Certificate date: 2018-07-12
     Other details: Certificate of English as Medium of Instruction
   Experiences abroad:
   - Experience type: Study exchange
-    Host organisation: Chao Phraya International College
+    Host organisation: Thammasat University
     Host country: TH — Thailand
-    Host city: Chiang Mai
+    Host city: Pathum Thani
     Participation: In person
     Start date: 2016-10-18
     End date: 2017-02-17
@@ -502,7 +502,8 @@ provenance:
   purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
   programme: digital-transformation-management
   anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
-    moved by a fixed per-fixture offset in months and days.
+    moved by a fixed per-fixture offset in months and days; course titles reworded; grades moved within
+    their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#26 Unavailable hours per credit'
   - '#8 undated exams'

@@ -11,7 +11,7 @@ sections:
     Qualification level: 'Bachelor’s degree / first-cycle qualification
 
       (laurea)'
-    Institution: Zagros Institute of Technology
+    Institution: Islamic Azad University, Mashhad Branch
     Enrolment date: 2013-12-10
     Status: Graduated
     Graduation date: 2019-08-22
@@ -20,7 +20,7 @@ sections:
     Hours per credit: 30
     Total credits in the programme: 144
     Total credits acquired by the candidate: 144
-    Overall average / final grade: 14.21
+    Overall average / final grade: 14.17
     Overall grade scale minimum: 0
     Overall grade pass threshold: 10
     Overall grade scale maximum: 20
@@ -34,7 +34,7 @@ sections:
     Qualification level: 'Master’s degree / second-cycle qualification
 
       (laurea magistrale)'
-    Institution: Caspian State University
+    Institution: University of Mazandaran
     Enrolment date: 2019-12-10
     Status: Graduated
     Graduation date: 2022-02-10
@@ -43,7 +43,7 @@ sections:
     Hours per credit: 30
     Total credits in the programme: 66
     Total credits acquired by the candidate: 66
-    Overall average / final grade: 17.5
+    Overall average / final grade: 17.83
     Overall grade scale minimum: 0
     Overall grade pass threshold: 10
     Overall grade scale maximum: 20
@@ -54,10 +54,83 @@ sections:
     Other details: 'Overall grade: cumulative average on the 0–20 scale (pass 10). Hours per credit as
       estimated by the applicant; basis not stated.'
   Exams:
-  - Exam title: Physical Education I
+  - Exam title: Physical Training I
     Degree ID: D001
     Exam date: 2014-04-30
     Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 15
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Persian Language and Literature
+    Degree ID: D001
+    Exam date: 2014-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 11
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: English
+    Degree ID: D001
+    Exam date: 2014-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 15.0
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Basics of Computing and Programming
+    Degree ID: D001
+    Exam date: 2014-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 10.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Ethics in Islam (Concepts)
+    Degree ID: D001
+    Exam date: 2014-09-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: General education (humanities). Date not on transcript; estimated as the end of the
+      semester.
+  - Exam title: Management Fundamentals
+    Degree ID: D001
+    Exam date: 2014-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 10.25
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Management. Date not on transcript; estimated as the end of the semester.
+  - Exam title: English for Technical Purposes
+    Degree ID: D001
+    Exam date: 2014-09-30
+    Credits: 2
     Grading system: Numeric (higher is better)
     Grade: 17
     Scale minimum: 0
@@ -65,34 +138,10 @@ sections:
     Scale maximum: 20
     Honours: 'No'
     Exam type: Other
-    Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Persian Language
-    Degree ID: D001
-    Exam date: 2014-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 13
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: English Language
+  - Exam title: Basics of IT
     Degree ID: D001
-    Exam date: 2014-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 15.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Fundamentals of Computer and Programming
-    Degree ID: D001
-    Exam date: 2014-04-30
+    Exam date: 2014-09-30
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 10.5
@@ -102,9 +151,21 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Islamic Ethics (Fundamentals and Concepts)
+  - Exam title: General Physics I
     Degree ID: D001
-    Exam date: 2014-09-30
+    Exam date: 2015-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 10
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Physics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Islamic Doctrine I (Genesis and Resurrection)
+    Degree ID: D001
+    Exam date: 2015-04-30
     Credits: 2
     Grading system: Numeric (higher is better)
     Grade: 16
@@ -115,68 +176,19 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Principles and Fundamentals of Management
-    Degree ID: D001
-    Exam date: 2014-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 10.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Management. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Technical English Language
-    Degree ID: D001
-    Exam date: 2014-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 18
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Language course. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Fundamentals of Information Technology
-    Degree ID: D001
-    Exam date: 2014-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 10.75
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Physics I
+  - Exam title: Mathematics for Engineers I
     Degree ID: D001
     Exam date: 2015-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 10
+    Grade: 12
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
-    Exam type: Physics
+    Exam type: Mathematics
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Islamic Thought I (Genesis and Resurrection)
-    Degree ID: D001
-    Exam date: 2015-04-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 18
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: General education (humanities). Date not on transcript; estimated as the end of the
-      semester.
-  - Exam title: General Mathematics I
+  - Exam title: Discrete Structures
     Degree ID: D001
     Exam date: 2015-04-30
     Credits: 3
@@ -188,24 +200,12 @@ sections:
     Honours: 'No'
     Exam type: Mathematics
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Discrete Mathematics
-    Degree ID: D001
-    Exam date: 2015-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 11
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Mathematics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Imam Khomeini’s Will
+  - Exam title: The Political Testament of Imam Khomeini
     Degree ID: D001
     Exam date: 2015-09-30
     Credits: 1
     Grading system: Numeric (higher is better)
-    Grade: 18
+    Grade: 17
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -213,24 +213,24 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Physics I Lab.
+  - Exam title: General Physics I Laboratory
     Degree ID: D001
     Exam date: 2015-09-30
     Credits: 1
     Grading system: Numeric (higher is better)
-    Grade: 18.5
+    Grade: 18.0
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Physics
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Islamic Thought II (Prophecy and Imamate)
+  - Exam title: Islamic Doctrine II (Prophecy and Imamate)
     Degree ID: D001
     Exam date: 2015-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 11.5
+    Grade: 11.75
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -238,7 +238,7 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Advanced Programming
+  - Exam title: Further Programming
     Degree ID: D001
     Exam date: 2015-09-30
     Credits: 3
@@ -250,7 +250,7 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Sports I
+  - Exam title: Physical Activity I
     Degree ID: D001
     Exam date: 2016-04-30
     Credits: 1
@@ -262,31 +262,31 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Physical education. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Computer Lab.
+  - Exam title: Computing Lab.
     Degree ID: D001
     Exam date: 2016-04-30
     Credits: 1
     Grading system: Numeric (higher is better)
-    Grade: 18
+    Grade: 17
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Data Structure
+  - Exam title: Data Structures and Abstractions
     Degree ID: D001
     Exam date: 2016-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 12.25
+    Grade: 12.75
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Logic Circuits
+  - Exam title: Digital Logic
     Degree ID: D001
     Exam date: 2016-09-30
     Credits: 3
@@ -298,12 +298,12 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Population and Family Knowledge
+  - Exam title: Family and Population Studies
     Degree ID: D001
     Exam date: 2016-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 15.5
+    Grade: 15.0
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -311,41 +311,41 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Information Technology Projects Control and Management
+  - Exam title: IT Project Management and Control
     Degree ID: D001
     Exam date: 2016-09-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 15.75
+    Grade: 16.25
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Islamic Revolution of Iran
+  - Exam title: The Iranian Islamic Revolution
     Degree ID: D001
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 16
+    Grade: 15
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Other
     Other details: General education (humanities). Summer term; no exam date on the transcript.
-  - Exam title: Scientific and Technical Presentation Methods
+  - Exam title: Technical Presentation Skills
     Degree ID: D001
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 18
+    Grade: 17
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Other
     Other details: Research and communication skills. Summer term; no exam date on the transcript.
-  - Exam title: Physics II
+  - Exam title: General Physics II
     Degree ID: D001
     Exam date: 2017-04-30
     Credits: 3
@@ -357,12 +357,12 @@ sections:
     Honours: 'No'
     Exam type: Physics
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Introduction to Holy Quran
+  - Exam title: Foundations of Holy Quran
     Degree ID: D001
     Exam date: 2017-04-30
     Credits: 1
     Grading system: Numeric (higher is better)
-    Grade: 12
+    Grade: 13
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -370,48 +370,48 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Algorithm Design
+  - Exam title: Design of Algorithms
     Degree ID: D001
     Exam date: 2017-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 11.5
+    Grade: 11.0
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Computer Architecture
+  - Exam title: Computer Organization
     Degree ID: D001
     Exam date: 2017-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 11.5
+    Grade: 11.25
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Network Lab.
+  - Exam title: Network Laboratory
     Degree ID: D001
     Exam date: 2017-04-30
     Credits: 1
     Grading system: Numeric (higher is better)
-    Grade: 18.5
+    Grade: 19.0
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Thematic Exegesis of Nahj al-Balagha
+  - Exam title: Thematic Interpretation of Nahj al-Balagha
     Degree ID: D001
     Exam date: 2017-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 19.5
+    Grade: 19.75
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -419,19 +419,7 @@ sections:
     Exam type: Other
     Other details: General education (humanities). Date not on transcript; estimated as the end of the
       semester.
-  - Exam title: Principles of Database
-    Degree ID: D001
-    Exam date: 2017-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 10.75
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Operating System
+  - Exam title: Elements of Data Management
     Degree ID: D001
     Exam date: 2017-09-30
     Credits: 3
@@ -443,9 +431,280 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Computer Networks I
+  - Exam title: Operating Systems Concepts
     Degree ID: D001
     Exam date: 2017-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 11.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Data Networks I
+    Degree ID: D001
+    Exam date: 2017-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 11.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Graphics Programming
+    Degree ID: D001
+    Exam date: 2017-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 16.25
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Ordinary Differential Equations
+    Degree ID: D001
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 14.25
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: Summer term; no exam date on the transcript.
+  - Exam title: Operating Systems Concepts Laboratory
+    Degree ID: D001
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Summer term; no exam date on the transcript.
+  - Exam title: Data Management Laboratory
+    Degree ID: D001
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Summer term; no exam date on the transcript.
+  - Exam title: General Physics II Laboratory
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Physics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Mathematics for Engineers II
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 10
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Engineering Workshop
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 1
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Practical training. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Applied Probability and Statistics
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 13
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: IT Engineering I
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 20
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: IT Strategy
+    Degree ID: D001
+    Exam date: 2018-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 16
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Software Development Methods I
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 13.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Islamic and Iranian Cultural History
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: General education (humanities). Date not on transcript; estimated as the end of the
+      semester.
+  - Exam title: Basics of Digital Electronics
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Electronics. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Economics for Engineers
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: Management. Date not on transcript; estimated as the end of the semester.
+  - Exam title: IT Engineering II
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 20
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Multimedia Technologies
+    Degree ID: D001
+    Exam date: 2018-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 15
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Intelligent Systems
+    Degree ID: D001
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 19.0
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Summer term; no exam date on the transcript.
+  - Exam title: Early Islamic History
+    Degree ID: D001
+    Credits: 2
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Other
+    Other details: General education (humanities). Summer term; no exam date on the transcript.
+  - Exam title: IT Project
+    Degree ID: D001
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 16
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Summer term; no exam date on the transcript.
+  - Exam title: Formal Languages and Automata
+    Degree ID: D001
+    Exam date: 2019-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 17
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Software Development Methods II
+    Degree ID: D001
+    Exam date: 2019-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 12.0
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Data Networks II
+    Degree ID: D001
+    Exam date: 2019-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 12.25
@@ -455,66 +714,21 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Computer Graphics
+  - Exam title: E-Business
     Degree ID: D001
-    Exam date: 2017-09-30
-    Credits: 3
+    Exam date: 2019-04-30
+    Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 16.5
+    Grade: 15
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Differential Equations
+    Exam type: Other
+    Other details: Management. Date not on transcript; estimated as the end of the semester.
+  - Exam title: Operational Research
     Degree ID: D001
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 14.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Mathematics
-    Other details: Summer term; no exam date on the transcript.
-  - Exam title: Operating System Lab.
-    Degree ID: D001
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 17
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Summer term; no exam date on the transcript.
-  - Exam title: Database Lab.
-    Degree ID: D001
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 17
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Summer term; no exam date on the transcript.
-  - Exam title: Physics II Lab.
-    Degree ID: D001
-    Exam date: 2018-04-30
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 19
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Physics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: General Mathematics II
-    Degree ID: D001
-    Exam date: 2018-04-30
+    Exam date: 2019-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 10
@@ -524,45 +738,9 @@ sections:
     Honours: 'No'
     Exam type: Mathematics
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: General Workshop
+  - Exam title: Current Topics in IT
     Degree ID: D001
-    Exam date: 2018-04-30
-    Credits: 1
-    Grading system: Numeric (higher is better)
-    Grade: 19
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Practical training. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Applied Statistics and Probability
-    Degree ID: D001
-    Exam date: 2018-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 11
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Mathematics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Information Technology Engineering I
-    Degree ID: D001
-    Exam date: 2018-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 20
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Information Technology Strategic Management
-    Degree ID: D001
-    Exam date: 2018-04-30
+    Exam date: 2019-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 14
@@ -572,211 +750,93 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Software Engineering I
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 13.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: History of Culture and Civilization of Islam and Iran
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 17
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: General education (humanities). Date not on transcript; estimated as the end of the
-      semester.
-  - Exam title: Fundamentals of Digital Electronics
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 18
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Electronics. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Engineering Economics
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 19
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Management. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Information Technology Engineering II
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 20
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Multimedia Systems
-    Degree ID: D001
-    Exam date: 2018-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 16
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Artificial Intelligence
-    Degree ID: D001
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 19.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Summer term; no exam date on the transcript.
-  - Exam title: Analytic History of Early Islam
-    Degree ID: D001
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 17
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: General education (humanities). Summer term; no exam date on the transcript.
-  - Exam title: Information Technology Project
-    Degree ID: D001
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 15
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Summer term; no exam date on the transcript.
-  - Exam title: Theory of Languages and Automata
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 16
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Software Engineering II
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 11.75
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Computer Networks II
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 11.75
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Electronic Business
+  - Exam title: Practical Training
     Degree ID: D001
     Exam date: 2019-04-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 16
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Other
-    Other details: Management. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Operations Research
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 10
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Mathematics
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Modern Topics in Information Technology
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 15
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Training
-    Degree ID: D001
-    Exam date: 2019-04-30
-    Credits: 2
-    Grading system: Numeric (higher is better)
-    Grade: 15
+    Grade: 13
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Other
     Other details: Practical training. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Organizational Behaviour Management
+  - Exam title: Managing Organizational Behaviour
     Degree ID: D001
     Exam date: 2019-09-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 16
+    Grade: 14
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Other
     Other details: Management. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Electronic Payment Systems
+  - Exam title: Digital Payment Systems
     Degree ID: D002
     Exam date: 2020-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 17
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: E-Commerce Systems Engineering
+    Degree ID: D002
+    Exam date: 2020-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 16.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Business Analytics
+    Degree ID: D002
+    Exam date: 2020-04-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 15
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: E-Commerce Security
+    Degree ID: D002
+    Exam date: 2020-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 19.75
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Intelligent Decision Systems
+    Degree ID: D002
+    Exam date: 2020-09-30
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 10
+    Scale maximum: 20
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: Date not on transcript; estimated as the end of the semester.
+  - Exam title: Supply Chain Operations
+    Degree ID: D002
+    Exam date: 2020-09-30
     Credits: 3
     Grading system: Numeric (higher is better)
     Grade: 18
@@ -784,81 +844,21 @@ sections:
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Electronic Commerce System Engineering
-    Degree ID: D002
-    Exam date: 2020-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 16.5
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Business Intelligence
-    Degree ID: D002
-    Exam date: 2020-04-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 17
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Electronic Commerce Security
-    Degree ID: D002
-    Exam date: 2020-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 19.25
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Intelligent Decision Support Systems
-    Degree ID: D002
-    Exam date: 2020-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 19
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
-    Exam type: Computer science
-    Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Supply Chain Management (SCM)
-    Degree ID: D002
-    Exam date: 2020-09-30
-    Credits: 3
-    Grading system: Numeric (higher is better)
-    Grade: 19
-    Scale minimum: 0
-    Pass threshold: 10
-    Scale maximum: 20
-    Honours: 'No'
     Exam type: Other
     Other details: Management. Date not on transcript; estimated as the end of the semester.
-  - Exam title: Web-Based Data Storage and Retrieval
+  - Exam title: Web Data Storage and Retrieval
     Degree ID: D002
     Exam date: 2021-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 17
+    Grade: 15
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Advanced Computer Networks
+  - Exam title: Further Data Networks
     Degree ID: D002
     Exam date: 2021-04-30
     Credits: 3
@@ -870,24 +870,24 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Software Architecture
+  - Exam title: Software Architecture and Design
     Degree ID: D002
     Exam date: 2021-04-30
     Credits: 3
     Grading system: Numeric (higher is better)
-    Grade: 13
+    Grade: 15
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
-  - Exam title: Research Methodology and Seminar
+  - Exam title: Research Methods and Seminar
     Degree ID: D002
     Exam date: 2021-09-30
     Credits: 2
     Grading system: Numeric (higher is better)
-    Grade: 13
+    Grade: 11
     Scale minimum: 0
     Pass threshold: 10
     Scale maximum: 20
@@ -895,7 +895,7 @@ sections:
     Exam type: Other
     Other details: Research and communication skills. Date not on transcript; estimated as the end of
       the semester.
-  - Exam title: Special Topics I
+  - Exam title: Selected Topics I
     Degree ID: D002
     Exam date: 2021-09-30
     Credits: 3
@@ -1043,7 +1043,8 @@ provenance:
   purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
   programme: computer-science-engineering-ies
   anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
-    moved by a fixed per-fixture offset in months and days.
+    moved by a fixed per-fixture offset in months and days; course titles reworded; grades moved within
+    their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#8 undated and estimated exam dates'
   - '#18 native declaration without further evidence'
