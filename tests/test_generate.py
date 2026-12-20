@@ -10,6 +10,7 @@ import openpyxl
 import yaml
 
 from tools.build_layout import (
+    INSTRUCTIONS,
     PERSONAL_CHECK_CELL,
     PERSONAL_START,
     QUALIFICATIONS,
@@ -68,6 +69,18 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(cells["Degrees"].font.color.rgb[-6:], TEXT)
         self.assertEqual(cells["Exams"].font.color.rgb[-6:], "FFFFFF")
         self.assertEqual(readable("A16207"), "FFFFFF")
+
+    def test_section_summary_rows_fit_the_longest_combined_check(self):
+        ins = openpyxl.load_workbook(build(CONFIG, self.root))["Instructions"]
+        checks = INSTRUCTIONS["summary"]["checks"]
+        longest = "\n".join([checks["none_conflicts"], checks["warnings"], checks["formula_error"]])
+        width = sum(ins.column_dimensions[c].width for c in "OPQR")
+        rows = [c.row for c in ins["K"] if c.value in ins.parent.sheetnames]
+        self.assertGreater(len(rows), 1)
+        for r in rows:
+            self.assertGreaterEqual(
+                ins.row_dimensions[r].height, text_height(longest, int(width * 0.85)), r
+            )
 
     def test_cluster_lists_can_grow_past_the_original_layout(self):
         config = deepcopy(self.config)
