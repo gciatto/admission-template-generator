@@ -142,6 +142,41 @@ class LayoutTests(unittest.TestCase):
                 result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_summary_displays_status_actions_and_warning_actions_together(self):
+        xlsx = build(CONFIG, self.root / "input")
+        workbook = openpyxl.load_workbook(xlsx)
+        workbook["Degrees"]["B10"] = "Degree missing details"
+        workbook["Exams"]["B5"] = "Completed"
+        workbook["Exams"]["B10"] = "Exam missing details"
+        workbook["Work experience"]["B5"] = "Completed"
+        workbook["Training"]["B5"] = "Deliberately empty"
+        workbook["Training"]["B10"] = "Course missing details"
+        workbook["Other activities"]["B5"] = "Deliberately empty"
+        workbook["English proficiency"]["B5"] = "Completed"
+        workbook["English proficiency"]["B10"] = "English"
+        workbook["English proficiency"]["C10"] = "Yes"
+        workbook.save(xlsx)
+        workbook.close()
+        result = openpyxl.load_workbook(self.recalculate(xlsx) / xlsx.name, data_only=True)
+        summary = result["Instructions"]
+        rows = {cell.value: cell.row for cell in summary["K"] if cell.value}
+        cases = {
+            "Degrees": ("Mark the section", "Review red Check cells"),
+            "Exams": ("Review red Check cells",),
+            "Work experience": ("Add rows",),
+            "Training": ("conflicts", "Review red Check cells"),
+            "Other activities": ("Review evidence before submission",),
+            "English proficiency": ("Review evidence before submission",),
+        }
+        for sheet, actions in cases.items():
+            with self.subTest(sheet=sheet):
+                message = summary[f"O{rows[sheet]}"].value
+                self.assertEqual(len(message.splitlines()), len(actions))
+                for action in actions:
+                    self.assertIn(action, message)
+        result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
