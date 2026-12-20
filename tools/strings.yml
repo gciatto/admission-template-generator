@@ -321,6 +321,17 @@ instructions:
         Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
         For a one-exam override, restore the grading system and any changed bounds on the next exam
         that uses the original scale. Later exams on the same degree can then inherit the restored values.
+    - title: Correct or remove an entry
+      text: >-
+        Clear the contents of the yellow inputs you entered or overwrote. Leave the row itself,
+        grey cells and untouched yellow formulas in place. If you need a default you overwrote,
+        use the original formula from the same cell in a fresh copy of the same template.
+        To move an entry, type its values in the new row, check its ID and update any references,
+        then clear the original inputs. Before moving a degree, check every exam linked to it.
+        If an edit breaks a calculation, undo it immediately. If Undo is unavailable, reopen the last
+        good copy, or re-enter values in a clean template and check linked IDs before submitting.
+        To start a section again after widespread damage, use the same clean template and re-enter
+        the other sections in their original rows.
     - title: Check before submitting
       text: >-
         Fix every red Check cell you can.
