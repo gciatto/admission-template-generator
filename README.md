@@ -144,3 +144,15 @@ Every text the workbooks show (titles, headers, hints, examples, dropdown option
 check messages) lives in [tools/strings.yml](tools/strings.yml), one section per sheet;
 edit wording there, keeping its keys, anchors and `{placeholders}`.
 Manage dependencies with `uv add` / `uv add --dev`.
+
+## Check a submitted workbook
+
+Use the blank file from the same programme, release and format as the submission:
+
+```sh
+uv run python -m tools.validate --submission blank-template.xlsx submitted-form.xlsx
+```
+
+The check also accepts a matching pair of ODS files. It reports changed locks,
+input formats, validation, protected formulas and calculation errors, and leaves
+both files intact. Use the report to review workbook integrity during intake.

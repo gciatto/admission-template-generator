@@ -27,6 +27,7 @@ workbook:
       'Incomplete' = you have not filled the section entirely.
       'Completed' = you filled the section entirely. 
       'Deliberately empty' = you have nothing to declare here.
+      Type values in yellow cells. For corrections, avoid cutting cells, bulk pasting or changing formats.
   id_hint: Automatic ID-field; do not edit.
   check:
     header: Check

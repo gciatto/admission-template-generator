@@ -26,13 +26,14 @@ def normalized(value):
     return value.date() if isinstance(value, datetime) else value
 
 
-def recalculate(path, directory, executable=None):
+def recalculate(path, directory, executable=None, *, data_only=True):
     executable = executable or shutil.which("libreoffice") or shutil.which("soffice")
     mac = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
     if executable is None and mac.exists():
         executable = str(mac)
     require(executable is not None, "LibreOffice is required to validate recalculated results")
     directory = Path(directory).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [
             str(executable),
@@ -48,9 +49,101 @@ def recalculate(path, directory, executable=None):
         capture_output=True,
         timeout=180,
     )
-    result = directory / Path(path).name
+    result = directory / Path(path).with_suffix(".xlsx").name
     require(result.exists(), "LibreOffice did not produce a recalculated workbook")
-    return openpyxl.load_workbook(result, data_only=True)
+    return openpyxl.load_workbook(result, data_only=data_only)
+
+
+def formula_errors(workbook):
+    return [
+        f"{sheet.title}!{cell.coordinate}: formula error {cell.value}"
+        for sheet in workbook
+        for row in sheet
+        for cell in row
+        if cell.data_type == "e"
+    ]
+
+
+def validation_rules(sheet, address):
+    return {
+        (
+            rule.type,
+            rule.operator,
+            rule.formula1,
+            rule.formula2,
+            rule.allowBlank,
+            rule.showErrorMessage,
+            rule.errorStyle,
+        )
+        for rule in sheet.data_validations.dataValidation
+        if address in rule
+    }
+
+
+def preflight(template, submission, executable=None):
+    """Compare a submitted workbook with the released blank of the same format."""
+    template, submission = Path(template), Path(submission)
+    require(
+        template.suffix.lower() == submission.suffix.lower()
+        and template.suffix.lower() in (".xlsx", ".ods"),
+        "Use a matching blank template and submission, both XLSX or both ODS",
+    )
+    errors = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        if template.suffix.lower() == ".ods":
+            blank = recalculate(template, root / "blank", executable, data_only=False)
+            actual = recalculate(submission, root / "structure", executable, data_only=False)
+        else:
+            blank = openpyxl.load_workbook(template)
+            actual = openpyxl.load_workbook(submission)
+        try:
+            if actual.sheetnames != blank.sheetnames:
+                errors.append("Worksheets differ from the source template")
+            if actual.security.lockStructure != blank.security.lockStructure:
+                errors.append("Workbook structure protection changed")
+            for sheet in blank:
+                if sheet.title not in actual:
+                    continue
+                submitted = actual[sheet.title]
+                if (sheet.sheet_state, sheet.protection.sheet) != (
+                    submitted.sheet_state,
+                    submitted.protection.sheet,
+                ):
+                    errors.append(f"{sheet.title}: worksheet visibility or protection changed")
+                for row in sheet:
+                    for cell in row:
+                        address = cell.coordinate
+                        current = submitted[address]
+                        prefix = f"{sheet.title}!{address}: "
+                        if current.protection.locked != cell.protection.locked:
+                            errors.append(prefix + "lock flag changed")
+                        if (
+                            cell.has_style
+                            and current.number_format.lower() != cell.number_format.lower()
+                        ):
+                            errors.append(prefix + "format changed")
+                        if validation_rules(sheet, address) != validation_rules(submitted, address):
+                            errors.append(prefix + "validation changed")
+                        if (
+                            cell.protection.locked
+                            and cell.data_type == "f"
+                            and current.value != cell.value
+                        ):
+                            errors.append(prefix + "protected formula changed")
+                        elif current.data_type == "f" and current.value != cell.value:
+                            errors.append(prefix + "unexpected formula")
+                        if sheet.title == "Lists" and current.value != cell.value:
+                            errors.append(prefix + "dropdown source changed")
+        finally:
+            actual.close()
+            blank.close()
+        cached = recalculate(submission, root / "calculated", executable)
+        try:
+            errors.extend(formula_errors(cached))
+        finally:
+            cached.close()
+    return {"workbook": str(submission), "errors": errors}
 
 
 def validation_error(workbook, validation, value):
@@ -144,13 +237,7 @@ def validate(template, populated, data, executable=None):
     with tempfile.TemporaryDirectory() as directory:
         cached = recalculate(populated, directory, executable)
         report["recalculated"] = True
-        for sheet in cached:
-            for row in sheet:
-                for cell in row:
-                    if cell.data_type == "e":
-                        errors.append(
-                            f"{sheet.title}!{cell.coordinate}: formula error {cell.value}"
-                        )
+        errors.extend(formula_errors(cached))
         for sheet in workbook:
             for validation in sheet.data_validations.dataValidation:
                 for region in validation.sqref.ranges:
@@ -255,12 +342,25 @@ def validate(template, populated, data, executable=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data", type=Path, help="Private applicant YAML used for population")
+    parser.add_argument(
+        "data", type=Path, help="Private applicant YAML, or the blank template with --submission"
+    )
     parser.add_argument("workbooks", nargs="*", type=Path)
     parser.add_argument("--templates-dir", type=Path, default=Path("dist"))
     parser.add_argument("--report", type=Path, default=Path("dist/populated/validation.yml"))
     parser.add_argument("--libreoffice")
+    parser.add_argument(
+        "--submission",
+        action="store_true",
+        help="Check a submitted workbook against the blank template",
+    )
     args = parser.parse_args()
+    if args.submission:
+        if len(args.workbooks) != 1:
+            parser.error("--submission requires the blank template and one submitted workbook")
+        report = preflight(args.data, args.workbooks[0], args.libreoffice)
+        print(yaml.safe_dump(report, sort_keys=False), end="")
+        raise SystemExit(bool(report["errors"]))
     data = load_applicant(args.data)
     paths = args.workbooks or [
         path for path in workbook_paths("dist/populated") if path.name.startswith("example-")
