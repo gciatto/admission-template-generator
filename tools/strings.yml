@@ -307,6 +307,8 @@ instructions:
         Of course, you can and should overwrite these carried-forward values if they are not correct for your case.
         When you want to override a carried-forward value, simply type the correct value in the cell.
         Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
+        For a one-exam override, restore the grading system and any changed bounds on the next exam
+        that uses the original scale. Later exams on the same degree can then inherit the restored values.
     - title: Check before submitting
       text: >-
         Fix every red Check cell you can.
