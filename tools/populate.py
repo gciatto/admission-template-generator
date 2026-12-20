@@ -126,10 +126,6 @@ def workbook_updates(workbook, data):
                         values.pop(field)
                         notices.append(f"{name} row {r}: {field} omitted by this programme")
             require(not values.keys() - fields.keys(), f"{name} row {r}: unknown fields")
-            require(
-                values.get(list(fields)[1]) not in (None, ""),
-                f"{name} row {r}: row title is required",
-            )
             for field, c in fields.items():
                 cell = sheet.cell(r, c)
                 if cell.protection.locked:
