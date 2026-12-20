@@ -137,8 +137,10 @@ class PopulationTests(unittest.TestCase):
         for blank, submission in ((template, clean), (template_ods, convert_ods(clean, SOFFICE))):
             errors = "\n".join(validation.preflight(blank, submission, SOFFICE)["errors"])
             for address, problem in (
-                ("A10", "protected formula"), ("C10", "validation"),
-                ("D10", "format"), ("E10", "lock"),
+                ("A10", "protected formula"),
+                ("C10", "validation"),
+                ("D10", "format"),
+                ("E10", "lock"),
             ):
                 self.assertIn(f"Exams!{address}: {problem}", errors)
 

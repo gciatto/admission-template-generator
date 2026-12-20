@@ -177,6 +177,43 @@ class LayoutTests(unittest.TestCase):
         result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_summary_surfaces_formula_errors_even_without_row_warnings(self):
+        xlsx = build(CONFIG, self.root / "input")
+        workbook = openpyxl.load_workbook(xlsx)
+        exams = workbook["Exams"]
+        exams["B5"] = "Completed"
+        exams["B10"] = "Exam with broken formulas"
+        exams["O10"] = "=1/0"
+        exams["F10"] = "=1/0"
+        workbook.save(xlsx)
+        workbook.close()
+        ods_dir = self.root / "ods"
+        ods_dir.mkdir()
+        subprocess.run(
+            [
+                str(SOFFICE),
+                f"-env:UserInstallation={(self.root / 'ods-profile').as_uri()}",
+                "--headless",
+                "--convert-to",
+                "ods:calc8",
+                "--outdir",
+                ods_dir,
+                xlsx,
+            ],
+            check=True,
+            capture_output=True,
+            timeout=180,
+        )
+        ods = ods_dir / xlsx.with_suffix(".ods").name
+        ods = ods.rename(self.root / "broken.xlsx.ods")
+        output = self.recalculate(xlsx, ods)
+        for filename in (xlsx.name, "broken.xlsx.xlsx"):
+            result = openpyxl.load_workbook(output / filename, data_only=True)
+            self.assertEqual(result["Instructions"]["N10"].value, 0)
+            self.assertIn("Formula error", result["Instructions"]["O10"].value)
+            result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_partial_rows_have_ids_checks_and_summary_counts(self):
         xlsx = build(CONFIG, self.root / "input")
         workbook = openpyxl.load_workbook(xlsx)
