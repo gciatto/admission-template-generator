@@ -1071,10 +1071,16 @@ class Builder:
         for i, n in enumerate(categories):
             r = 9 + i
             ts = [t for t in self.tables if t["sheet"] == n]
-            rows = "+".join(f"COUNTIF('{n}'!A{t['start']}:A{t['end']},\"?*\")" for t in ts)
+            rows = "+".join(
+                f"SUMPRODUCT(--IFERROR('{n}'!A{t['start']}:A{t['end']}<>\"\",FALSE))" for t in ts
+            )
             warnings = "+".join(
-                f"COUNTIF('{n}'!{t['map']['check']}{t['start']}:"
-                f'{t["map"]["check"]}{t["end"]},"?*")'
+                f"SUMPRODUCT(--IFERROR('{n}'!{t['map']['check']}{t['start']}:"
+                f'{t["map"]["check"]}{t["end"]}<>"",FALSE))'
+                for t in ts
+            )
+            failures = "+".join(
+                f"SUMPRODUCT(--ISERROR('{n}'!A{t['start']}:{t['map']['check']}{t['end']}))"
                 for t in ts
             )
             status_actions = (
@@ -1082,21 +1088,26 @@ class Builder:
                 (f'AND(L{r}="{none}",M{r}>0)', checks["none_conflicts"]),
                 (f'AND(L{r}="{provided}",M{r}=0)', checks["provided_empty"]),
             )
-            warning = f'IF(N{r}>0,"{checks["warnings"]}","{checks["ok"]}")'
+            failed = f"({failures})>0"
+            action = f"OR(N{r}>0,{failed})"
+            warning = (
+                f'IF(N{r}>0,"{checks["warnings"]}"&IF({failed},CHAR(10),""),"")'
+                f'&IF({failed},"{checks["formula_error"]}","")'
+            )
             check = (
                 "="
                 + "".join(
-                    f'IF({condition},"{message}"&IF(N{r}>0,CHAR(10)&"{checks["warnings"]}",""),'
+                    f'IF({condition},"{message}"&IF({action},CHAR(10)&({warning}),""),'
                     for condition, message in status_actions
                 )
-                + warning
+                + f'IF({action},{warning},"{checks["ok"]}")'
                 + ")" * len(status_actions)
             )
             ins.put(f"K{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
         last = 8 + len(categories)
         for r in range(8, last + 1):
             ins.merge(f"O{r}:R{r}")
-        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=44)
+        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=58)
         for i, n in enumerate(categories):
             # Section names wear their sheet's tab colour.
             tab = self.sheets[n].tab

@@ -98,6 +98,7 @@ instructions:
       none_conflicts: "'Deliberately empty' conflicts with the rows you entered."
       provided_empty: Add rows or choose 'Deliberately empty'
       warnings: Review red Check cells
+      formula_error: Formula error. Undo the last change or recover from a clean copy.
       ok: Review evidence before submission
   steps_title: Instructions
   colours:

@@ -277,9 +277,9 @@ def validate(template, populated, data, executable=None):
                 if c.cell(r, fields["ID"]).value != f"{prefix}{r - start + 1:03}":
                     errors.append(f"{sheet.title} row {r}: calculated ID is incorrect")
             for r in range(start, end + 1):
-                warning = c.cell(r, fields["Check"]).value
-                if warning:
-                    warnings.append({"sheet": sheet.title, "row": r, "message": warning})
+                check = c.cell(r, fields["Check"])
+                if check.value and check.data_type != "e":
+                    warnings.append({"sheet": sheet.title, "row": r, "message": check.value})
                     sections[sheet.title]["rows_with_warnings"] += 1
                 if "Duration (months)" in fields:
                     begin = normalized(c.cell(r, fields["Start date"]).value)
