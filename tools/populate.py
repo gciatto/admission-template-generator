@@ -158,9 +158,9 @@ def workbook_updates(workbook, data):
     return updates, notices
 
 
-def populate(template, data, output_dir):
+def populate(template, data, output_dir, tag=None):
     template, output_dir = Path(template), Path(output_dir)
-    target = output_dir / f"example-{template.name}"
+    target = output_dir / f"example-{f'{tag}-' if tag else ''}{template.name}"
     require(
         output_dir.resolve() != template.parent.resolve(),
         "Use a separate output directory for filled copies",
@@ -206,20 +206,33 @@ def populate(template, data, output_dir):
     return target, notices
 
 
+def applicant_tag(path):
+    return Path(path).stem.removesuffix("-applicant")
+
+
+def applicant_templates(data, directory):
+    """A fixture naming its programme fills only that programme's template."""
+    programme = data.get("provenance", {}).get("programme")
+    return [
+        t for t in workbook_paths(directory) if not programme or t.name.startswith(f"{programme}-")
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("data", type=Path, help="Private applicant YAML")
-    parser.add_argument("templates", nargs="*", type=Path)
+    parser.add_argument("data", type=Path, nargs="+", help="Private applicant YAML files")
+    parser.add_argument("--templates-dir", type=Path, default=Path("dist"))
     parser.add_argument("--output-dir", type=Path, default=Path("dist/populated"))
     args = parser.parse_args()
-    data = load_applicant(args.data)
-    templates = args.templates or workbook_paths("dist")
-    require(bool(templates), "No XLSX templates found; run uv run poe generate first")
-    for template in templates:
-        target, notices = populate(template, data, args.output_dir)
-        print(target)
-        for notice in notices:
-            print(f"  {notice}")
+    for path in args.data:
+        data = load_applicant(path)
+        templates = applicant_templates(data, args.templates_dir)
+        require(bool(templates), "No XLSX templates found; run uv run poe generate first")
+        for template in templates:
+            target, notices = populate(template, data, args.output_dir, applicant_tag(path))
+            print(target)
+            for notice in notices:
+                print(f"  {notice}")
 
 
 if __name__ == "__main__":

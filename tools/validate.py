@@ -15,6 +15,7 @@ import yaml
 from tools.build_layout import PERSONAL_CHECK_CELL, REFERENCE_CELL
 from tools.generate import require
 from tools.populate import (
+    applicant_tag,
     list_values,
     load_applicant,
     table_fields,
@@ -351,10 +352,14 @@ def validate(template, populated, data, executable=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "data", type=Path, help="Private applicant YAML, or the blank template with --submission"
+        "paths",
+        nargs="+",
+        type=Path,
+        help="Applicant YAML files, optionally with one applicant's workbooks; "
+        "or the blank template and the submission with --submission",
     )
-    parser.add_argument("workbooks", nargs="*", type=Path)
     parser.add_argument("--templates-dir", type=Path, default=Path("dist"))
+    parser.add_argument("--populated-dir", type=Path, default=Path("dist/populated"))
     parser.add_argument("--report", type=Path, default=Path("dist/populated/validation.yml"))
     parser.add_argument("--libreoffice")
     parser.add_argument(
@@ -364,25 +369,29 @@ def main():
     )
     args = parser.parse_args()
     if args.submission:
-        if len(args.workbooks) != 1:
+        if len(args.paths) != 2:
             parser.error("--submission requires the blank template and one submitted workbook")
-        report = preflight(args.data, args.workbooks[0], args.libreoffice)
+        report = preflight(*args.paths, args.libreoffice)
         print(yaml.safe_dump(report, sort_keys=False), end="")
         raise SystemExit(bool(report["errors"]))
-    data = load_applicant(args.data)
-    paths = args.workbooks or [
-        path for path in workbook_paths("dist/populated") if path.name.startswith("example-")
-    ]
-    require(bool(paths), "No populated XLSX workbooks found")
+    fixtures = [p for p in args.paths if p.suffix.lower() in (".yml", ".yaml")]
+    workbooks = [p for p in args.paths if p not in fixtures]
+    if workbooks and len(fixtures) != 1:
+        parser.error("Give exactly one applicant YAML with explicit workbooks")
     reports = []
-    for path in paths:
-        report = validate(
-            args.templates_dir / path.name.removeprefix("example-"), path, data, args.libreoffice
-        )
-        reports.append(report)
-        print(
-            f"{path.name}: {report['status']}, {len(report['errors'])} errors, {len(report['warnings'])} warnings"
-        )
+    for fixture in fixtures:
+        data, tag = load_applicant(fixture), applicant_tag(fixture)
+        paths = workbooks or [
+            p for p in workbook_paths(args.populated_dir) if p.name.startswith(f"example-{tag}-")
+        ]
+        require(bool(paths), f"No populated XLSX workbooks found for {fixture}")
+        for path in paths:
+            name = path.name.removeprefix("example-").removeprefix(f"{tag}-")
+            report = validate(args.templates_dir / name, path, data, args.libreoffice)
+            reports.append(report)
+            print(
+                f"{path.name}: {report['status']}, {len(report['errors'])} errors, {len(report['warnings'])} warnings"
+            )
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(
         yaml.safe_dump({"workbooks": reports}, sort_keys=False, allow_unicode=True),
