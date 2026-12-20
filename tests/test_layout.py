@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 import openpyxl
+import yaml
 from test_generate import CONFIG, SOFFICE
 
 from tools.build_layout import OVERALL_GRADE, QUALIFICATIONS, REFERENCE_CELL
@@ -74,8 +75,14 @@ class LayoutTests(unittest.TestCase):
         xlsx = build(CONFIG, self.root / "input")
         workbook = openpyxl.load_workbook(xlsx)
         exams = workbook["Exams"]
-        cases = (None, datetime(2026, 2, 12), datetime(2026, 2, 28),
-                 datetime(2026, 6, 30), datetime(2026, 8, 31), "unknown")
+        cases = (
+            None,
+            datetime(2026, 2, 12),
+            datetime(2026, 2, 28),
+            datetime(2026, 6, 30),
+            datetime(2026, 8, 31),
+            "unknown",
+        )
         for row, value in enumerate(cases, 10):
             exams[f"B{row}"] = "Example exam"
             exams[f"D{row}"] = value
@@ -93,6 +100,46 @@ class LayoutTests(unittest.TestCase):
                 self.assertNotIn("Missing Exam date", warning)
                 self.assertEqual("Invalid date: Exam date" in warning, value == "unknown")
         result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_native_declaration_requires_no_levels_or_evidence(self):
+        config = yaml.safe_load(CONFIG.read_text())
+        scenarios = []
+        for mode, name in (("english", "English proficiency"), ("all", "Language skills")):
+            for assessment in (False, True):
+                config["programme"].update(
+                    language_skills=mode, language_self_assessment=assessment
+                )
+                source = self.root / "programme.yml"
+                source.write_text(yaml.safe_dump(config))
+                xlsx = build(source, self.root / f"{mode}-{assessment}")
+                xlsx = xlsx.rename(xlsx.with_name(f"{mode}-{assessment}.xlsx"))
+                workbook = openpyxl.load_workbook(xlsx)
+                sheet = workbook[name]
+                fields = headers(sheet)
+                for row in range(10, 15):
+                    sheet[f"B{row}"] = "English"
+                    sheet[f"C{row}"] = "No" if row == 14 else "Yes"
+                route = fields["Evidence route"]
+                sheet[f"{route}11"] = "Native declaration"
+                sheet[f"{route}12"] = sheet[f"{route}13"] = "Language certificate"
+                sheet[f"{fields['Issuer']}13"] = "Example institution"
+                sheet[f"{fields['Certificate date']}13"] = datetime(2026, 1, 1)
+                sheet[f"{fields['Certified CEFR']}13"] = "B2"
+                workbook.save(xlsx)
+                workbook.close()
+                scenarios.append((xlsx, name, fields["Check"]))
+        output = self.recalculate(*(path for path, _, _ in scenarios))
+        for path, name, check in scenarios:
+            with self.subTest(path=path.name):
+                result = openpyxl.load_workbook(output / path.name, data_only=True)
+                sheet = result[name]
+                for row in (10, 11, 13):
+                    self.assertFalse(sheet[f"{check}{row}"].value)
+                self.assertIn("Add certificate issuer and date", sheet[f"{check}12"].value)
+                self.assertIn("Missing Certified CEFR", sheet[f"{check}14"].value)
+                self.assertIn("Missing Evidence route", sheet[f"{check}14"].value)
+                result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
