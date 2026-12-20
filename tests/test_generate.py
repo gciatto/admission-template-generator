@@ -15,10 +15,11 @@ from tools.build_layout import (
     PERSONAL_START,
     QUALIFICATIONS,
     REFERENCE_CELL,
+    SUMMARY_HEADER,
     TEXT,
     Builder,
     readable,
-    text_height,
+    wrapped_height,
 )
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
 
@@ -60,8 +61,8 @@ class GeneratorTests(unittest.TestCase):
         cfg = deepcopy(self.config)
         cfg.setdefault("colors", {}).setdefault("tabs", {})["Degrees"] = "#FDE68A"
         wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
-        ins = wb["Instructions"]
-        cells = {c.value: c for c in ins["K"] if c.value in wb.sheetnames}
+        ins = wb["Applicant info & summary"]
+        cells = {c.value: c for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in wb.sheetnames}
         self.assertIn("Exams", cells)
         for name, cell in cells.items():
             tab = wb[name].sheet_properties.tabColor.rgb
@@ -71,16 +72,14 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(readable("A16207"), "FFFFFF")
 
     def test_section_summary_rows_fit_the_longest_combined_check(self):
-        ins = openpyxl.load_workbook(build(CONFIG, self.root))["Instructions"]
+        ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]
         checks = INSTRUCTIONS["summary"]["checks"]
         longest = "\n".join([checks["none_conflicts"], checks["warnings"], checks["formula_error"]])
-        width = sum(ins.column_dimensions[c].width for c in "OPQR")
-        rows = [c.row for c in ins["K"] if c.value in ins.parent.sheetnames]
+        width = sum(ins.column_dimensions[c].width for c in "EFGH")
+        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
         self.assertGreater(len(rows), 1)
         for r in rows:
-            self.assertGreaterEqual(
-                ins.row_dimensions[r].height, text_height(longest, int(width * 0.85)), r
-            )
+            self.assertGreaterEqual(ins.row_dimensions[r].height, wrapped_height(longest, width), r)
 
     def test_cluster_lists_can_grow_past_the_original_layout(self):
         config = deepcopy(self.config)
@@ -122,7 +121,8 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(workbook["Degrees"]["B10"].fill.fgColor.rgb[-6:], "E0F0D0")
         self.assertEqual(workbook["Degrees"]["B10"].border.left.color.rgb[-6:], "112233")
         self.assertEqual(
-            workbook["Instructions"][REFERENCE_CELL].value.date().isoformat(), "2027-05-20"
+            workbook["Applicant info & summary"][REFERENCE_CELL].value.date().isoformat(),
+            "2027-05-20",
         )
         self.assertTrue(
             any("machine learning" in str(c.value) for c in workbook["Work experience"][8])
@@ -143,11 +143,12 @@ class GeneratorTests(unittest.TestCase):
             self.assertFalse(workbook[name].tables)
             self.assertIsNone(workbook[name].auto_filter.ref)
         self.assertTrue(all(s.protection.sheet for s in workbook))
+        self.assertTrue(all(not s.protection.formatColumns for s in workbook))
         self.assertEqual(workbook["Lists"].sheet_state, "hidden")
         self.assertIn("$C11=$C10", workbook["Exams"]["K11"].value)
         self.assertFalse(workbook["Exams"]["K11"].protection.locked)
         self.assertTrue(workbook["Exams"]["F11"].protection.locked)
-        self.assertEqual(workbook["Instructions"]["B10"].number_format, "yyyy-mm-dd")
+        self.assertEqual(workbook["Applicant info & summary"]["B10"].number_format, "yyyy-mm-dd")
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
         self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
 
@@ -162,7 +163,7 @@ class GeneratorTests(unittest.TestCase):
                     wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
                     name = "English proficiency" if mode == "english" else "Language skills"
                     self.assertEqual(name in wb.sheetnames, mode != "disabled")
-                    summary = [cell.value for cell in wb["Instructions"]["K"]]
+                    summary = [cell.value for cell in wb["Applicant info & summary"]["A"]]
                     self.assertEqual(name in summary, mode != "disabled")
                     if mode != "disabled":
                         ws = wb[name]
@@ -180,7 +181,11 @@ class GeneratorTests(unittest.TestCase):
                             self.assertEqual([r[0].value for r in wb[source][area]], ["English"])
                             self.assertIn(
                                 "'English proficiency'!",
-                                " ".join(str(c.value) for row in wb["Instructions"] for c in row),
+                                " ".join(
+                                    str(c.value)
+                                    for row in wb["Applicant info & summary"]
+                                    for c in row
+                                ),
                             )
                     for legend in ("Legend - Degree types", "Legend - Exam types"):
                         self.assertIsNone(wb[legend].sheet_properties.tabColor)
@@ -192,8 +197,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
 
     def test_instruction_rows_allow_explicit_breaks_and_long_headings(self):
-        self.assertEqual(text_height("one\n\ntwo", 170), 45)
-        self.assertGreater(text_height("word " * 50, 48), text_height("word " * 50, 170))
+        self.assertEqual(wrapped_height("one\n\ntwo", 170), 48)
+        self.assertGreater(wrapped_height("word " * 50, 48), wrapped_height("word " * 50, 170))
+        self.assertGreater(wrapped_height("M" * 20, 15), wrapped_height("i" * 20, 15))
         ws = Builder(self.config).build()["Instructions"]
         legend = next(
             cell for row in ws for cell in row if str(cell.value).startswith("Yellow cells")
@@ -201,27 +207,37 @@ class GeneratorTests(unittest.TestCase):
         self.assertTrue(legend.alignment.wrap_text)
         self.assertGreater(ws.row_dimensions[legend.row].height, 20)
         self.assertLess(ws.row_dimensions[legend.row].height, 65)
-        self.assertIn(f"N{legend.row}:R{legend.row}", ws.merged_cells)
+        self.assertIsNone(ws["A5"].value)
+        self.assertEqual(ws["A6"].value, "Colour legend")
+        self.assertIn("A6:E6", ws.merged_cells)
+        self.assertEqual(legend.coordinate, "A7")
+        self.assertEqual(ws["A9"].value, "Instructions")
         for row in ws:
             if str(row[0].value).startswith("8. Help us understand"):
-                self.assertEqual(len(row[2].value.splitlines()), 5)
-                self.assertNotIn("\n ", row[2].value)
-                self.assertLess(ws.row_dimensions[row[0].row].height, 120)
+                self.assertEqual(len(row[1].value.splitlines()), 5)
+                self.assertNotIn("\n ", row[1].value)
+                self.assertLess(ws.row_dimensions[row[0].row].height, 160)
 
     def test_review_guidance_personal_layout_and_grade_scales(self):
         wb = Builder(self.config).build()
         instructions = wb["Instructions"]
-        self.assertEqual(instructions["A5"].value, "Applicant details")
-        self.assertEqual(instructions["A8"].value, "First name(s) *")
-        self.assertFalse(instructions["B10"].protection.locked)
-        self.assertEqual(instructions["B10"].number_format, "yyyy-mm-dd")
-        # Section summary sits right of the applicant details; its first row checks them.
-        self.assertEqual(instructions["K7"].value, "Section")
-        self.assertEqual(instructions["K8"].value, "Applicant details")
-        self.assertIn(
-            "Complete all required personal fields.", instructions[PERSONAL_CHECK_CELL].value
-        )
-        self.assertEqual(instructions["K9"].value, "Degrees")
+        info = wb["Applicant info & summary"]
+        self.assertEqual(wb.active, instructions)
+        for sheet in (instructions, info):
+            width = sum(c.width for c in sheet.column_dimensions.values())
+            # At the saved zoom, leave room for row labels in a 1,100 px worksheet area.
+            zoom = sheet.sheet_view.zoomScale or 100
+            self.assertLessEqual(width * 7 * zoom / 100, 1050)
+        self.assertEqual(wb.sheetnames[1], info.title)
+        self.assertEqual(info.sheet_properties.tabColor.rgb[-6:], "FFFFFF")
+        self.assertEqual(info["A5"].value, "Applicant details")
+        self.assertEqual(info["A8"].value, "First name(s) *")
+        self.assertFalse(info["B10"].protection.locked)
+        self.assertEqual(info["B10"].number_format, "yyyy-mm-dd")
+        self.assertEqual(info["A19"].value, "Section")
+        self.assertEqual(info["A20"].value, "Applicant details")
+        self.assertIn("Complete all required personal fields.", info[PERSONAL_CHECK_CELL].value)
+        self.assertEqual(info["A21"].value, "Degrees")
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
         self.assertIn("home country", wb["Experiences abroad"]["C2"].value)
         for name in ("Degrees", "Exams", "Work experience", "Other activities"):
@@ -299,7 +315,10 @@ class GeneratorTests(unittest.TestCase):
                     removed.intersection(str(c.value).removesuffix(" *") for c in ws[9])
                 )
         self.assertEqual(
-            [wb["Instructions"][f"A{r}"].value for r in range(PERSONAL_START, PERSONAL_START + 5)],
+            [
+                wb["Applicant info & summary"][f"A{r}"].value
+                for r in range(PERSONAL_START, PERSONAL_START + 5)
+            ],
             ["First name(s) *", "Surname(s) *", "Birth date *", "Birth place *", "Citizenship *"],
         )
 

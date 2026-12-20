@@ -8,9 +8,7 @@ calls it, then applies the programme's texts, deadline and colours.
 from __future__ import annotations
 
 import json
-import math
 import re
-import textwrap
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, Literal
@@ -37,6 +35,7 @@ WORKBOOK = STRINGS["workbook"]
 INSTRUCTIONS = STRINGS["instructions"]
 SECTIONS = [
     "instructions",
+    "applicant_info",
     "degrees",
     "exams",
     "work_experience",
@@ -50,7 +49,7 @@ SECTIONS = [
 ]
 NAMES = [STRINGS[k]["name"] for k in SECTIONS]
 LEGENDS = {STRINGS[k]["name"] for k in ("legend_degree_types", "legend_exam_types")}
-TABS = "334155 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
+TABS = "334155 FFFFFF 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 SIDES = ("left", "right", "top", "bottom")
@@ -66,8 +65,10 @@ DATE_RULE = {
 }
 PERSONAL_START = 8
 REFERENCE_CELL = "B14"
-PERSONAL_CHECK_CELL = "O8"
-REFERENCE = f"'{NAMES[0]}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
+APPLICANT_INFO = STRINGS["applicant_info"]["name"]
+SUMMARY_HEADER = 19
+PERSONAL_CHECK_CELL = f"E{SUMMARY_HEADER + 1}"
+REFERENCE = f"'{APPLICANT_INFO}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = STRINGS["degrees"]["columns"]["overall_grade"]["header"]
 QUALIFICATIONS = STRINGS["degrees"]["columns"]["qualification_level"]["options"]
 AWARD = STRINGS["other_activities"]["columns"]["activity_type"]["options"][3]
@@ -138,10 +139,34 @@ def cells(ref: str) -> list[tuple[int, int]]:
     return [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
 
 
-def text_height(text: str, width: int) -> int:
-    # shortcut: approximate font widths; rerender after font or column-width changes.
-    lines = sum(max(1, len(textwrap.wrap(line, width))) for line in text.split("\n"))
-    return lines * 13 + 6
+def wrapped_height(text: str, width: float, size: int = 11) -> int:
+    # shortcut: approximate Arial glyph widths in digit units; rerender if font or column widths change.
+    available = max(1, (width - 1.5) * 11 / size)
+    lines = 0
+    for paragraph in text.split("\n"):
+        line = 0.0
+        lines += 1
+        for word in paragraph.split():
+            weight = sum(
+                0.5
+                if c in "ilI.,:;!|'’"
+                else 1.45
+                if c in "MWmw@%"
+                else 1.8
+                if ord(c) >= 0x2E80
+                else 1.12
+                if c.isupper()
+                else 0.95
+                for c in word
+            )
+            if line and line + 0.55 + weight > available:
+                lines += 1
+                line = 0
+            line += (0.55 if line else 0) + weight
+            while line > available:
+                lines += 1
+                line -= available
+    return min(409, lines * (size + 3) + 6)
 
 
 class Sheet:
@@ -359,9 +384,7 @@ class Builder:
         sheet = self.names[section]
         s = self.sheets[sheet]
         end, last, header = start + count - 1, col(len(cols) - 1), start - 1
-        s.fmt(
-            f"A{header}:{last}{end}", font={"name": "Arial", "size": 11, "color": TEXT}, height=27
-        )
+        s.fmt(f"A{header}:{last}{end}", font={"name": "Arial", "size": 11, "color": TEXT})
         s.fmt(f"A{start}:{last}{end}", fill=INPUT, v="center", wrap=True)
         s.put(
             f"A{header}",
@@ -385,7 +408,7 @@ class Builder:
             wrap=True,
             h="center",
             v="center",
-            height=58,
+            height=28,
         )
         s.tables.append((name, f"A{header}:{last}{end}", "TableStyleLight1"))
         sample, hints = start - 3, start - 2
@@ -396,7 +419,7 @@ class Builder:
             fill=EXAMPLE,
             font={"name": "Arial", "size": 10, "italic": True, "color": "334155"},
             wrap=True,
-            height=52 if section == "degrees" else 28,
+            height=22,
         )
         s.put(f"A{hints}", [[x.get("hint") or "" for x in cols]])
         s.fmt(
@@ -404,28 +427,42 @@ class Builder:
             fill=GUIDE,
             font={"name": "Arial", "size": 10, "color": "334155"},
             wrap=True,
-            height=44,
+            height=22,
         )
         m = {x["key"]: col(i) for i, x in enumerate(cols)}
         inputs = {x["key"]: m[x["key"]] for x in cols if x["type"] != "formula"}
         for i, x in enumerate(cols):
             c, key = col(i), x["key"]
             rng = f"{c}{start}:{c}{end}"
-            s.widths[c] = (
-                40
-                if key == "relevance"
-                else 32
-                if key in ("degree_type", "exam_type")
-                else 10
-                if key == "id"
-                else 38
-                if key == "check"
-                else 14
-                if x["type"] == "date"
-                else 17
-                if x["type"] == "decimal"
-                else 22
-            )
+            # Widths calibrated against the populated GC and pilot examples.
+            s.widths[c] = {
+                "id": 10,
+                "degree_id": 15,
+                "degree_title": 31,
+                "exam_title": 28,
+                "qualification_level": 30,
+                "institution": 26,
+                "host_organisation": 30,
+                "degree_type": 27,
+                "exam_type": 21,
+                "status": 15,
+                "ongoing": 12,
+                "country": 17,
+                "host_country": 17,
+                "city": 15,
+                "host_city": 15,
+                "relevance": 51,
+                "other_details": 46,
+                "check": 40,
+                "overall_grade": 27,
+                "grade": 17,
+                "grading_system": 22,
+                "exam_grading_system": 23,
+                "honours": 14,
+                "hours_per_credit": 17,
+                "total_credits": 19,
+                "credits_acquired": 20,
+            }.get(key, {"date": 15, "decimal": 13, "scale": 14}.get(x["type"], 20))
             if x["type"] == "formula":
                 s.fmt(rng, fill=FORMULA)
                 if key == "check":
@@ -497,15 +534,14 @@ class Builder:
         self.tables.append(meta)
         for i, x in enumerate(cols):
             c = col(i)
-            if x["key"] in ("overall_grade", "qualification_level"):
-                s.widths[c] = 38
-            elif x["key"] in ("total_credits", "credits_acquired", "grading_system"):
-                s.widths[c] = 30
-            # Word wrapping wastes space: assume fewer characters per line than the width.
-            hint_lines = math.ceil(len(x.get("hint", "")) / max(1, s.widths[c] * 0.85))
-            s.heights[start - 2] = max(s.heights[start - 2], hint_lines * 12 + 6)
+            for row, size in ((sample, 10), (hints, 10), (header, 11)):
+                value = s.values.get((row, i + 1), "")
+                if value:
+                    s.heights[row] = max(
+                        s.heights[row], wrapped_height(str(value), s.widths[c], size)
+                    )
         status_width = sum(s.widths[col(i)] for i in range(2, 8))
-        s.heights[5] = text_height(WORKBOOK["status"]["guide"], max(1, int(status_width * 0.85)))
+        s.heights[5] = wrapped_height(WORKBOOK["status"]["guide"], status_width)
         s.freeze = 9
         return meta
 
@@ -616,13 +652,10 @@ class Builder:
             s.put("A7", grouped)
             s.fmt(f"A6:E{6 + n}", font={"name": "Arial", "size": 11}, wrap=True, v="center")
             s.fmt("A6:E6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=30)
-            s.widths.update(A=31, B=25, C=43, D=43, E=62)
+            s.widths.update(A=25, B=17, C=33, D=33, E=49)
             for i, row in enumerate(grouped):
-                # Enough wrapped lines for the longest cell, given each column's width.
-                lines = max(
-                    math.ceil(len(v) / max(1, s.widths[col(j)] * 1.05)) for j, v in enumerate(row)
-                )
-                s.fmt(f"A{7 + i}:E{7 + i}", height=max(28, lines * 13 + 6))
+                height = max(wrapped_height(v, s.widths[col(j)]) for j, v in enumerate(row))
+                s.fmt(f"A{7 + i}:E{7 + i}", height=max(27, height))
             s.fmt(f"E7:E{6 + n}", fill=GUIDE)
             s.borders(f"A6:E{6 + n}")
             s.merge(f"A{9 + n}:E{10 + n}")
@@ -633,7 +666,9 @@ class Builder:
     def personal(self) -> None:
         details = INSTRUCTIONS["applicant_details"]
         head = details["headers"]
-        p = self.sheets[self.names["instructions"]]
+        p = self.sheets[APPLICANT_INFO]
+        p.widths.update(A=24, B=29, C=14, D=16, E=29, F=19, G=20, H=20)
+        heading(p, STRINGS["applicant_info"]["title"], STRINGS["applicant_info"]["note"])
         p.merge("A5:H5")
         p.put("A5", [[details["title"]]])
         p.fmt("A5:H5", font={"bold": True, "size": 14}, height=25)
@@ -650,9 +685,13 @@ class Builder:
             wrap=True,
             v="center",
         )
+        guidance_width = sum(p.widths[c] for c in "CDE")
         for r in range(7, 13):
-            # These rows also hold the section summary; keep its taller height.
-            p.heights[r] = max(p.heights.get(r, 0), 48)
+            p.heights[r] = (
+                max(31, wrapped_height(PERSONAL[r - PERSONAL_START][2], guidance_width))
+                if r >= PERSONAL_START
+                else 24
+            )
         p.fmt("A7:H7", fill=HEADER, font={"bold": True, "color": "FFFFFF"})
         p.fmt("B8:B12", fill=INPUT, numfmt="@")
         p.unlocked.append("B8:B12")
@@ -1037,27 +1076,32 @@ class Builder:
             s.put(f"{col(i)}1", [[v] for v in values])
             s.widths[col(i)] = 34
 
-    def instructions(self) -> None:
-        ins = self.sheets[self.names["instructions"]]
-        heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="R")
-        ins.widths.update(A=26, B=32, **{c: 15 for c in "CDEFGH"}, I=3, J=3)
-        ins.widths.update(K=24, L=16, M=11, N=12, **{c: 12 for c in "OPQR"})
-        body = {"name": "Arial", "size": 11}
+    def summary(self) -> None:
+        info = self.sheets[APPLICANT_INFO]
         summary = INSTRUCTIONS["summary"]
         head, applicant, checks = summary["headers"], summary["applicant_row"], summary["checks"]
         not_started, provided, none = WORKBOOK["status"]["options"]
-        # Section summary, right of the applicant details; its first row checks those details.
-        ins.merge("K5:R5")
-        ins.put("K5", [[summary["title"]]])
-        ins.fmt("K5:R5", font={"bold": True, "size": 14}, height=25)
-        ins.put("K7", [[head["section"], head["status"], head["rows"], head["warnings"]]])
-        ins.merge("O7:R7")
-        ins.put("O7", [[head["check"]]])
-        ins.fmt("K7:R7", fill=HEADER, font={"color": "FFFFFF", "bold": True}, wrap=True)
+        header = SUMMARY_HEADER
+        first = header + 1
+        info.merge(f"A{header - 2}:H{header - 2}")
+        info.put(f"A{header - 2}", [[summary["title"]]])
+        info.fmt(f"A{header - 2}:H{header - 2}", font={"bold": True, "size": 14}, height=25)
+        info.put(
+            f"A{header}",
+            [[head["section"], head["status"], head["rows"], head["warnings"], head["check"]]],
+        )
+        info.fmt(
+            f"A{header}:H{header}",
+            fill=HEADER,
+            font={"color": "FFFFFF", "bold": True},
+            wrap=True,
+            v="center",
+            height=30,
+        )
         last_personal = PERSONAL_START + len(PERSONAL) - 1
         missing = "+".join(f'IF(B{r}="",1,0)' for r in range(PERSONAL_START, last_personal + 1))
-        ins.put(
-            "K8",
+        info.put(
+            f"A{first}",
             [
                 [
                     applicant["section"],
@@ -1068,10 +1112,10 @@ class Builder:
                 ]
             ],
         )
-        ins.conditional.append(("O8:R8", 'O8<>""', False))
+        info.conditional.append((f"E{first}:H{first}", f'E{first}<>""', False))
         categories = list(dict.fromkeys(t["sheet"] for t in self.tables))
         for i, n in enumerate(categories):
-            r = 9 + i
+            r = first + 1 + i
             ts = [t for t in self.tables if t["sheet"] == n]
             rows = "+".join(
                 f"SUMPRODUCT(--IFERROR('{n}'!A{t['start']}:A{t['end']}<>\"\",FALSE))" for t in ts
@@ -1086,14 +1130,14 @@ class Builder:
                 for t in ts
             )
             status_actions = (
-                (f'L{r}="{not_started}"', checks["not_started"]),
-                (f'AND(L{r}="{none}",M{r}>0)', checks["none_conflicts"]),
-                (f'AND(L{r}="{provided}",M{r}=0)', checks["provided_empty"]),
+                (f'B{r}="{not_started}"', checks["not_started"]),
+                (f'AND(B{r}="{none}",C{r}>0)', checks["none_conflicts"]),
+                (f'AND(B{r}="{provided}",C{r}=0)', checks["provided_empty"]),
             )
             failed = f"({failures})>0"
-            action = f"OR(N{r}>0,{failed})"
+            action = f"OR(D{r}>0,{failed})"
             warning = (
-                f'IF(N{r}>0,"{checks["warnings"]}"&IF({failed},CHAR(10),""),"")'
+                f'IF(D{r}>0,"{checks["warnings"]}"&IF({failed},CHAR(10),""),"")'
                 f'&IF({failed},"{checks["formula_error"]}","")'
             )
             check = (
@@ -1105,76 +1149,93 @@ class Builder:
                 + f'IF({action},{warning},"{checks["ok"]}")'
                 + ")" * len(status_actions)
             )
-            ins.put(f"K{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
-        last = 8 + len(categories)
-        for r in range(8, last + 1):
-            ins.merge(f"O{r}:R{r}")
-        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=74)
-        for i, n in enumerate(categories):
-            # Section names wear their sheet's tab colour.
-            tab = self.sheets[n].tab
-            ins.fmt(f"K{9 + i}", fill=tab, font={"bold": True, "color": readable(tab)})
-        ins.borders(f"K7:N{last}")
-        ins.borders(f"O7:R{last}", outside=True)
-        # Instructions: one compact row per step, below both tables.
-        top = max(last, 15) + 2
-        ins.merge(f"A{top}:R{top}")
-        ins.put(f"A{top}", [[INSTRUCTIONS["steps_title"]]])
-        ins.fmt(
-            f"A{top}:R{top}",
-            fill=HEADER,
-            font={"bold": True, "size": 14, "color": "FFFFFF"},
-            height=25,
+            info.put(f"A{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
+        last = first + len(categories)
+        for r in range(header, last + 1):
+            info.merge(f"E{r}:H{r}")
+        info.fmt(
+            f"A{first}:H{last}",
+            font={"name": "Arial", "size": 11},
+            wrap=True,
+            v="center",
+            height=32,
         )
-        colours = INSTRUCTIONS["colours"]
-        legend = [
-            ("A", "B", colours["input"], INPUT),
-            ("C", "F", colours["guidance"], GUIDE),
-            ("G", "J", colours["example"], EXAMPLE),
-            ("K", "M", colours["formula"], FORMULA),
-            ("N", "R", colours["review"], ERROR_FILL),
-        ]
-        for first, end, label, fill in legend:
-            ref = f"{first}{top + 1}:{end}{top + 1}"
-            if first != end:
-                ins.merge(ref)
-            ins.put(f"{first}{top + 1}", [[label]])
-            c1, _, c2, _ = bounds(ref)
-            width = sum(ins.widths[col(c - 1)] for c in range(c1, c2 + 1))
-            height = max(ins.heights.get(top + 1, 0), text_height(label, int(width * 0.85)))
+        # Allow a status message plus both warning messages, including explicit line breaks.
+        combined_height = max(
+            wrapped_height(
+                "\n".join((checks[key], checks["warnings"], checks["formula_error"])),
+                sum(info.widths[c] for c in "EFGH"),
+            )
+            for key in ("not_started", "none_conflicts", "provided_empty")
+        )
+        for i, n in enumerate(categories, first + 1):
+            tab = self.sheets[n].tab
+            info.fmt(
+                f"A{i}",
+                fill=tab,
+                font={"bold": True, "color": readable(tab)},
+                height=combined_height,
+            )
+        info.borders(f"A{header}:H{last}")
+
+    def instructions(self) -> None:
+        ins = self.sheets[self.names["instructions"]]
+        heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="E")
+        ins.widths.update(dict.fromkeys("ABCDE", 34))
+        for row, title in ((6, INSTRUCTIONS["colours_title"]), (9, INSTRUCTIONS["steps_title"])):
+            ref = f"A{row}:E{row}"
+            ins.merge(ref)
+            ins.put(f"A{row}", [[title]])
             ins.fmt(
                 ref,
+                fill=HEADER,
+                font={"bold": True, "size": 14, "color": "FFFFFF"},
+                height=25,
+            )
+        top = 7
+        for c, (key, fill) in zip(
+            "ABCDE",
+            (
+                ("input", INPUT),
+                ("guidance", GUIDE),
+                ("example", EXAMPLE),
+                ("formula", FORMULA),
+                ("review", ERROR_FILL),
+            ),
+        ):
+            label = INSTRUCTIONS["colours"][key]
+            ins.put(f"{c}{top}", [[label]])
+            ins.fmt(
+                f"{c}{top}",
                 fill=fill,
                 font={"name": "Arial", "size": 10, "bold": True},
                 h="center",
                 v="center",
                 wrap=True,
-                height=height,
+                height=max(ins.heights.get(top, 0), wrapped_height(label, ins.widths[c], 10)),
             )
-        ins.borders(f"A{top + 1}:R{top + 1}")
+        ins.borders(f"A{top}:E{top}")
+        top = 9
+        title_width = ins.widths["A"] - 2
+        text_width = sum(ins.widths[c] for c in "BCDE")
         steps = INSTRUCTIONS["steps"]
         for i, step in enumerate(steps, 1):
-            step = {
-                key: value.replace("{topics}", ", ".join(self.config["programme"]["topics"]))
-                for key, value in step.items()
-            }
-            r = top + 1 + i
-            ins.merge(f"A{r}:B{r}")
-            ins.merge(f"C{r}:R{r}")
-            ins.put(f"A{r}", [[f"{i}. {step['title']}"]])
-            ins.put(f"C{r}", [[step["text"]]])
+            title = f"{i}. {step['title']}"
+            text = step["text"].replace("{topics}", ", ".join(self.config["programme"]["topics"]))
+            r = top + i
+            ins.merge(f"B{r}:E{r}")
+            ins.put(f"A{r}", [[title, text]])
             ins.fmt(
-                f"A{r}:R{r}",
+                f"A{r}:E{r}",
                 font={"name": "Arial", "size": 10, "color": TEXT},
                 wrap=True,
-                v="top",
+                v="center",
                 height=max(
-                    text_height(f"{i}. {step['title']}", 60),
-                    text_height(step["text"], 250),
+                    wrapped_height(title, title_width, 10), wrapped_height(text, text_width, 10)
                 ),
             )
             ins.fmt(f"A{r}", font={"bold": True})
-        ins.borders(f"A{top + 2}:R{top + 1 + len(steps)}")
+        ins.borders(f"A{top + 1}:E{top + len(steps)}")
 
     def build(self) -> openpyxl.Workbook:
         self.legends()
@@ -1183,6 +1244,7 @@ class Builder:
         self.lists_sheet()
         self.instructions()
         self.personal()
+        self.summary()
         names = [*self.lists.values(), ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A$17")]
         return self.materialise(names)
 
@@ -1292,7 +1354,7 @@ class Builder:
                 objects=True,
                 scenarios=True,
                 formatCells=True,
-                formatColumns=True,
+                formatColumns=False,
                 formatRows=False,
                 insertColumns=True,
                 insertRows=True,

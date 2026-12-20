@@ -50,7 +50,7 @@ class LayoutTests(unittest.TestCase):
         inputs = [
             ("Degrees", "W10", "Published grading guidance. " * 15),
             ("Work experience", f"{relevance}10", "Documented project contribution. " * 15),
-            ("Instructions", "B8", "Synthetic given name " * 15),
+            ("Applicant info & summary", "B8", "Synthetic given name " * 15),
         ]
         workbook["Degrees"]["B10"] = "Example degree"
         work["B10"] = "Example role"
@@ -158,8 +158,8 @@ class LayoutTests(unittest.TestCase):
         workbook.save(xlsx)
         workbook.close()
         result = openpyxl.load_workbook(self.recalculate(xlsx) / xlsx.name, data_only=True)
-        summary = result["Instructions"]
-        rows = {cell.value: cell.row for cell in summary["K"] if cell.value}
+        summary = result["Applicant info & summary"]
+        rows = {cell.value: cell.row for cell in summary["A"] if cell.value}
         cases = {
             "Degrees": ("Mark the section", "Review red Check cells"),
             "Exams": ("Review red Check cells",),
@@ -170,7 +170,7 @@ class LayoutTests(unittest.TestCase):
         }
         for sheet, actions in cases.items():
             with self.subTest(sheet=sheet):
-                message = summary[f"O{rows[sheet]}"].value
+                message = summary[f"E{rows[sheet]}"].value
                 self.assertEqual(len(message.splitlines()), len(actions))
                 for action in actions:
                     self.assertIn(action, message)
@@ -209,8 +209,8 @@ class LayoutTests(unittest.TestCase):
         output = self.recalculate(xlsx, ods)
         for filename in (xlsx.name, "broken.xlsx.xlsx"):
             result = openpyxl.load_workbook(output / filename, data_only=True)
-            self.assertEqual(result["Instructions"]["N10"].value, 0)
-            self.assertIn("Formula error", result["Instructions"]["O10"].value)
+            self.assertEqual(result["Applicant info & summary"]["D22"].value, 0)
+            self.assertIn("Formula error", result["Applicant info & summary"]["E22"].value)
             result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
@@ -240,15 +240,15 @@ class LayoutTests(unittest.TestCase):
             self.assertFalse(exams[f"A{row}"].value)
             self.assertFalse(exams[f"O{row}"].value)
         self.assertEqual(exams["A15"].value, "EX006")
-        self.assertEqual(result["Instructions"]["M10"].value, 5)
-        self.assertEqual(result["Instructions"]["N10"].value, 5)
+        self.assertEqual(result["Applicant info & summary"]["C22"].value, 5)
+        self.assertEqual(result["Applicant info & summary"]["D22"].value, 5)
         result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
-        wb["Instructions"][REFERENCE_CELL] = datetime(2025, 7, 13)
+        wb["Applicant info & summary"][REFERENCE_CELL] = datetime(2025, 7, 13)
         degrees, others = wb["Degrees"], wb["Other activities"]
         d, o = headers(degrees), headers(others)
         cases = [
@@ -527,7 +527,7 @@ class LayoutTests(unittest.TestCase):
                 ex[f"B{row}"] = "Scale override and restore"
             ex["C16"], ex["K16"], ex["K18"] = "D001", 50, 110
             self.assertFalse(ex["K19"].protection.locked)
-            wb["Instructions"][REFERENCE_CELL] = datetime(2026, 11, 20)
+            wb["Applicant info & summary"][REFERENCE_CELL] = datetime(2026, 11, 20)
             work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
             work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
             if override:

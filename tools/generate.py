@@ -8,7 +8,6 @@ import tempfile
 import zipfile
 from copy import copy
 from datetime import date
-from math import ceil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -16,7 +15,17 @@ import openpyxl
 import yaml
 from openpyxl.styles import PatternFill
 
-from tools.build_layout import LEGENDS, NAMES, REFERENCE_CELL, STRINGS, Builder, readable
+from tools.build_layout import (
+    APPLICANT_INFO,
+    LEGENDS,
+    NAMES,
+    REFERENCE_CELL,
+    STRINGS,
+    SUMMARY_HEADER,
+    Builder,
+    readable,
+    wrapped_height,
+)
 
 INSTRUCTIONS = NAMES[0]
 LANGUAGE, ENGLISH = STRINGS["language_skills"]["name"], STRINGS["language_skills"]["english_name"]
@@ -185,7 +194,7 @@ def recolor(workbook, colors):
                         rule.dxf.font = copy(rule.dxf.font)
                         change(rule.dxf.font.color)
     # Section-summary names follow their sheet's (possibly customised) tab colour.
-    for row in workbook[INSTRUCTIONS].iter_rows(min_row=9, min_col=11, max_col=11):
+    for row in workbook[APPLICANT_INFO].iter_rows(min_row=SUMMARY_HEADER + 2, min_col=1, max_col=1):
         cell = row[0]
         if cell.value in workbook.sheetnames:
             tab = workbook[cell.value].sheet_properties.tabColor.rgb[-6:]
@@ -209,8 +218,8 @@ def build(config_path, output_dir):
     instructions["A3"] = ". ".join(details + [STRINGS["instructions"]["programme_note"]])
     instructions["A3"].data_type = "s"
     if "deadline" in programme:
-        instructions[REFERENCE_CELL] = programme["deadline"]
-        instructions[REFERENCE_CELL].number_format = "yyyy-mm-dd"
+        workbook[APPLICANT_INFO][REFERENCE_CELL] = programme["deadline"]
+        workbook[APPLICANT_INFO][REFERENCE_CELL].number_format = "yyyy-mm-dd"
     topics = ", ".join(programme["topics"])
     for sheet in workbook:
         for row in sheet:
@@ -228,8 +237,8 @@ def build(config_path, output_dir):
                 if isinstance(cell.value, str):
                     width = sheet.column_dimensions[cell.column_letter].width
                     sheet.row_dimensions[8].height = max(
-                        sheet.row_dimensions[8].height or 44,
-                        ceil(len(cell.value) / (width * 1.1)) * 10 + 6,
+                        sheet.row_dimensions[8].height or 0,
+                        wrapped_height(cell.value, width, 10),
                     )
     recolor(workbook, config.get("colors", {}))
     workbook.calculation.fullCalcOnLoad = True

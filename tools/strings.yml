@@ -24,11 +24,9 @@ workbook:
     label: Status *
     options: [Incomplete, Completed, Deliberately empty]
     guide: >-
-      'Incomplete' = you have not filled the section entirely.
-      'Completed' = you filled the section entirely. 
-      'Deliberately empty' = you have nothing to declare here.
-      Type values in yellow cells. For corrections, avoid cutting cells, bulk pasting or changing formats.
-  id_hint: Automatic ID-field; do not edit.
+      Choose Completed when done or Deliberately empty if you have nothing to declare.
+      Until then, leave Incomplete. Type in yellow cells and avoid cutting, bulk pasting or changing formats.
+  id_hint: Automatic ID.
   check:
     header: Check
     missing: "Missing {header}; "
@@ -37,12 +35,17 @@ workbook:
     invalid_choice: "Invalid choice: {header}; "
     specify_other: "Specify Other; "
 
+applicant_info:
+  name: Applicant info & summary
+  title: Applicant info & summary
+  note: Enter your personal details and reference date, then review the section checks below.
+
 instructions:
   name: Instructions
   title: Applicant evidence workbook
   note: >-
     Complete this workbook and submit it together with the documents you reference.
-  programme_note: Complete your details below, then follow the instructions.
+  programme_note: Read these instructions, then open Applicant info & summary to enter your details.
   applicant_details:
     title: &applicant_details Applicant details
     headers:
@@ -77,7 +80,7 @@ instructions:
     reference_date:
       label: Reference date *
       hint: >-
-        Use you application date or the application deadline date.
+        Use your application date or the application deadline date.
         This will be useful on other sections to compute durations and checks for ongoing activities.
   summary:
     title: Section summary
@@ -101,6 +104,7 @@ instructions:
       formula_error: Formula error. Undo the last change or recover from a clean copy.
       ok: Review evidence before submission
   steps_title: Instructions
+  colours_title: Colour legend
   colours:
     input: >-
       Yellow cells are the only ones you can edit.
@@ -111,13 +115,11 @@ instructions:
     formula: >-
       Grey cells are computed automatically via formulas: do not override them.
     review: >-
-      Red cells denote warnings or errors. 
-      Check them and fix what you can; 
-      explaining the rest in 'Other details' column, if possible.
+      Red cells flag warnings or errors. Fix what you can and explain the rest in Other details.
   steps:
     - title: Help us identify your application file by entering your personal details
       text: >-
-        Complete the personal fields above and enter the application deadline as the 'Reference date'.
+        Complete the personal fields on Applicant info & summary and enter the application deadline as the 'Reference date'.
     - title: In each section (sheet), edit YELLOW cells only
       text: >-
         Everything else is locked.
@@ -132,7 +134,7 @@ instructions:
         Leaving a sectiom empty implies the admission committee will have nothing to evaluate in that section.
 
         Double-check which and how many sections you have completed
-        in the Section summary of the Instructions sheet.
+        on Applicant info & summary.
         The summary will report the presence of warnings or errors in each completed section,
         unless they are good or you mark them as 'Deliberately empty'.
     - title: Fill the empty YELLOW rows of each section's table
@@ -414,25 +416,21 @@ degrees:
       header: Total credits in the programme
       example: 180
       hint: >-
-        Minimum or target credits to graduate in this degree's own system. Italy: laurea 180,
-        magistrale 120. Programme without a credit system: leave both credit totals blank
-        and explain in Other details.
+        Credits needed to graduate in this system (Italy: laurea 180, magistrale 120).
+        Programme without credits: leave both credit totals blank and explain in Other details.
     credits_acquired:
       header: Total credits acquired by the candidate
       example: 180
       hint: >-
-        Official earned or recognised credits so far, including the final exam / thesis if done.
-        This total may be higher than the programme minimum.
-        Programme without credits: leave both totals blank and explain in Other details.
+        Official credits earned or recognised, including a completed thesis or final exam.
+        May exceed the programme minimum. Without credits, leave both totals blank and explain in Other details.
     overall_grade:
       header: Overall average / final grade
       example: 27.5
       hint: >-
-        Italy: weighted exam average in /30, excluding the final thesis mark. Elsewhere:
-        official overall (C)GPA / average; final degree grade only if no average is available.
-        If still studying, report your average so far. Describe this one result's scale in the
-        overall grade scale columns. Identify the measure and source in Other details;
-        do not convert it.
+        Italy: weighted exam average in /30, excluding the thesis mark. Elsewhere: official (C)GPA
+        or average (to date if still studying), or final degree grade if no average exists.
+        Give its original scale in the next columns and name the measure and source in Other details.
     overall_scale_minimum:
       header: Overall grade scale minimum
       example: 0
@@ -508,15 +506,13 @@ exams:
       header: Degree ID
       example: D001
       hint: >-
-        Select the ID-field code from Degrees (D001 = first degree). Loads its exam grading
-        defaults, not its overall-grade scale.
+        Select the ID from Degrees (e.g. D001). Loads that degree’s exam grading defaults.
     exam_date:
       header: Exam date
       example: '2024-06-20'
       hint: >-
-        Optional. Use the transcript date, or the end of the stated month, semester or academic year,
-        in that order. Keep estimates within enrolment and graduation and explain in Other details.
-        No estimate possible: leave blank.
+        Use the transcript date or the end of the month, semester or academic year, in that order.
+        Keep it between enrolment and graduation. Explain estimates in Other details or leave blank.
     credits:
       header: Credits
       example: 6
@@ -535,9 +531,8 @@ exams:
       header: Grade
       example: 28
       hint: >-
-        Enter the recorded grade, even below the pass mark (30 e lode: 30, Honours Yes).
-        Pass/fail: Pass or Fail. Attendance only: Attended. For ambiguous grades, state the
-        outcome in Other details.
+        Use the recorded grade, even below pass. 30 e lode: grade 30, Honours Yes.
+        Pass or Fail for pass/fail, Attended for attendance. Explain ambiguity in Other details.
     scale_minimum:
       header: Scale minimum
       example: 0
@@ -643,7 +638,7 @@ work_experience:
     end_date: "Add end date; "
     ongoing_end_date: "Ongoing: clear end date; "
     end_before_start: "End before start; "
-    reference_date: "Set reference date in Instructions; "
+    reference_date: "Set reference date on Applicant info & summary; "
     after_reference: "Starts after reference date; "
 
 language_skills:

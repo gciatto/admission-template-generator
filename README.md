@@ -58,7 +58,7 @@ exam_sectors:
   Replace the former boolean `language_skills` values with `all` / `disabled`.
   The example populator maps English records to English proficiency, omits other
   languages and disabled self-assessments, and reports each omission.
-- Optional `institution`, `url` and `deadline` customize the front page and reference
+- Optional `institution`, `url` and `deadline` customize the landing page and reference
   date. Use an ISO date for the deadline, e.g. `'2027-05-20'`. Optional `colors`
   customize the palette and tabs; quote hex values such as `'#FFF2A6'`.
   See the [DTM definition](programmes/digital-transformation-management.yml) for examples.
@@ -90,7 +90,8 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 
 | Sheet | Contents |
 | --- | --- |
-| Instructions | Personal details and reference date at the top left, section summary (including the personal-details check) to their right, then compact guidance. |
+| Instructions | Landing page with the colour legend above the completion guidance. |
+| Applicant info & summary | Personal details and reference date, followed by the section summary and its checks. |
 | Degrees | Up to 8 qualifications: credits, duration, overall average or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 recorded exam results, including unsuccessful attempts: linked degree, exam date, course credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
@@ -102,7 +103,8 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 
 A hidden, protected **Lists** sheet supports dropdowns. Yellow inputs are editable;
 IDs, lookups, durations and checks are locked. Carried-forward defaults remain
-editable, and exam grading defaults come from the linked degree. Protection
+editable, and exam grading defaults come from the linked degree. In Excel, you
+can resize columns and rows while the sheet is protected. Protection
 prevents accidental edits; it does not encrypt applicant data or verify claims.
 
 Programmes without a credit system may leave both credit totals blank with an

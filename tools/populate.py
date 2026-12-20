@@ -3,7 +3,6 @@
 import argparse
 import math
 import tempfile
-import textwrap
 from datetime import date
 from pathlib import Path
 
@@ -11,7 +10,14 @@ import openpyxl
 import yaml
 from openpyxl.utils import range_boundaries
 
-from tools.build_layout import PERSONAL, PERSONAL_START, REFERENCE_CELL, WORKBOOK
+from tools.build_layout import (
+    APPLICANT_INFO,
+    PERSONAL,
+    PERSONAL_START,
+    REFERENCE_CELL,
+    WORKBOOK,
+    wrapped_height,
+)
 from tools.generate import require
 
 
@@ -81,16 +87,16 @@ def input_value(cell, value):
 def workbook_updates(workbook, data):
     """Only editable input cells may change; a missing field never inherits a claim."""
     updates, notices = {}, []
-    instructions = workbook["Instructions"]
+    info = workbook[APPLICANT_INFO] if APPLICANT_INFO in workbook else workbook["Instructions"]
     personal = data.get("personal", {})
     labels = [str(x[0]).removesuffix(" *") for x in PERSONAL]
     require(not personal.keys() - set(labels), "Unknown personal fields")
     for r, label in enumerate(labels, PERSONAL_START):
         if label in personal:
-            updates["Instructions", f"B{r}"] = input_value(instructions[f"B{r}"], personal[label])
+            updates[info.title, f"B{r}"] = input_value(info[f"B{r}"], personal[label])
     if "reference_date" in data:
-        updates["Instructions", REFERENCE_CELL] = input_value(
-            instructions[REFERENCE_CELL], data["reference_date"]
+        updates[info.title, REFERENCE_CELL] = input_value(
+            info[REFERENCE_CELL], data["reference_date"]
         )
     for name, records in data.get("sections", {}).items():
         require(
@@ -170,9 +176,10 @@ def populate(template, data, output_dir, tag=None):
                 all(sheet.cell(r, title_column).value in (None, "") for r in range(start, end + 1)),
                 f"{sheet.title}: source template already contains applicant rows",
             )
+    info = workbook[APPLICANT_INFO] if APPLICANT_INFO in workbook else workbook["Instructions"]
     require(
         all(
-            workbook["Instructions"][f"B{r}"].value in (None, "")
+            info[f"B{r}"].value in (None, "")
             for r in range(PERSONAL_START, PERSONAL_START + len(PERSONAL))
         ),
         "Source template already contains personal details",
@@ -185,12 +192,10 @@ def populate(template, data, output_dir, tag=None):
             cell.data_type = "s"  # Applicant text must never become an Excel formula.
             if cell.alignment.wrap_text:
                 width = workbook[name].column_dimensions[cell.column_letter].width
-                lines = sum(
-                    max(1, len(textwrap.wrap(line, width=max(1, int(width * 0.9)))))
-                    for line in value.splitlines()
-                )
                 dimension = workbook[name].row_dimensions[cell.row]
-                dimension.height = max(dimension.height or 15, lines * 14 + 8)
+                size = int(cell.font.sz or 11)
+                dimension.height = max(dimension.height or 15, wrapped_height(value, width, size))
+
     workbook.calculation.fullCalcOnLoad = True
     workbook.calculation.forceFullCalc = True
     output_dir.mkdir(parents=True, exist_ok=True)
