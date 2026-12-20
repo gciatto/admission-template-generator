@@ -544,6 +544,7 @@ exams:
     scale: scale
   checks:
     unknown_degree: "Unknown degree ID; "
+    untitled_degree: "Add the title of the linked degree; "
     invalid_scale: "Invalid numeric scale; "
     incomplete_scale: "Complete numeric scale; "
     clear_scale: "Clear non-numeric scale; "

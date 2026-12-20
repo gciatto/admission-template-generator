@@ -171,9 +171,7 @@ def validate(template, populated, data, executable=None):
             fields, start, end = table_fields(sheet)
             c = cached[sheet.title]
             entered = [
-                r
-                for r in range(start, end + 1)
-                if c.cell(r, list(fields.values())[1]).value not in (None, "")
+                r for r in range(start, end + 1) if c.cell(r, fields["ID"]).value not in (None, "")
             ]
             sections[sheet.title] = {"rows": len(entered), "rows_with_warnings": 0}
             if not entered:
@@ -191,6 +189,7 @@ def validate(template, populated, data, executable=None):
             for r in entered:
                 if c.cell(r, fields["ID"]).value != f"{prefix}{r - start + 1:03}":
                     errors.append(f"{sheet.title} row {r}: calculated ID is incorrect")
+            for r in range(start, end + 1):
                 warning = c.cell(r, fields["Check"]).value
                 if warning:
                     warnings.append({"sheet": sheet.title, "row": r, "message": warning})

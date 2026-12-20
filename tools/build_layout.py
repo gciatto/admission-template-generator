@@ -309,11 +309,11 @@ def specs(section: str) -> Callable[[str], dict[str, Any]]:
 
 
 def id_column(spec: Callable[[str], dict[str, Any]], prefix: str) -> Column:
-    return calc(
-        spec("id"),
-        lambda r, m, start, end: f'=IF(B{r}="","","{prefix}"&TEXT(ROW()-{start - 1},"000"))',
-        WORKBOOK["id_hint"],
-    )
+    def row_id(r: int, inputs: dict[str, str], start: int, _: int) -> str:
+        present = ",".join(f'{letter}{r}<>""' for letter in inputs.values())
+        return f'=IF(OR({present}),"{prefix}"&TEXT(ROW()-{start - 1},"000"),"")'
+
+    return calc(spec("id"), row_id, WORKBOOK["id_hint"])
 
 
 class Builder:
@@ -407,6 +407,7 @@ class Builder:
             height=44,
         )
         m = {x["key"]: col(i) for i, x in enumerate(cols)}
+        inputs = {x["key"]: m[x["key"]] for x in cols if x["type"] != "formula"}
         for i, x in enumerate(cols):
             c, key = col(i), x["key"]
             rng = f"{c}{start}:{c}{end}"
@@ -427,8 +428,10 @@ class Builder:
             )
             if x["type"] == "formula":
                 s.fmt(rng, fill=FORMULA)
+                if key == "check":
+                    s.fmt(rng, v="top")
                 for r in range(start, end + 1):
-                    s.put(f"{c}{r}", [[x["fn"](r, m, start, end)]])
+                    s.put(f"{c}{r}", [[x["fn"](r, inputs if key == "id" else m, start, end)]])
                 continue
             s.unlocked.append(rng)
             if x["type"] == "list":
@@ -556,7 +559,7 @@ class Builder:
                     f'{v("other_details")}=""),"{msg["specify_other"]}","")'
                 )
             terms += [f(r, m, v) for f in extra]
-            return f'=IF(B{r}="","",{"&".join(terms) if terms else chr(34) * 2})'
+            return f'=IF({v("id")}="","",{"&".join(terms) if terms else chr(34) * 2})'
 
         cols.append(calc({**msg, "key": "check"}, check))
         return self.table(section, name, cols, start, count)
@@ -749,7 +752,9 @@ class Builder:
             200,
             [
                 lambda r, m, v: (
-                    f'IF(COUNTIF({degree_sheet}!$A$10:$A$17,{v("degree_id")})<>1,"{exams["checks"]["unknown_degree"]}","")'
+                    f'IF(COUNTIF(DegreeIDs,{v("degree_id")})<>1,"{exams["checks"]["unknown_degree"]}",'
+                    f'IF(COUNTIFS(DegreeIDs,{v("degree_id")},{degree_sheet}!$B$10:$B$17,"")>0,'
+                    f'"{exams["checks"]["untitled_degree"]}",""))'
                 ),
                 lambda r, m, v: self.grading_check(v),
             ],
@@ -1045,7 +1050,7 @@ class Builder:
         for i, n in enumerate(categories):
             r = 9 + i
             ts = [t for t in self.tables if t["sheet"] == n]
-            rows = "+".join(f"COUNTA('{n}'!B{t['start']}:B{t['end']})" for t in ts)
+            rows = "+".join(f"COUNTIF('{n}'!A{t['start']}:A{t['end']},\"?*\")" for t in ts)
             warnings = "+".join(
                 f"COUNTIF('{n}'!{t['map']['check']}{t['start']}:"
                 f'{t["map"]["check"]}{t["end"]},"?*")'
