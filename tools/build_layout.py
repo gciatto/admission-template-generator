@@ -700,9 +700,6 @@ class Builder:
                     f'IF(AND({v("graduation_date")}<>"",{v("graduation_date")}<{v("enrolment_date")}),"{dc["graduation_before_enrolment"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF({v("credits_acquired")}>{v("total_credits")},"{dc["credits_exceed"]}","")'
-                ),
-                lambda r, m, v: (
                     f'IF(AND({v("hours_per_credit")}="",{v("other_details")}=""),"{dc["hours_per_credit"]}","")'
                 ),
                 lambda r, m, v: self.overall_grade_check(v),

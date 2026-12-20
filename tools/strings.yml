@@ -384,14 +384,15 @@ degrees:
       header: Total credits in the programme
       example: 180
       hint: >-
-        Credits needed to graduate, in this degree's own system. Italy: laurea 180,
+        Minimum or target credits to graduate in this degree's own system. Italy: laurea 180,
         magistrale 120. Programme without a credit system: leave both credit totals blank
         and explain in Other details.
     credits_acquired:
       header: Total credits acquired by the candidate
       example: 180
       hint: >-
-        Passed or recognised credits so far, including the final exam / thesis if done.
+        Official earned or recognised credits so far, including the final exam / thesis if done.
+        This total may be higher than the programme minimum.
         Programme without credits: leave both totals blank and explain in Other details.
     overall_grade:
       header: Overall average / final grade
@@ -452,7 +453,6 @@ degrees:
     graduation_date: "Add graduation date; "
     expected_graduation: "Add expected graduation; "
     graduation_before_enrolment: "Graduation before enrolment; "
-    credits_exceed: "Acquired credits exceed total; "
     hours_per_credit: "Add hours per credit or explain in Other details; "
     overall_measure: "Identify overall grade measure and source in Other details; "
     overall_scale_invalid: "Invalid overall grade scale; "
