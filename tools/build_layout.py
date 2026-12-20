@@ -647,10 +647,12 @@ class Builder:
         p.fmt(
             "A7:H12",
             font={"name": "Arial", "size": 11, "color": TEXT},
-            height=48,
             wrap=True,
             v="center",
         )
+        for r in range(7, 13):
+            # These rows also hold the section summary; keep its taller height.
+            p.heights[r] = max(p.heights.get(r, 0), 48)
         p.fmt("A7:H7", fill=HEADER, font={"bold": True, "color": "FFFFFF"})
         p.fmt("B8:B12", fill=INPUT, numfmt="@")
         p.unlocked.append("B8:B12")
@@ -1107,7 +1109,7 @@ class Builder:
         last = 8 + len(categories)
         for r in range(8, last + 1):
             ins.merge(f"O{r}:R{r}")
-        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=58)
+        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=74)
         for i, n in enumerate(categories):
             # Section names wear their sheet's tab colour.
             tab = self.sheets[n].tab
