@@ -1,0 +1,148 @@
+personal:
+  First name(s): Emre Can
+  Surname(s): Yıldız
+  Birth date: 1998-09-27
+  Birth place: Izmir, Türkiye
+  Citizenship: TR — Türkiye
+reference_date: 2027-02-28
+sections:
+  Degrees:
+  - Degree title: Management Information Systems
+    Qualification level: 'Bachelor’s degree / first-cycle qualification
+
+      (laurea)'
+    Institution: Bosphorus Bay University
+    Enrolment date: 2016-10-23
+    Status: Graduated
+    Graduation date: 2021-08-23
+    Formal duration (months): 48
+    Degree type: Computing & information engineering
+    Hours per credit: 20
+    Total credits in the programme: 240
+    Total credits acquired by the candidate: 240
+    Overall average / final grade: 3.11
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 2
+    Overall grade scale maximum: 4
+    Exam grading system: Letter grade
+    Other details: 'Overall grade: cumulative GPA on a 4.00 scale. Hours per credit as stated by the applicant.'
+  Exams:
+  - Exam title: Computer basics
+    Degree ID: D001
+    Credits: 6
+    Grading system: Letter grade
+    Grade: B-
+    Honours: Not applicable
+    Exam type: Computer science
+  - Exam title: Programming
+    Degree ID: D001
+    Credits: 5
+    Grading system: Letter grade
+    Grade: A-
+    Honours: Not applicable
+    Exam type: Computer science
+  - Exam title: Calculus
+    Degree ID: D001
+    Credits: 6
+    Grading system: Letter grade
+    Grade: A
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Mathematics.
+  - Exam title: Internship
+    Degree ID: D001
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Honours: Not applicable
+    Exam type: Business & management
+    Other details: Curricular internship recorded as pass/fail.
+  - Exam title: Accounting
+    Degree ID: D001
+    Exam date: 2021-08-21
+    Credits: 4
+    Grading system: Numeric (higher is better)
+    Grade: 81
+    Scale minimum: 0
+    Pass threshold: 40
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Business & management
+    Other details: Recorded on a 0–100 scale.
+  Work experience:
+  - Position: Jr. Product Owner
+    Employer: Anadolu Ticaret Bank
+    Country: TR — Türkiye
+    City: Ankara
+    Start date: 2017-06-14
+    End date: 2018-01-13
+    Ongoing?: 'No'
+    Activity type: Employment
+    Hours per week: 36
+    Role / why relevant: Learned to apply agile principles in product ownership.
+    Other details: Start and end days estimated from CV months.
+  - Position: Product Owner
+    Employer: Kadikoy Consulting
+    Country: TR — Türkiye
+    City: Ankara
+    Start date: 2022-06-14
+    End date: 2023-05-11
+    Ongoing?: 'No'
+    Activity type: Employment
+    Hours per week: 36
+    Role / why relevant: Applied agile principles as product owner.
+    Other details: Start and end days estimated from CV months.
+  - Position: Product Owner
+    Employer: Marmara Mobility
+    Country: TR — Türkiye
+    City: Ankara
+    Start date: 2023-05-14
+    Ongoing?: 'Yes'
+    Activity type: Employment
+    Hours per week: 36
+    Role / why relevant: Delivered heavily customized in-car applications.
+    Other details: Start and end days estimated from CV months.
+  English proficiency:
+  - Language: English
+    Native?: 'No'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: C1
+    Reading self-assessment: C1
+    Writing self-assessment: C1
+    Listening self-assessment: C1
+    Evidence route: English-taught qualification
+    Other details: Bachelor's degree D001 was taught fully in English.
+  Experiences abroad: []
+  Training: []
+  Other activities:
+  - Activity title: Hiking
+    Activity type: Other
+    Organisation / context: Bosphorus Bay University Camping Club
+    Country: TR — Türkiye
+    Start date: 2019-06-14
+    End date: 2021-07-24
+    Ongoing?: 'No'
+    Role / why relevant: Member of the university camping club; regular mountain hikes.
+    Other details: Outdoor club membership.
+  - Activity title: TabHopper
+    Activity type: Open-source contribution
+    Organisation / context: Personal Project
+    Country: TR — Türkiye
+    Start date: 2027-02-25
+    Ongoing?: 'Yes'
+    Role / why relevant: Personal open-source project built with AI-assisted coding.
+provenance:
+  purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
+  programme: digital-transformation-management
+  anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
+    moved by a fixed per-fixture offset in months and days.
+  covers:
+  - '#8 undated exams'
+  - '#12 letter grades without numeric bounds'
+  cleanup:
+  - Set the reference date to the date the form was filled; it still held the example's date.
+  - Removed notes and training rows copied from the example applicant, and a joke Experiences abroad row.
+  - Removed exam dates copied from the example; they fell before enrolment.
+  - Used letter grading on the degree, upper-case letter grades and Pass for the internship.
+  - Reclassified Calculus as Other (Mathematics) and Programming as Computer science.
+  - Fixed typos and replaced placeholder notes.

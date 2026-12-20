@@ -1,0 +1,397 @@
+personal:
+  First name(s): Klea
+  Surname(s): Dervishi
+  Birth date: 2003-05-30
+  Birth place: Shkodër, Albania
+  Citizenship: AL — Albania
+reference_date: 2027-02-23
+sections:
+  Degrees:
+  - Degree title: Business & Management
+    Qualification level: 'Bachelor’s degree / first-cycle qualification
+
+      (laurea)'
+    Institution: Università del Piemonte Occidentale
+    Enrolment date: 2022-12-14
+    Status: Graduated
+    Graduation date: 2025-12-28
+    Formal duration (months): 36
+    Degree type: Economics & business
+    Hours per credit: 25
+    Total credits in the programme: 180
+    Total credits acquired by the candidate: 180
+    Overall average / final grade: 100
+    Overall grade scale minimum: 66
+    Overall grade pass threshold: 66
+    Overall grade scale maximum: 110
+    Exam scale minimum: 0
+    Exam pass threshold: 18
+    Exam scale maximum: 30
+    Exam grading system: Numeric (higher is better)
+    Other details: 'Overall grade: exam average expressed out of 110. Final degree mark: 102/110.'
+  Exams:
+  - Exam title: PRIVATE LAW
+    Degree ID: D001
+    Exam date: 2023-05-05
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: PUBLIC LAW FOR ECONOMICS
+    Degree ID: D001
+    Exam date: 2023-06-20
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: ITALIAN LANGUAGE
+    Degree ID: D001
+    Exam date: 2023-06-27
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Other
+    Other details: Language course.
+  - Exam title: FINANCIAL ACCOUNTING AND BUSINESS ADMINISTRATION
+    Degree ID: D001
+    Exam date: 2023-07-31
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 27
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: MICROECONOMICS
+    Degree ID: D001
+    Exam date: 2023-08-30
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 24
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Economics
+    Honours: 'No'
+  - Exam title: OPERATIONS MANAGEMENT
+    Degree ID: D001
+    Exam date: 2023-09-05
+    Credits: 5
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: BUSINESS LAW
+    Degree ID: D001
+    Exam date: 2024-01-21
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Business & management
+  - Exam title: BUSINESS ORGANISATION
+    Degree ID: D001
+    Exam date: 2024-05-16
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: FINANCIAL MARKETS AND CORPORATE FINANCE
+    Degree ID: D001
+    Exam date: 2024-07-01
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: MANAGERIAL ACCOUNTING
+    Degree ID: D001
+    Exam date: 2024-07-08
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 21
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: BUSINESS MANAGEMENT
+    Degree ID: D001
+    Exam date: 2024-09-04
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: MACROECONOMICS
+    Degree ID: D001
+    Exam date: 2024-09-18
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Economics
+    Honours: 'No'
+  - Exam title: ENVIRONMENTAL MANAGEMENT SYSTEMS
+    Degree ID: D001
+    Exam date: 2024-11-17
+    Credits: 9
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: PUBLIC MANAGEMENT AND PUBLIC ECONOMICS
+    Degree ID: D001
+    Exam date: 2025-02-19
+    Credits: 7
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: HUMAN RESOURCE MANAGEMENT
+    Degree ID: D001
+    Exam date: 2025-03-15
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 27
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: ADVANCED ACCOUNTING
+    Degree ID: D001
+    Exam date: 2025-04-13
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 21
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: SUSTAINABILITY ACCOUNTING & ACCOUNTABILITY
+    Degree ID: D001
+    Exam date: 2025-05-12
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: BUSINESS ORGANIZATION HISTORY
+    Degree ID: D001
+    Exam date: 2025-06-02
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 24
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: STATISTICS FOR BUSINESS
+    Degree ID: D001
+    Exam date: 2025-09-02
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Economics
+    Honours: 'No'
+  - Exam title: BUSINESS ANALYTICS LAB
+    Degree ID: D001
+    Exam date: 2025-09-07
+    Credits: 3
+    Grading system: Numeric (higher is better)
+    Grade: 28
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Economics
+    Honours: 'No'
+  - Exam title: INTERMEDIATE FINANCIAL ACCOUNTING
+    Degree ID: D001
+    Exam date: 2025-09-11
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: MATHEMATICS FOR BUSINESS AND FINANCE
+    Degree ID: D001
+    Exam date: 2025-09-13
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Other
+    Other details: Mathematics.
+    Honours: 'No'
+  - Exam title: MARKETING
+    Degree ID: D001
+    Exam date: 2025-04-22
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 24
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Exam type: Business & management
+    Honours: 'No'
+  - Exam title: FINAL EXAMINATION
+    Degree ID: D001
+    Exam date: 2025-12-28
+    Credits: 3
+    Grading system: Pass/fail
+    Grade: Pass
+    Exam type: Business & management
+    Honours: Not applicable
+  - Exam title: INTERNSHIP
+    Degree ID: D001
+    Exam date: 2025-01-24
+    Credits: 12
+    Grading system: Pass/fail
+    Grade: Pass
+    Exam type: Business & management
+    Honours: Not applicable
+  Work experience:
+  - Position: Assistant to the CFO
+    Employer: Adriatic Post
+    Country: AL — Albania
+    City: Durrës
+    Start date: 2020-11-28
+    End date: 2022-08-07
+    Ongoing?: 'No'
+    Activity type: Internship
+    Hours per week: 12
+    Role / why relevant: Assisted the CFO with finance tasks.
+  - Position: STUDENT SECRETARY
+    Employer: Università del Piemonte Occidentale
+    Country: IT — Italy
+    City: Alessandria
+    Start date: 2024-12-09
+    End date: 2025-07-13
+    Ongoing?: 'No'
+    Activity type: Employment
+    Hours per week: 10
+    Role / why relevant: Student collaboration for 150 hours at the international degrees office.
+  English proficiency:
+  - Language: English
+    Native?: 'No'
+    Certified CEFR: B2
+    Speaking self-assessment: C1
+    Reading self-assessment: C1
+    Writing self-assessment: C1
+    Listening self-assessment: C1
+    Evidence route: Language certificate
+    Certificate type: Cambridge
+    Issuer: Cambridge Assessment English
+    Certificate date: 2020-08-28
+    Score: 170
+    Score scale: 140;190
+    Other details: Degree D001 is taught in English.
+  Experiences abroad: []
+  Training:
+  - Activity title: Sales and customer service
+    Activity type: Internal internship
+    Institution: Example Retail Srl
+    Country: IT — Italy
+    Start date: 2024-09-09
+    End date: 2024-11-09
+    Ongoing?: 'No'
+    Total hours: 250
+    Completion: Completed
+    Part of main degree?: 'Yes'
+    Role / why relevant: Sales and customer service online and in person.
+  - Activity title: Generative AI
+    Activity type: Workshop
+    Institution: University careers service
+    Country: IT — Italy
+    Start date: 2025-07-28
+    End date: 2025-07-31
+    Ongoing?: 'No'
+    Total hours: 10
+    Completion: Completed
+    Part of main degree?: 'No'
+    Role / why relevant: Designed AI solutions to specific problems of businesses taking part in the workshop.
+  Other activities:
+  - Activity title: Marketing supervisor
+    Activity type: Startup / entrepreneurship
+    Organisation / context: Student startup incubator
+    Country: IT — Italy
+    Start date: 2023-12-09
+    End date: 2025-12-09
+    Ongoing?: 'No'
+    Total hours: 1000
+    Role / why relevant: Worked with a startup developed inside the university's student entrepreneurship
+      incubator.
+  - Activity title: The best intern
+    Activity type: Competition / award
+    Organisation / context: Adriatic Post
+    Country: AL — Albania
+    Start date: 2021-08-18
+    End date: 2021-08-18
+    Ongoing?: 'No'
+    Role / why relevant: Assistant to the CFO; awarded for my performance.
+provenance:
+  purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
+  programme: digital-transformation-management
+  anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
+    moved by a fixed per-fixture offset in months and days.
+  covers:
+  - '#13 pass/fail results within a numeric degree'
+  - '#8 final examination dated at graduation'
+  cleanup:
+  - Explained the overall grade and the final mark.
+  - Dated the final examination on the graduation date; it was after graduation.
+  - Recorded the internship as Pass/fail.
+  - Reclassified the Italian language and mathematics exams as Other.
+  - Normalized the internship activity type, typos and duplicated notes.
+  - Recorded the Cambridge certificate as a language certificate and replaced placeholder hosts.

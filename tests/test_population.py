@@ -145,6 +145,19 @@ class PopulationTests(unittest.TestCase):
                 self.assertIn(f"Exams!{address}: {problem}", errors)
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_pilot_fixtures_validate_without_warnings(self):
+        fixtures = sorted(Path(__file__).with_name("fixtures").glob("pilot-*-applicant.yml"))
+        self.assertTrue(fixtures)
+        for fixture in fixtures:
+            with self.subTest(fixture.name):
+                data = load_applicant(fixture)
+                programme = data["provenance"]["programme"]
+                template = next(t for t in self.templates if t.name.startswith(programme))
+                target, _ = populate(template, data, self.output / fixture.stem)
+                report = validate(template, target, data, SOFFICE)
+                self.assertEqual((report["errors"], report["warnings"]), ([], []))
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_submission_preflight_accepts_excel_save_rewrites(self):
         template = self.templates[0]
         clean, _ = populate(template, applicant(), self.output)

@@ -1,0 +1,418 @@
+personal:
+  First name(s): Marco
+  Surname(s): Ferri
+  Birth date: 2000-02-21
+  Birth place: Potenza, Italy
+  Citizenship: IT — Italy
+reference_date: 2027-05-26
+sections:
+  Degrees:
+  - Degree title: Laurea in Ingegneria e Scienze Informatiche (BSc in Computer Science and Engineering)
+    Qualification level: 'Bachelor’s degree / first-cycle qualification
+
+      (laurea)'
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: 2020-02-12
+    Status: Graduated
+    Graduation date: 2025-08-25
+    Formal duration (months): 36
+    Degree type: Computing & information engineering
+    Hours per credit: 25
+    Total credits in the programme: 180
+    Total credits acquired by the candidate: 180
+    Overall average / final grade: 24.56
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
+    Exam scale minimum: 0
+    Exam pass threshold: 18
+    Exam scale maximum: 30
+    Exam grading system: Numeric (higher is better)
+    Other details: 'Class L-8 (Ingegneria dell''informazione). Overall grade = weighted exam average 24.56/30
+      at admission to the final exam (official transcript), higher is better; equivalent to 90.05/110.
+      Final degree grade: 95/110. Enrolment day unknown: 1st of the month used.'
+  - Degree title: Laurea Magistrale in Ingegneria e Scienze Informatiche (MSc in Computer Science and
+      Engineering)
+    Qualification level: 'Master’s degree / second-cycle qualification
+
+      (laurea magistrale)'
+    Institution: Alma Mater Studiorum — Università di Bologna
+    Enrolment date: 2026-02-02
+    Status: Graduating
+    Expected graduation: 2029-09-11
+    Formal duration (months): 24
+    Degree type: Computing & information engineering
+    Hours per credit: 25
+    Total credits in the programme: 120
+    Total credits acquired by the candidate: 18
+    Overall average / final grade: 28
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
+    Exam scale minimum: 0
+    Exam pass threshold: 18
+    Exam scale maximum: 30
+    Exam grading system: Numeric (higher is better)
+    Other details: Class LM-32 (Ingegneria informatica). Part-time enrolment, hence the later expected
+      graduation (estimate). Overall grade = weighted average of graded exams so far, 28.00/30 (official
+      transcript), higher is better; the pass/fail English exam is excluded.
+  Exams:
+  - Exam title: Algebra e geometria
+    Degree ID: D001
+    Exam date: 2023-12-15
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 28
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: SSD MAT/02.
+  - Exam title: Algoritmi e strutture dati
+    Degree ID: D001
+    Exam date: 2020-11-27
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Analisi matematica
+    Degree ID: D001
+    Exam date: 2020-12-26
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 24
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: SSD MAT/05.
+  - Exam title: Architetture degli elaboratori
+    Degree ID: D001
+    Exam date: 2024-07-25
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Basi di dati
+    Degree ID: D001
+    Exam date: 2023-12-09
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Crittografia
+    Degree ID: D001
+    Exam date: 2024-01-18
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Fisica
+    Degree ID: D001
+    Exam date: 2022-06-28
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Physics
+    Other details: SSD FIS/01.
+  - Exam title: Informatica e diritto
+    Degree ID: D001
+    Exam date: 2022-07-09
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: SSD IUS/20; Law / philosophy of law; computer law.
+  - Exam title: Ingegneria del software
+    Degree ID: D001
+    Exam date: 2022-07-18
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Matematica discreta e probabilità
+    Degree ID: D001
+    Exam date: 2024-07-13
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 19
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: SSD MAT/02.
+  - Exam title: Metodi numerici
+    Degree ID: D001
+    Exam date: 2023-05-31
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: SSD MAT/08.
+  - Exam title: Programmazione
+    Degree ID: D001
+    Exam date: 2021-11-21
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 23
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Programmazione ad oggetti
+    Degree ID: D001
+    Exam date: 2025-07-22
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 22
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Programmazione di reti
+    Degree ID: D001
+    Exam date: 2022-01-08
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Reti di telecomunicazione
+    Degree ID: D001
+    Exam date: 2022-11-28
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Other
+    Other details: SSD ING-INF/03; Telecommunications; no exam cluster matches it.
+  - Exam title: Ricerca operativa
+    Degree ID: D001
+    Exam date: 2023-06-22
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 27
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Mathematics
+    Other details: SSD MAT/09.
+  - Exam title: Sistemi operativi
+    Degree ID: D001
+    Exam date: 2021-12-10
+    Credits: 12
+    Grading system: Numeric (higher is better)
+    Grade: 18
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Tecnologie web
+    Degree ID: D001
+    Exam date: 2022-06-25
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 22
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Virtualizzazione e integrazione di sistemi
+    Degree ID: D001
+    Exam date: 2024-11-30
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 29
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD INF/01.
+  - Exam title: Visione artificiale
+    Degree ID: D001
+    Exam date: 2023-02-19
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 25
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Idoneità lingua inglese B-1
+    Degree ID: D001
+    Exam date: 2020-06-24
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Honours: Not applicable
+    Exam type: Other
+    Other details: English language proficiency test, recorded as 'idoneità' (pass/fail); no SSD on transcript.
+  - Exam title: Tirocinio
+    Degree ID: D001
+    Exam date: 2024-09-06
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Honours: Not applicable
+    Exam type: Other
+    Other details: Curricular internship, recorded as 'idoneità' (pass/fail); no SSD on transcript.
+  - Exam title: Distributed Systems
+    Degree ID: D002
+    Exam date: 2026-12-11
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 30
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'Yes'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Sistemi informativi
+    Degree ID: D002
+    Exam date: 2027-01-03
+    Credits: 6
+    Grading system: Numeric (higher is better)
+    Grade: 26
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer science
+    Other details: SSD ING-INF/05.
+  - Exam title: Idoneità lingua inglese B-2
+    Degree ID: D002
+    Exam date: 2026-03-21
+    Credits: 6
+    Grading system: Pass/fail
+    Grade: Pass
+    Honours: Not applicable
+    Exam type: Other
+    Other details: English language proficiency test, recorded as 'idoneità' (pass/fail); no SSD on transcript.
+  Work experience:
+  - Position: Software developer intern
+    Employer: Romagna Soft Srl
+    Country: IT — Italy
+    City: Rimini
+    Start date: 2025-03-12
+    End date: 2025-09-11
+    Ongoing?: 'No'
+    Activity type: Internship
+    Hours per week: 40
+    Role / why relevant: 'Six-month internship in the company''s software development team: development
+      and maintenance of business software, with daily use of programming, databases and software engineering
+      practices.'
+    Other details: 'Start and end days unknown: 1st and last day of the month used. Followed by the apprenticeship
+      in W002 at the same company.'
+  - Position: Junior software developer
+    Employer: Romagna Soft Srl
+    Country: IT — Italy
+    City: Rimini
+    Start date: 2025-09-12
+    Ongoing?: 'Yes'
+    Activity type: Employment
+    Hours per week: 40
+    Role / why relevant: 'Junior software developer under a 30-month professional apprenticeship contract:
+      design, development and maintenance of business software for the company''s clients, working on
+      databases, reports and application code.'
+    Other details: 'Apprenticeship contract (apprendistato professionalizzante), 30 months. Start day
+      unknown: 1st of the month used. Continues the internship in W001.'
+  Language skills:
+  - Language: Italian
+    Native?: 'Yes'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: Not assessed
+    Reading self-assessment: Not assessed
+    Writing self-assessment: Not assessed
+    Listening self-assessment: Not assessed
+    Evidence route: Native declaration
+    Certificate type: Not applicable
+    Other details: Native language.
+  - Language: English
+    Native?: 'No'
+    Certified CEFR: B2
+    Speaking self-assessment: B2
+    Reading self-assessment: B2
+    Writing self-assessment: B2
+    Listening self-assessment: B2
+    Evidence route: Transcript language exam
+    Certificate type: University language centre
+    Issuer: Alma Mater Studiorum — Università di Bologna
+    Certificate date: 2026-03-21
+    Other details: English B2 'idoneità' (pass/fail, no numeric score) on the MSc transcript, see EX025.
+      English B1 'idoneità' also on the BSc transcript, see EX021.
+  Experiences abroad: []
+  Training: []
+  Other activities: []
+provenance:
+  purpose: Anonymized, cleaned pilot submission used as a regression fixture; not an admissions submission.
+  programme: computer-science-engineering-ies
+  anonymization: Names, birth details, places, institutions, employers and people replaced; all dates
+    moved by a fixed per-fixture offset in months and days.
+  covers:
+  - '#37 long free-text notes'
+  - '#18 explicit native declaration'
+  - graduating degree with partial credits
+  cleanup:
+  - Converted from the submitted ODS file.
+  - Removed campus names and calendar references from notes.
+  - Kept the explicit native Italian declaration as entered.
