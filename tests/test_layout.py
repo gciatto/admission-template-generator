@@ -53,6 +53,8 @@ class LayoutTests(unittest.TestCase):
             (QUALIFICATIONS[0], None, None, "Programme without credits", False),
             (QUALIFICATIONS[0], None, None, None, True),
             (QUALIFICATIONS[3], None, 40, "Required total unknown", True),
+            (QUALIFICATIONS[0], 120, 132, None, False),
+            (QUALIFICATIONS[0], 120, 0, None, False),
         ]
         for row, (qualification, total, acquired, details, _) in enumerate(cases, 10):
             values = {
@@ -64,6 +66,8 @@ class LayoutTests(unittest.TestCase):
             }
             for field, value in values.items():
                 degrees[f"{d[field]}{row}"] = value
+        exams = wb["Exams"]
+        exams["B10"], exams["C10"], exams["E10"] = "One listed exam", "D006", 6
         activities = [
             ("Competition / award", None, "Award year 2025", "No"),
             ("Competition / award", datetime(2025, 6, 4), "Award dated June 2025", "No"),
@@ -88,6 +92,13 @@ class LayoutTests(unittest.TestCase):
         for row, case in enumerate(cases, 10):
             check = result["Degrees"][f"{d['Check']}{row}"].value or ""
             self.assertEqual("Missing Total credits" in check, case[-1])
+            self.assertNotIn("Acquired credits exceed total", check)
+            for field, expected in zip(
+                ("Total credits in the programme", "Total credits acquired by the candidate"),
+                case[1:3],
+            ):
+                self.assertEqual(result["Degrees"][f"{d[field]}{row}"].value, expected)
+        self.assertEqual(result["Exams"]["E10"].value, 6)
         for row in (10, 11):
             check = result["Other activities"][f"{o['Check']}{row}"].value or ""
             self.assertNotIn("Start date", check)
