@@ -11,8 +11,9 @@ import openpyxl
 import yaml
 from test_generate import CONFIG, SOFFICE
 
+from tools import validate as validation
 from tools.build_layout import OVERALL_GRADE, Builder
-from tools.generate import build, load_config
+from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.validate import main as validate_main
 from tools.validate import validate
@@ -113,6 +114,33 @@ class PopulationTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.output = Path(temp.name)
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_submission_preflight_compares_effective_controls(self):
+        template = self.templates[0]
+        clean, _ = populate(template, applicant(), self.output)
+        clean_ods = convert_ods(clean, SOFFICE)
+        template_ods = convert_ods(template, SOFFICE)
+        for blank, submission in ((template, clean), (template_ods, clean_ods)):
+            self.assertEqual(validation.preflight(blank, submission, SOFFICE)["errors"], [])
+
+        workbook = openpyxl.load_workbook(clean)
+        sheet = workbook["Exams"]
+        sheet["D10"].number_format = "General"
+        sheet["E10"].protection = openpyxl.styles.Protection(locked=True)
+        sheet["A10"] = '="EX001"'
+        sheet.data_validations.dataValidation = [
+            rule for rule in sheet.data_validations.dataValidation if "C10" not in rule
+        ]
+        workbook.save(clean)
+        workbook.close()
+        for blank, submission in ((template, clean), (template_ods, convert_ods(clean, SOFFICE))):
+            errors = "\n".join(validation.preflight(blank, submission, SOFFICE)["errors"])
+            for address, problem in (
+                ("A10", "protected formula"), ("C10", "validation"),
+                ("D10", "format"), ("E10", "lock"),
+            ):
+                self.assertIn(f"Exams!{address}: {problem}", errors)
 
     def test_population_preserves_formulas_zero_dates_and_optional_language(self):
         data = applicant()
