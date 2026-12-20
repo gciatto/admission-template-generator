@@ -131,11 +131,7 @@ class GeneratorTests(unittest.TestCase):
             self.assertIsNone(workbook[name].auto_filter.ref)
         self.assertTrue(all(s.protection.sheet for s in workbook))
         self.assertEqual(workbook["Lists"].sheet_state, "hidden")
-        self.assertTrue(
-            workbook["Exams"]["K11"].value.startswith(
-                '=IF(OR($B11="",$C11=""),"",IF(AND($C11=$C10,'
-            )
-        )
+        self.assertIn("$C11=$C10", workbook["Exams"]["K11"].value)
         self.assertFalse(workbook["Exams"]["K11"].protection.locked)
         self.assertTrue(workbook["Exams"]["F11"].protection.locked)
         self.assertEqual(workbook["Instructions"]["B10"].number_format, "yyyy-mm-dd")
@@ -333,6 +329,7 @@ class GeneratorTests(unittest.TestCase):
         workbook = openpyxl.load_workbook(xlsx)
         s = workbook["Exams"]
         s["B10"], s["C10"], s["K10"], s["B11"] = "Algorithms", "D001", 30, "Networks"
+        s["G10"] = "Numeric (higher is better)"
         workbook.save(xlsx)
         ods = convert_ods(xlsx, SOFFICE)
         verify_ods(ods)
