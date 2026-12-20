@@ -288,7 +288,15 @@ class LayoutTests(unittest.TestCase):
         degrees[d["Hours per credit"] + "10"] = 25
         degrees[d["Hours per credit"] + "11"] = 0
         degrees[d["Hours per credit"] + "12"] = None
-        degrees["B13"], degrees[d["Other details"] + "13"] = "Explained", "Not documented"
+        degrees["B13"], degrees[d["Other details"] + "13"] = "Grade only", "Institutional GPA"
+        degrees["L13"] = None
+        degrees["B14"], degrees["L14"], degrees["W14"] = "Unavailable", "Unavailable", "No source"
+        degrees["B15"], degrees["L15"], degrees["W15"] = (
+            "Creditless",
+            "No credit system",
+            "No credits",
+        )
+        degrees["B16"], degrees["L16"] = "Unrecognised answer", "Not given"
         cases = [
             ("Numeric (higher is better)", 28, 0, 18, 30, ""),
             ("Numeric (lower is better)", 2, 1, 4, 5, ""),
@@ -362,6 +370,8 @@ class LayoutTests(unittest.TestCase):
         exams["B40"], exams["C40"] = "Zero lookup", "D002"
         exams["B41"], exams["C41"] = "Blank lookup", "D003"
         exams["B42"], exams["C42"] = "Unknown lookup", "D999"
+        exams["B43"], exams["C43"] = "Declared unavailable", "D005"
+        exams["B44"], exams["C44"] = "No credit system", "D006"
         wb.save(path)
         result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
         for r, case in enumerate(cases, 10):
@@ -378,9 +388,14 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(result["Exams"][f"{e['Hours per credit']}40"].value, 0)
         self.assertIn(result["Exams"][f"{e['Hours per credit']}41"].value, (None, ""))
         self.assertIn("Unknown degree ID", result["Exams"][f"{e['Check']}42"].value)
+        self.assertEqual(result["Exams"]["F43"].value, "Unavailable")
+        self.assertEqual(result["Exams"]["F44"].value, "No credit system")
         checks = [result["Degrees"][f"{d['Check']}{r}"].value or "" for r in (12, 13)]
         self.assertIn("hours per credit", checks[0])
-        self.assertNotIn("hours per credit", checks[1])
+        self.assertIn("hours per credit", checks[1])
+        self.assertNotIn("hours per credit", result["Degrees"]["X14"].value)
+        self.assertNotIn("hours per credit", result["Degrees"]["X15"].value)
+        self.assertIn("hours per credit", result["Degrees"]["X16"].value)
         for ws in result:
             for row in ws:
                 for cell in row:
