@@ -103,7 +103,7 @@ class GeneratorTests(unittest.TestCase):
         workbook = openpyxl.load_workbook(target)
         self.assertEqual(workbook["Instructions"]["A2"].value, "Data Science")
         guidance = " ".join(str(c.value) for row in workbook["Instructions"] for c in row)
-        self.assertIn("passed exams relevant to machine learning.", guidance)
+        self.assertIn("exam results relevant to machine learning.", guidance)
         self.assertNotIn("{topics}", guidance)
         self.assertEqual(workbook["Degrees"].sheet_properties.tabColor.rgb[-6:], "AA5500")
         self.assertEqual(workbook["Degrees"]["B10"].fill.fgColor.rgb[-6:], "E0F0D0")
@@ -236,7 +236,7 @@ class GeneratorTests(unittest.TestCase):
             "weighted exam average in /30",
             "final degree mark in /110",
             "double-check",
-            "passed exams",
+            "exam results",
         ):
             self.assertIn(expected, text)
         for removed in ("expanded copy", "A blank table is not", "Attach evidence"):
