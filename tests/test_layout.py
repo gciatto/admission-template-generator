@@ -8,7 +8,7 @@ import openpyxl
 from test_generate import CONFIG, SOFFICE
 
 from tools.build_layout import OVERALL_GRADE, QUALIFICATIONS, REFERENCE_CELL
-from tools.generate import build
+from tools.generate import build, convert_ods
 
 
 def headers(ws, row=9):
@@ -39,6 +39,35 @@ class LayoutTests(unittest.TestCase):
             timeout=300,
         )
         return out
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_long_free_text_survives_xlsx_and_ods(self):
+        xlsx = build(CONFIG, self.root / "input")
+        workbook = openpyxl.load_workbook(xlsx)
+        work = workbook["Work experience"]
+        relevance = headers(work)["Role / why relevant"]
+        inputs = [
+            ("Degrees", "W10", "Published grading guidance. " * 15),
+            ("Work experience", f"{relevance}10", "Documented project contribution. " * 15),
+            ("Instructions", "B8", "Synthetic given name " * 15),
+        ]
+        workbook["Degrees"]["B10"] = "Example degree"
+        work["B10"] = "Example role"
+        for sheet_name, address, value in inputs:
+            sheet = workbook[sheet_name]
+            self.assertFalse(any(address in rule for rule in sheet.data_validations.dataValidation))
+            sheet[address] = value
+        self.assertNotIn("characters", work[f"{relevance}8"].value)
+        workbook.save(xlsx)
+        workbook.close()
+        ods = convert_ods(xlsx, SOFFICE)
+        ods = ods.rename(self.root / "from-ods.ods")
+        output = self.recalculate(xlsx, ods)
+        for filename in (xlsx.name, "from-ods.xlsx"):
+            result = openpyxl.load_workbook(output / filename, data_only=True)
+            for sheet, address, value in inputs:
+                self.assertEqual(result[sheet][address].value, value)
+            result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
