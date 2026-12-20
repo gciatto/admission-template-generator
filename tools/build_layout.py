@@ -454,7 +454,7 @@ class Builder:
                     x["hint"],
                 )
             else:
-                s.fmt(rng, numfmt="General" if key == "grade" else "@")
+                s.fmt(rng, numfmt="General" if key == "grade" or x["type"] == "scale" else "@")
                 if key in ("other_details", "relevance"):
                     s.fmt(rng, v="top")
             if key in REPEATED_FIELDS.get(section, []):
@@ -462,7 +462,11 @@ class Builder:
                 for r in range(start if inherit else start + 1, end + 1):
                     prev = f"{c}{r - 1}"
                     if not inherit:
-                        s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",{prev}=""),"",{prev})']])
+                        blank = f'$B{r}="",{prev}=""'
+                        if x["type"] == "scale":
+                            mode = m["exam_grading_system"]
+                            blank += f',AND(ISNUMBER({prev}),{mode}{r}<>"{GRADING_SYSTEMS[0]}",{mode}{r}<>"{GRADING_SYSTEMS[1]}")'
+                        s.put(f"{c}{r}", [[f'=IF(OR({blank}),"",{prev})']])
                         continue
                     # Same degree as the row above: copy it; otherwise load the degree's value.
                     deg = next(t for t in self.tables if t["sheet"] == self.names["degrees"])
@@ -470,7 +474,15 @@ class Builder:
                     src = f"INDEX({degrees}!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
                     linked = f'IFERROR(IF({src}="","",{src}),"")'
                     if r > start:
-                        linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""),{prev},{linked})'
+                        same_mode = (
+                            f",${m['grading_system']}{r}=${m['grading_system']}{r - 1}"
+                            if x["type"] == "scale"
+                            else ""
+                        )
+                        linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""{same_mode}),{prev},{linked})'
+                    if x["type"] == "scale":
+                        mode = f"${m['grading_system']}{r}"
+                        linked = f'IF(AND(ISNUMBER({linked}),{mode}<>"{GRADING_SYSTEMS[0]}",{mode}<>"{GRADING_SYSTEMS[1]}"),"",{linked})'
                     s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
         s.borders(f"A{header}:{last}{end}")
         if "check" in m:
@@ -689,9 +701,9 @@ class Builder:
             num(spec("overall_scale_minimum")),
             num(spec("overall_pass_threshold")),
             num(spec("overall_scale_maximum")),
-            num(spec("exam_scale_minimum")),
-            num(spec("exam_pass_threshold")),
-            num(spec("exam_scale_maximum")),
+            column(spec("exam_scale_minimum"), "scale", False),
+            column(spec("exam_pass_threshold"), "scale", False),
+            column(spec("exam_scale_maximum"), "scale", False),
             choice(spec("exam_grading_system")),
             text(spec("other_details")),
         ]
@@ -735,9 +747,9 @@ class Builder:
             ),
             choice(spec("grading_system"), True),
             text(spec("grade"), True),
-            num(spec("scale_minimum")),
-            num(spec("pass_threshold")),
-            num(spec("scale_maximum")),
+            column(spec("scale_minimum"), "scale", False),
+            column(spec("pass_threshold"), "scale", False),
+            column(spec("scale_maximum"), "scale", False),
             choice(spec("honours")),
             choice(spec("exam_type"), True, self.clusters("exam_sectors")),
             text(spec("other_details")),
@@ -775,10 +787,11 @@ class Builder:
         system, grade = v("grading_system"), v("grade")
         low, threshold, high = (v(k) for k in ("scale_minimum", "pass_threshold", "scale_maximum"))
         numeric = f'OR({system}="{higher}",{system}="{lower}")'
-        complete = f'AND(ISNUMBER({low}),ISNUMBER({threshold}),ISNUMBER({high}),{low}<>"",{threshold}<>"",{high}<>"")'
+        bounds = f"AND(ISNUMBER({low}),ISNUMBER({high}))"
+        complete = f"AND({bounds},ISNUMBER({threshold}))"
         terms = [
-            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"{msg["clear_scale"]}",""))',
-            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
+            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),"")',
+            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({bounds},IF(OR({grade}<{low},{grade}>{high}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
             f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}",{grade}<>"{grades["fail"]}"),"{msg["grade_pass"]}","")',
             f'IF(AND({system}="{attendance}",{grade}<>"",{grade}<>"{grades["attended"]}"),"{msg["grade_attended"]}","")',
             f'IF(AND({system}="{letter}",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"{msg["grade_letter"]}","")',

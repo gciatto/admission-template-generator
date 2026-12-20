@@ -429,15 +429,15 @@ degrees:
     exam_scale_minimum:
       header: Exam scale minimum
       example: 0
-      hint: 'Lowest numeric exam value. Italy: 0.'
+      hint: &exam_scale_min 'Minimum value or symbol. Italy numeric example: 0.'
     exam_pass_threshold:
       header: Exam pass threshold
       example: 18
-      hint: &italy_pass 'Passing boundary; highest passing value if lower is better. Italy: 18.'
+      hint: &italy_pass 'Passing value or symbol. If lower is better, give the highest passing value. Italy: 18.'
     exam_scale_maximum:
       header: Exam scale maximum
       example: 30
-      hint: &italy_max 'Highest numeric value, excluding honours. Italy: 30.'
+      hint: &italy_max 'Maximum value or symbol, excluding honours. Italy numeric example: 30.'
     exam_grading_system:
       header: Exam grading system
       options: &grading_systems
@@ -503,8 +503,8 @@ exams:
       options: *grading_systems
       hint: >-
         Carried forward from the previous exam for the same degree. Changing Degree ID loads
-        the linked degree's default. Change it if this exam differs. Numeric needs minimum,
-        pass and maximum; otherwise leave them blank.
+        the linked degree's default. Use numeric bounds for numeric grades. For letter grades,
+        record institutional symbols as given. Pass/fail or attendance: bounds may be blank.
     grade:
       header: Grade
       example: 28
@@ -515,7 +515,7 @@ exams:
     scale_minimum:
       header: Scale minimum
       example: 0
-      hint: 'Lowest numeric grade value. Italy: 0.'
+      hint: *exam_scale_min
     pass_threshold:
       header: Pass threshold
       example: 18
@@ -551,7 +551,6 @@ exams:
     untitled_degree: "Add the title of the linked degree; "
     invalid_scale: "Invalid numeric scale; "
     incomplete_scale: "Complete numeric scale; "
-    clear_scale: "Clear non-numeric scale; "
     grade_outside: "Grade outside range; "
     grade_numeric: "Grade must be numeric; "
     grade_pass: "Grade must be Pass or Fail; "
