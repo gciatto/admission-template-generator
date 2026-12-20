@@ -12,7 +12,7 @@ import yaml
 from test_generate import CONFIG, SOFFICE
 
 from tools import validate as validation
-from tools.build_layout import OVERALL_GRADE, Builder
+from tools.build_layout import INSTRUCTIONS, OVERALL_GRADE, Builder
 from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.validate import main as validate_main
@@ -148,14 +148,48 @@ class PopulationTests(unittest.TestCase):
     def test_pilot_fixtures_validate_without_warnings(self):
         fixtures = sorted(Path(__file__).with_name("fixtures").glob("pilot-*-applicant.yml"))
         self.assertTrue(fixtures)
+        checks = INSTRUCTIONS["summary"]["checks"]
+        failed = set()
         for fixture in fixtures:
             with self.subTest(fixture.name):
                 data = load_applicant(fixture)
+                done = set()
+                # Recorded unsuccessful attempts (#13) must not raise warnings either.
+                for exam in data["sections"]["Exams"]:
+                    system, threshold = exam.get("Grading system"), exam.get("Pass threshold")
+                    if system == "Numeric (higher is better)" and "numeric" not in done:
+                        exam["Grade"] = max(exam["Scale minimum"], threshold - 1)
+                    elif system == "Pass/fail" and "pass/fail" not in done:
+                        exam["Grade"] = "Fail"
+                    else:
+                        continue
+                    done.add("numeric" if system != "Pass/fail" else "pass/fail")
+                    exam["Other details"] = " ".join(
+                        filter(
+                            None, [exam.get("Other details"), "Failed attempt; no credits earned."]
+                        )
+                    )
+                failed |= done
                 programme = data["provenance"]["programme"]
                 template = next(t for t in self.templates if t.name.startswith(programme))
                 target, _ = populate(template, data, self.output / fixture.stem)
                 report = validate(template, target, data, SOFFICE)
                 self.assertEqual((report["errors"], report["warnings"]), ([], []))
+                self.assertEqual(validation.preflight(template, target, SOFFICE)["errors"], [])
+                cached = validation.recalculate(
+                    target, self.output / f"{fixture.stem}-calc", SOFFICE
+                )
+                summary = {
+                    row[0].value: row[4].value
+                    for row in cached["Instructions"].iter_rows(min_col=11, max_col=15)
+                    if row[0].value in report["sections"]
+                }
+                cached.close()
+                self.assertEqual(summary.keys(), report["sections"].keys())
+                for section, message in summary.items():
+                    expected = "ok" if report["sections"][section]["rows"] else "not_started"
+                    self.assertEqual(message, checks[expected], section)
+        self.assertEqual(failed, {"numeric", "pass/fail"})
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_submission_preflight_accepts_excel_save_rewrites(self):
