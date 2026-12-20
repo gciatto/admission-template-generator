@@ -1051,17 +1051,26 @@ class Builder:
                 f'{t["map"]["check"]}{t["end"]},"?*")'
                 for t in ts
             )
+            status_actions = (
+                (f'L{r}="{not_started}"', checks["not_started"]),
+                (f'AND(L{r}="{none}",M{r}>0)', checks["none_conflicts"]),
+                (f'AND(L{r}="{provided}",M{r}=0)', checks["provided_empty"]),
+            )
+            warning = f'IF(N{r}>0,"{checks["warnings"]}","{checks["ok"]}")'
             check = (
-                f'=IF(L{r}="{not_started}","{checks["not_started"]}",'
-                f'IF(AND(L{r}="{none}",M{r}>0),"{checks["none_conflicts"]}",'
-                f'IF(AND(L{r}="{provided}",M{r}=0),"{checks["provided_empty"]}",'
-                f'IF(N{r}>0,"{checks["warnings"]}","{checks["ok"]}"))))'
+                "="
+                + "".join(
+                    f'IF({condition},"{message}"&IF(N{r}>0,CHAR(10)&"{checks["warnings"]}",""),'
+                    for condition, message in status_actions
+                )
+                + warning
+                + ")" * len(status_actions)
             )
             ins.put(f"K{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
         last = 8 + len(categories)
         for r in range(8, last + 1):
             ins.merge(f"O{r}:R{r}")
-        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=30)
+        ins.fmt(f"K8:R{last}", font=body, wrap=True, v="center", height=44)
         for i, n in enumerate(categories):
             # Section names wear their sheet's tab colour.
             tab = self.sheets[n].tab
