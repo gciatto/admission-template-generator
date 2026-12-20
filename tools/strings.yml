@@ -602,7 +602,7 @@ work_experience:
       header: Role / why relevant
       example: Built a reporting tool used to plan production.
       hint: >-
-        Max 300 characters: what you did and why it matters for {topics}.
+        Describe what you did and why it matters for {topics}.
     other_details: *other_details_column
   checks: &period_checks
     end_date: "Add end date; "

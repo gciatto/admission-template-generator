@@ -441,12 +441,8 @@ class Builder:
                 )
             else:
                 s.fmt(rng, numfmt="General" if key == "grade" else "@")
-                limit = 300 if key == "relevance" else 250
-                s.validate(
-                    rng,
-                    {"type": "textLength", "operator": "lessThanOrEqual", "f1": limit},
-                    x["hint"],
-                )
+                if key in ("other_details", "relevance"):
+                    s.fmt(rng, v="top")
             if key in REPEATED_FIELDS.get(section, []):
                 inherit = DEGREE_DEFAULTS.get(key) if section == "exams" else None
                 for r in range(start if inherit else start + 1, end + 1):
@@ -629,13 +625,13 @@ class Builder:
         p.fmt("F8:H12", fill=EXAMPLE)
         p.borders("A7:H12")
         for r, (key, field) in enumerate(details["fields"].items(), PERSONAL_START):
-            rule: dict[str, Any] = {"type": "textLength", "operator": "lessThanOrEqual", "f1": 250}
             if key == "birth_date":
                 p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
-                rule = DATE_RULE
+                p.validate(f"B{r}", DATE_RULE, field["hint"])
             elif key == "citizenship":
-                rule = {"type": "list", "f1": self.add_list(self.countries)}
-            p.validate(f"B{r}", rule, field["hint"])
+                p.validate(
+                    f"B{r}", {"type": "list", "f1": self.add_list(self.countries)}, field["hint"]
+                )
         reference = details["reference_date"]
         p.put("A14", [[reference["label"]]])
         p.merge("C14:H15")
