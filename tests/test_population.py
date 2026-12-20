@@ -146,7 +146,7 @@ class PopulationTests(unittest.TestCase):
                 self.assertIn(f"Exams!{address}: {problem}", errors)
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
-    def test_pilot_fixtures_validate_without_warnings(self):
+    def test_pilot_fixtures_validate_with_warnings_only_for_untitled_rows(self):
         fixtures = sorted(Path(__file__).with_name("fixtures").glob("pilot-*-applicant.yml"))
         self.assertTrue(fixtures)
         checks = INSTRUCTIONS["summary"]["checks"]
@@ -175,7 +175,14 @@ class PopulationTests(unittest.TestCase):
                 template = next(t for t in self.templates if t.name.startswith(programme))
                 target, _ = populate(template, data, self.output / fixture.stem)
                 report = validate(template, target, data, SOFFICE)
-                self.assertEqual((report["errors"], report["warnings"]), ([], []))
+                self.assertEqual(report["errors"], [])
+                # Only untitled, partly filled rows (#11) are flagged, for their missing title.
+                exams = data["sections"]["Exams"]
+                untitled = [("Exams", r) for r, e in enumerate(exams, 10) if "Exam title" not in e]
+                warned = [(w["sheet"], w["row"]) for w in report["warnings"]]
+                self.assertEqual(warned, untitled)
+                for warning in report["warnings"]:
+                    self.assertIn("Missing Exam title", warning["message"])
                 self.assertEqual(validation.preflight(template, target, SOFFICE)["errors"], [])
                 cached = validation.recalculate(
                     target, self.output / f"{fixture.stem}-calc", SOFFICE
@@ -188,7 +195,14 @@ class PopulationTests(unittest.TestCase):
                 cached.close()
                 self.assertEqual(summary.keys(), report["sections"].keys())
                 for section, message in summary.items():
-                    expected = "ok" if report["sections"][section]["rows"] else "not_started"
+                    counts = report["sections"][section]
+                    expected = (
+                        "warnings"
+                        if counts["rows_with_warnings"]
+                        else "ok"
+                        if counts["rows"]
+                        else "not_started"
+                    )
                     self.assertEqual(message, checks[expected], section)
         self.assertEqual(failed, {"numeric", "pass/fail"})
 

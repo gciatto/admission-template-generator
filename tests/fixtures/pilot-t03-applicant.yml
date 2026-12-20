@@ -723,6 +723,8 @@ sections:
     Honours: 'No'
     Exam type: Other
     Other details: Language course. Date not on transcript; estimated as the end of the semester.
+  - Honours: 'No'
+    Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Analisi matematica I
     Degree ID: D002
     Exam date: 2021-10-31
@@ -1002,11 +1004,12 @@ provenance:
   - '#8 semester-end date estimates'
   - '#13 pass/fail result within a numeric degree'
   - two linked degrees
+  - '#11 untitled partly filled exam row'
   cleanup:
   - Removed Expected graduation from graduated degrees and added exam defaults to the minor.
   - Replaced invented day-by-day exam dates with semester-end estimates.
   - Recorded Pass. as Pass under Pass/fail and numbered repeated course titles.
   - Fixed title typos; reclassified mathematics and psychology exams as Other and business planning as
     Business & management.
-  - Dropped an untitled exam row that only held notes.
+  - Kept an untitled exam row that only holds Honours and a note, as a partly filled row.
   - Explained hours per credit as contact hours and removed an unhelpful language note.

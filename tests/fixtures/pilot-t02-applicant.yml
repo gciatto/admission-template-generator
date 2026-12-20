@@ -24,6 +24,9 @@ sections:
     Overall grade scale minimum: 0
     Overall grade pass threshold: 2
     Overall grade scale maximum: 4
+    Exam scale minimum: F
+    Exam pass threshold: E
+    Exam scale maximum: A
     Exam grading system: Letter grade
     Other details: 'Overall grade: cumulative GPA on a 4.00 scale. Hours per credit as stated by the applicant.'
   Exams:
@@ -34,6 +37,9 @@ sections:
     Grade: A-
     Honours: Not applicable
     Exam type: Computer science
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
   - Exam title: Computer Programming
     Degree ID: D001
     Credits: 5
@@ -41,6 +47,9 @@ sections:
     Grade: A-
     Honours: Not applicable
     Exam type: Computer science
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
   - Exam title: Differential and Integral Calculus
     Degree ID: D001
     Credits: 6
@@ -49,6 +58,9 @@ sections:
     Honours: Not applicable
     Exam type: Other
     Other details: Mathematics.
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
   - Exam title: Curricular Internship
     Degree ID: D001
     Credits: 6
@@ -112,8 +124,40 @@ sections:
     Listening self-assessment: C1
     Evidence route: English-taught qualification
     Other details: Bachelor's degree D001 was taught fully in English.
-  Experiences abroad: []
-  Training: []
+  Experiences abroad:
+  - Experience type: Study exchange
+    Host organisation: Universidade do Minho
+    Host country: PT — Portugal
+    Host city: Braga
+    Participation: In person
+    Start date: 2019-04-24
+    End date: 2019-09-10
+    Ongoing?: 'No'
+    Role / why relevant: Erasmus semester taking information systems courses.
+  Training:
+  - Activity title: Mandatory summer internship
+    Activity type: External internship
+    Institution: Ege Yazılım A.Ş.
+    Country: TR — Türkiye
+    Start date: 2019-09-14
+    End date: 2019-11-05
+    Ongoing?: 'No'
+    Total hours: 320
+    Completion: Completed
+    Part of main degree?: 'Yes'
+    Role / why relevant: Supported requirements analysis for an internal banking application.
+    Other details: Recorded as the pass/fail internship EX004.
+  - Activity title: Product ownership course
+    Activity type: Professional course
+    Institution: Agile training provider
+    Country: TR — Türkiye
+    Start date: 2022-05-20
+    End date: 2022-05-21
+    Ongoing?: 'No'
+    Total hours: 16
+    Completion: Completed
+    Part of main degree?: 'No'
+    Role / why relevant: Two-day course taken before starting as product owner.
   Other activities:
   - Activity title: Hiking
     Activity type: Other
@@ -139,10 +183,11 @@ provenance:
     their scale, keeping maximum, threshold, failing and withdrawn grades.
   covers:
   - '#8 undated exams'
-  - '#12 letter grades without numeric bounds'
+  - '#12 letter grades with symbolic bounds F, E, A'
   cleanup:
   - Set the reference date to the date the form was filled; it still held the example's date.
-  - Removed notes and training rows copied from the example applicant, and a joke Experiences abroad row.
+  - Removed notes copied from the example applicant; replaced its copied training rows and a joke Experiences
+    abroad row with plausible entries of the same kind.
   - Removed exam dates copied from the example; they fell before enrolment.
   - Used letter grading on the degree, upper-case letter grades and Pass for the internship.
   - Reclassified Calculus as Other (Mathematics) and Programming as Computer science.

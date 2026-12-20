@@ -907,6 +907,7 @@ sections:
     Honours: 'No'
     Exam type: Computer science
     Other details: Date not on transcript; estimated as the end of the semester.
+  - Degree ID: D001
   Work experience:
   - Position: Product Designer (remote)
     Employer: Nordlicht Software GmbH
@@ -1048,11 +1049,12 @@ provenance:
   covers:
   - '#8 undated and estimated exam dates'
   - '#18 native declaration without further evidence'
+  - '#11 untitled partly filled exam row'
   cleanup:
   - Removed the Expected graduation dates entered for graduated degrees.
   - Declared hours per credit on the second degree instead of inheriting them.
   - Replaced approximate semester dates with semester-end estimates; summer-term exams left undated.
   - Explained every Other exam type.
   - Moved work experience to start at the first row and rewrote reviewer-style notes as facts.
-  - Dropped an untitled exam row that only held a Degree ID.
+  - Kept an untitled exam row that only holds a Degree ID, as a partly filled row.
   - Kept the native Persian declaration with no further evidence.

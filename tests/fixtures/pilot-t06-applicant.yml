@@ -23,6 +23,9 @@ sections:
     Overall grade scale minimum: 0
     Overall grade pass threshold: 2
     Overall grade scale maximum: 4
+    Exam scale minimum: F
+    Exam pass threshold: E
+    Exam scale maximum: A
     Exam grading system: Letter grade
     Other details: 'Overall grade: CGPA on a 4.00 scale. Exams are scored out of 100 and recorded as letter
       grades A to F; W means withdrawn. Hours per credit are not published. Earned credits exceed the
@@ -34,6 +37,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: F
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Failed; no credits earned. Date not on transcript.
@@ -42,6 +48,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities. Date not on transcript.
@@ -50,6 +59,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -58,6 +70,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -66,6 +81,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Communication. Date not on transcript.
@@ -74,6 +92,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Retake of EX001. Date not on transcript.
@@ -82,6 +103,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Communication. Date not on transcript.
@@ -90,6 +114,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -98,6 +125,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -106,6 +136,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: C-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -114,6 +147,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Physics
     Other details: Date not on transcript.
@@ -122,6 +158,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -130,6 +169,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -138,6 +180,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Date not on transcript.
@@ -146,6 +191,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: C+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -154,6 +202,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -162,6 +213,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: W
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Withdrawn; no credits earned. Date not on transcript.
@@ -170,6 +224,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -178,6 +235,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: C-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -186,6 +246,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Humanities. Date not on transcript.
@@ -194,6 +257,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -202,6 +268,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: W
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Withdrawn; no credits earned. Date not on transcript.
@@ -210,6 +279,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Retake of EX022. Date not on transcript.
@@ -218,6 +290,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -226,6 +301,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -234,6 +312,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Communication. Date not on transcript.
@@ -242,6 +323,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -250,6 +334,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -258,6 +345,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: C+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Accounting. Date not on transcript.
@@ -266,6 +356,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -274,6 +367,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -282,6 +378,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -290,6 +389,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: W
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Withdrawn; no credits earned. Date not on transcript.
@@ -298,6 +400,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B+
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -306,6 +411,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -314,6 +422,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: C-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Retake of EX033. Date not on transcript.
@@ -322,6 +433,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -330,6 +444,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: C-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Mathematics
     Other details: Retake of EX017. Date not on transcript.
@@ -338,6 +455,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Natural sciences. Date not on transcript.
@@ -346,6 +466,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -354,6 +477,9 @@ sections:
     Credits: 4
     Grading system: Letter grade
     Grade: B-
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Other
     Other details: Language course. Date not on transcript.
@@ -362,6 +488,9 @@ sections:
     Credits: 6
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -370,6 +499,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: B
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
@@ -378,6 +510,9 @@ sections:
     Credits: 3
     Grading system: Letter grade
     Grade: A
+    Scale minimum: F
+    Pass threshold: E
+    Scale maximum: A
     Honours: Not applicable
     Exam type: Computer science
     Other details: Date not on transcript.
