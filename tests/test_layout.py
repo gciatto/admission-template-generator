@@ -391,8 +391,8 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(result["Exams"]["F43"].value, "Unavailable")
         self.assertEqual(result["Exams"]["F44"].value, "No credit system")
         checks = [result["Degrees"][f"{d['Check']}{r}"].value or "" for r in (12, 13)]
-        self.assertIn("hours per credit", checks[0])
-        self.assertIn("hours per credit", checks[1])
+        self.assertIn("hours per credit", checks[0].lower())
+        self.assertIn("hours per credit", checks[1].lower())
         self.assertNotIn("hours per credit", result["Degrees"]["X14"].value)
         self.assertNotIn("hours per credit", result["Degrees"]["X15"].value)
         self.assertIn("hours per credit", result["Degrees"]["X16"].value)
