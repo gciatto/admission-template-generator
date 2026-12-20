@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import re
 import shutil
 import subprocess
 import tempfile
@@ -64,16 +65,22 @@ def formula_errors(workbook):
     ]
 
 
+def excel_form(value):
+    """Drop the optional sheet-name quotes that a plain Excel save removes."""
+    return re.sub(r"'([A-Za-z_][\w.]*)'!", r"\1!", value) if isinstance(value, str) else value
+
+
 def validation_rules(sheet, address):
+    # Excel omits attributes left at their defaults.
     return {
         (
             rule.type,
-            rule.operator,
+            rule.operator or "between",
             rule.formula1,
             rule.formula2,
             rule.allowBlank,
             rule.showErrorMessage,
-            rule.errorStyle,
+            rule.errorStyle or "stop",
         )
         for rule in sheet.data_validations.dataValidation
         if address in rule
@@ -118,20 +125,21 @@ def preflight(template, submission, executable=None):
                         prefix = f"{sheet.title}!{address}: "
                         if current.protection.locked != cell.protection.locked:
                             errors.append(prefix + "lock flag changed")
-                        if (
-                            cell.has_style
-                            and current.number_format.lower() != cell.number_format.lower()
-                        ):
+                        if cell.has_style and current.number_format.lower().replace(
+                            "\\", ""
+                        ) != cell.number_format.lower().replace("\\", ""):
                             errors.append(prefix + "format changed")
                         if validation_rules(sheet, address) != validation_rules(submitted, address):
                             errors.append(prefix + "validation changed")
                         if (
                             cell.protection.locked
                             and cell.data_type == "f"
-                            and current.value != cell.value
+                            and excel_form(current.value) != excel_form(cell.value)
                         ):
                             errors.append(prefix + "protected formula changed")
-                        elif current.data_type == "f" and current.value != cell.value:
+                        elif current.data_type == "f" and excel_form(current.value) != excel_form(
+                            cell.value
+                        ):
                             errors.append(prefix + "unexpected formula")
                         if sheet.title == "Lists" and current.value != cell.value:
                             errors.append(prefix + "dropdown source changed")
