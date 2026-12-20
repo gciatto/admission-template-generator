@@ -70,6 +70,31 @@ class LayoutTests(unittest.TestCase):
             result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_optional_exam_date_remains_an_iso_date(self):
+        xlsx = build(CONFIG, self.root / "input")
+        workbook = openpyxl.load_workbook(xlsx)
+        exams = workbook["Exams"]
+        cases = (None, datetime(2026, 2, 12), datetime(2026, 2, 28),
+                 datetime(2026, 6, 30), datetime(2026, 8, 31), "unknown")
+        for row, value in enumerate(cases, 10):
+            exams[f"B{row}"] = "Example exam"
+            exams[f"D{row}"] = value
+            self.assertEqual(exams[f"D{row}"].number_format, "yyyy-mm-dd")
+        self.assertIn("academic year", exams["D8"].value)
+        self.assertIn("enrolment", exams["D8"].value)
+        self.assertIn("graduation", exams["D8"].value)
+        workbook.save(xlsx)
+        workbook.close()
+        result = openpyxl.load_workbook(self.recalculate(xlsx) / xlsx.name, data_only=True)
+        for row, value in enumerate(cases, 10):
+            with self.subTest(value=value):
+                self.assertEqual(result["Exams"][f"D{row}"].value, value)
+                warning = result["Exams"][f"O{row}"].value
+                self.assertNotIn("Missing Exam date", warning)
+                self.assertEqual("Invalid date: Exam date" in warning, value == "unknown")
+        result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
