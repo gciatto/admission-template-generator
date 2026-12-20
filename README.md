@@ -125,10 +125,10 @@ Always use the awarding institution’s actual grading rules and formal duration
 
 ![First columns of the blank Exams sheet: pink examples, blue guidance, yellow inputs and grey calculated IDs.](docs/images/exams-preview.png)
 
-[GC's populated examples](https://github.com/gciatto/admission-template-generator/releases)
-will be attached as `example-*.xlsx` from the next release. They use partially
-randomized personal details and exam dates, with missing information left visible
-as warnings.
+[Populated examples](https://github.com/gciatto/admission-template-generator/releases)
+are attached as `example-<applicant>-*.xlsx`, one set per fixture in `tests/fixtures`.
+GC's examples fill both programmes and use partially randomized personal details and
+exam dates. Each anonymized pilot example fills the programme its tester applied to.
 
 ## Development
 

@@ -12,7 +12,7 @@ This repository builds blank applicant evidence workbooks for master's admission
   except the user-authorized test profile `tests/fixtures/gc-applicant.yml` and the
   user-authorized anonymized pilot fixtures `tests/fixtures/pilot-*-applicant.yml`.
   Raw evidence, credentials and filled workbooks must not be committed.
-  User-authorized `example-` workbooks from this fixture may be generated,
+  User-authorized `example-` workbooks from these fixtures may be generated,
   validated, uploaded as the GitHub Actions artifact `applicant-examples`, and
   attached to GitHub releases.
 - Yellow inherited defaults must stay editable. IDs, lookups, durations and checks
