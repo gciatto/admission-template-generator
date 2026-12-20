@@ -709,7 +709,7 @@ class Builder:
             id_column(spec, "EX"),
             text(spec("exam_title"), True),
             degree_ids,
-            date(spec("exam_date"), True),
+            date(spec("exam_date")),
             num(spec("credits"), True),
             calc(
                 spec("hours_per_credit"),
