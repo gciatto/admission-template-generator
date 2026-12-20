@@ -365,7 +365,18 @@ class Builder:
         s.fmt(f"A{start}:{last}{end}", fill=INPUT, v="center", wrap=True)
         s.put(
             f"A{header}",
-            [[x["h"] + (WORKBOOK["required_mark"] if x.get("req") else "") for x in cols]],
+            [
+                [
+                    x["h"]
+                    + (
+                        WORKBOOK["required_mark"]
+                        if x.get("req")
+                        and (section != "language_skills" or x["key"] in ("language", "native"))
+                        else ""
+                    )
+                    for x in cols
+                ]
+            ],
         )
         s.fmt(
             f"A{header}:{last}{header}",
@@ -499,6 +510,8 @@ class Builder:
                 if not x.get("req"):
                     continue
                 missing = f'{v(x["key"])}=""'
+                if section == "language_skills" and x["key"] not in ("language", "native"):
+                    missing = f'AND({missing},{v("native")}<>"{YES}")'
                 if section == "degrees" and x["key"] in ("total_credits", "credits_acquired"):
                     exempt = (
                         f'AND({v("total_credits")}="",{v("credits_acquired")}="",'

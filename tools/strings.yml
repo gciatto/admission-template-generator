@@ -648,7 +648,7 @@ language_skills:
       header: Native?
       options: *yes_no
       example: 'No'
-      hint: Native is not a CEFR certificate level.
+      hint: 'Select Yes to declare a native language. For No, fill the levels and evidence route.'
     certified_cefr:
       header: Certified CEFR
       options: [A1, A2, B1, B2, C1, C2, Not assessed, *other, Not stated]
@@ -661,7 +661,7 @@ language_skills:
       skills: [Speaking, Reading, Writing, Listening]
       options: [A1, A2, B1, B2, C1, C2, Not assessed, *other]
       example: B2
-      hint: 'Your own CEFR level, e.g. from your Europass CV. Native language: Not assessed.'
+      hint: 'Your own CEFR level, e.g. from your Europass CV. Optional for native speakers.'
     evidence_route:
       header: Evidence route
       options:
@@ -671,7 +671,7 @@ language_skills:
         - Native declaration
         - Self-assessment only
         - *other
-      hint: Select the evidence you actually submit.
+      hint: Select the evidence you submit. For a native declaration, leave blank or select Native declaration.
     certificate_type:
       header: Certificate type
       options: [IELTS, TOEFL, Cambridge, University language centre, *other, Not applicable]
