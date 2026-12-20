@@ -177,6 +177,37 @@ class LayoutTests(unittest.TestCase):
         result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_partial_rows_have_ids_checks_and_summary_counts(self):
+        xlsx = build(CONFIG, self.root / "input")
+        workbook = openpyxl.load_workbook(xlsx)
+        workbook["Degrees"]["W10"] = "Degree notes only"
+        exams = workbook["Exams"]
+        exams["N10"] = "Exam notes only"
+        exams["C11"] = "D001"
+        exams["E12"] = 0
+        exams["I13"] = 0
+        exams["B15"] = "Ordinary exam"
+        exams["B16"] = "Then cleared"
+        exams["B16"] = None
+        workbook.save(xlsx)
+        workbook.close()
+        result = openpyxl.load_workbook(self.recalculate(xlsx) / xlsx.name, data_only=True)
+        self.assertEqual(result["Degrees"]["A10"].value, "D001")
+        self.assertIn("Missing Degree title", result["Degrees"]["X10"].value)
+        exams = result["Exams"]
+        for row in (10, 11, 12, 13):
+            self.assertEqual(exams[f"A{row}"].value, f"EX{row - 9:03}")
+            self.assertIn("Missing Exam title", exams[f"O{row}"].value)
+        self.assertIn("linked degree", exams["O11"].value)
+        for row in (14, 16):
+            self.assertFalse(exams[f"A{row}"].value)
+            self.assertFalse(exams[f"O{row}"].value)
+        self.assertEqual(exams["A15"].value, "EX006")
+        self.assertEqual(result["Instructions"]["M10"].value, 5)
+        self.assertEqual(result["Instructions"]["N10"].value, 5)
+        result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_creditless_programmes_and_awards_do_not_require_inapplicable_periods(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
