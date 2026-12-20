@@ -300,15 +300,16 @@ class LayoutTests(unittest.TestCase):
             ("Numeric (higher is better)", 17, 0, 18, 30, ""),
             ("Numeric (lower is better)", 5, 1, 4, 5, ""),
             ("Pass/fail", "Pass", None, None, None, ""),
-            ("Pass/fail", 1, None, None, None, "grade must be Pass or Fail"),
-            ("Pass/fail", "Pass", 0, 1, 1, "Clear non-numeric scale"),
+            ("Pass/fail", 1, None, None, None, "Grade must be Pass or Fail"),
+            ("Pass/fail", "Pass", 0, 1, 1, ""),
             ("Pass/fail", "Fail", None, None, None, ""),
             ("Letter grade", "A+", None, None, None, ""),
+            ("Letter grade", "A+", "E", "C", "A+", ""),
             ("Letter grade", "W", None, None, None, ""),
             ("Letter grade", "F", None, None, None, ""),
             ("Letter grade", "28", None, None, None, "Grade must be a letter grade"),
             ("Attendance only", "Attended", None, None, None, ""),
-            ("Attendance only", "A", None, None, None, "grade must be Attended"),
+            ("Attendance only", "A", None, None, None, "Grade must be Attended"),
             ("Other", "Distinction", None, None, None, ""),
             ("Numeric (higher is better)", 0, -10, 0, 10, ""),
             ("Numeric (higher is better)", 30, 0, 18, 30, ""),
@@ -468,6 +469,8 @@ class LayoutTests(unittest.TestCase):
             ex[e["Exam type"] + "10"] = "Computer science"
             ex[e["Scale minimum"] + "10"], ex[e["Scale maximum"] + "10"] = 0, 30
             ex["B11"] = "Second exam"
+            ex["B12"], ex["G12"] = "One pass/fail exam", "Pass/fail"
+            ex["B13"], ex["G13"] = "Back to numeric", "Numeric (higher is better)"
             wb["Instructions"][REFERENCE_CELL] = datetime(2026, 11, 20)
             work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
             work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
@@ -497,6 +500,10 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex["C11"].value, "D001")
         self.assertEqual(ex[e["Scale maximum"] + "11"].value, 30)
         self.assertEqual(ex[e["Grading system"] + "10"].value, "Numeric (higher is better)")
+        for field in ("Scale minimum", "Pass threshold", "Scale maximum"):
+            self.assertFalse(ex[e[field] + "12"].value)
+        self.assertEqual(ex[e["Scale minimum"] + "13"].value, 0)
+        self.assertEqual(ex[e["Scale maximum"] + "13"].value, 110)
         self.assertAlmostEqual(work["I10"].value, 3, delta=0.1)
 
         wb = openpyxl.load_workbook(out / "changed.xlsx", data_only=True)

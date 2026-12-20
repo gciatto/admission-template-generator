@@ -256,7 +256,7 @@ class GeneratorTests(unittest.TestCase):
         exam_fields = {c.value for c in wb["Exams"][9]}
         self.assertNotIn("Result *", exam_fields)
         self.assertNotIn("Result date *", exam_fields)
-        self.assertIn("Exam date *", exam_fields)
+        self.assertIn("Exam date", exam_fields)
 
     def test_removed_fields_and_personal_details(self):
         wb = Builder(self.config).build()
