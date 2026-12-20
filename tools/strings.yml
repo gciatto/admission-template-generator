@@ -164,10 +164,12 @@ instructions:
     - title: >-
         Help us assess your eligibility and your merit by
         reporting (and by classifying) relevant degrees of yours
-        and the exams you passed to get them
+        and their recorded exam results
       text: >-
-        Use the 'Degrees' and 'Exams' sheets to declare all your degrees and passed exams relevant to {topics}.
-        Do not report failed attempts.
+        Use the 'Degrees' and 'Exams' sheets to declare all your degrees and exam results relevant to {topics}.
+        You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
+        give the outcome (passed, failed or withdrawn) in Other details. Keep unsuccessful attempts
+        out of the earned total in Degrees.
         Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
@@ -182,7 +184,7 @@ instructions:
         (laurea, laurea magistrale, laurea magistrale a ciclo unico),
         as well as the offical degree class
         (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
-        and the official scientific-disciplinary sector (SSD) of each exam you passed
+        and the official scientific-disciplinary sector (SSD) of each listed exam
         (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
         Use the Legend sheets to find the closest degree and exam type for your case,
         and report them accordingly in the 'Degrees' and 'Exams' sheets.
@@ -467,8 +469,8 @@ exams:
   name: Exams
   title: Exams
   note: >-
-    Passed exams only: ideally all passed exams for every degree; include those relevant
-    to eligibility and merit. Classify honestly using Legend - Exam types; the committee
+    Report results relevant to eligibility and merit, including recorded unsuccessful attempts.
+    Classify honestly using Legend - Exam types; the committee
     will verify classifications. Degree ID-fields load editable exam grading defaults.
   columns:
     id: *id_column
@@ -492,7 +494,7 @@ exams:
     credits:
       header: Credits
       example: 6
-      hint: 'Course credits in the degree''s system (Italy: CFU).'
+      hint: 'Course credit value in the degree''s system (Italy: CFU). Failed or withdrawn attempts do not earn these credits.'
     hours_per_credit:
       header: *hours_per_credit
       hint: From the linked degree.
@@ -507,8 +509,9 @@ exams:
       header: Grade
       example: 28
       hint: >-
-        Passed exams only. Numeric: the recorded grade (30 e lode: 30, Honours Yes).
-        Pass/fail: Pass. Attendance only: Attended. Letter/other: as recorded.
+        Enter the recorded grade, even below the pass mark (30 e lode: 30, Honours Yes).
+        Pass/fail: Pass or Fail. Attendance only: Attended. For ambiguous grades, state the
+        outcome in Other details.
     scale_minimum:
       header: Scale minimum
       example: 0
@@ -537,6 +540,7 @@ exams:
       hint: 'Other: explain. Same activity elsewhere: cite its ID-field (e.g. Also AB001).'
   grades:
     pass: Pass
+    fail: Fail
     attended: Attended
   # Check-message words that highlight the grade or scale cells in red.
   highlight:
@@ -550,10 +554,9 @@ exams:
     clear_scale: "Clear non-numeric scale; "
     grade_outside: "Grade outside range; "
     grade_numeric: "Grade must be numeric; "
-    grade_pass: "Passed exams only: grade must be Pass; "
-    grade_attended: "Passed exams only: grade must be Attended; "
+    grade_pass: "Grade must be Pass or Fail; "
+    grade_attended: "Grade must be Attended; "
     grade_letter: "Grade must be a letter grade; "
-    grade_below_threshold: "Passed exams only: grade does not meet pass threshold; "
 
 work_experience:
   name: Work experience

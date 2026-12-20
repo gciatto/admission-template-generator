@@ -779,10 +779,9 @@ class Builder:
         terms = [
             f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),IF(OR({low}<>"",{threshold}<>"",{high}<>""),"{msg["clear_scale"]}",""))',
             f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({complete},IF(OR({grade}<{low},{grade}>{high}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
-            f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}"),"{msg["grade_pass"]}","")',
+            f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}",{grade}<>"{grades["fail"]}"),"{msg["grade_pass"]}","")',
             f'IF(AND({system}="{attendance}",{grade}<>"",{grade}<>"{grades["attended"]}"),"{msg["grade_attended"]}","")',
             f'IF(AND({system}="{letter}",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"{msg["grade_letter"]}","")',
-            f'IF(AND({numeric},ISNUMBER({grade}),{grade}<>"",{complete}),IF(OR(AND({system}="{higher}",{grade}<{threshold}),AND({system}="{lower}",{grade}>{threshold})),"{msg["grade_below_threshold"]}",""),"")',
         ]
         return "&".join(terms)
 
