@@ -471,6 +471,10 @@ class LayoutTests(unittest.TestCase):
             ex["B11"] = "Second exam"
             ex["B12"], ex["G12"] = "One pass/fail exam", "Pass/fail"
             ex["B13"], ex["G13"] = "Back to numeric", "Numeric (higher is better)"
+            for row in range(16, 20):
+                ex[f"B{row}"] = "Scale override and restore"
+            ex["C16"], ex["K16"], ex["K18"] = "D001", 50, 110
+            self.assertFalse(ex["K19"].protection.locked)
             wb["Instructions"][REFERENCE_CELL] = datetime(2026, 11, 20)
             work["B10"], work["F10"] = "Test role", datetime(2026, 1, 1)
             work["G10"], work["H10"] = datetime(2026, 3, 31), "No"
@@ -504,6 +508,8 @@ class LayoutTests(unittest.TestCase):
             self.assertFalse(ex[e[field] + "12"].value)
         self.assertEqual(ex[e["Scale minimum"] + "13"].value, 0)
         self.assertEqual(ex[e["Scale maximum"] + "13"].value, 110)
+        self.assertEqual(ex["K17"].value, 50)
+        self.assertEqual(ex["K19"].value, 110)
         self.assertAlmostEqual(work["I10"].value, 3, delta=0.1)
 
         wb = openpyxl.load_workbook(out / "changed.xlsx", data_only=True)
