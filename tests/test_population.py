@@ -15,6 +15,7 @@ from tools import validate as validation
 from tools.build_layout import INSTRUCTIONS, OVERALL_GRADE, Builder
 from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
+from tools.populate import main as populate_main
 from tools.validate import main as validate_main
 from tools.validate import validate
 
@@ -325,6 +326,45 @@ class PopulationTests(unittest.TestCase):
         self.assertEqual(exit_status.exception.code, 0)
         check.assert_called_once_with(template, target, data, None)
         self.assertEqual(yaml.safe_load(report.read_text())["workbooks"], [result])
+
+    def test_example_clis_keep_one_tagged_set_per_applicant(self):
+        template = self.templates[0]
+        programme = template.name.removesuffix("-ay27-28-applicant-template.xlsx")
+        fixtures = []
+        for tag, extra in (("one", {"provenance": {"programme": programme}}), ("two", {})):
+            path = self.output / f"{tag}-applicant.yml"
+            path.write_text(yaml.safe_dump({**applicant(), **extra}), encoding="utf-8")
+            fixtures.append(path)
+        populated = self.output / "populated"
+        argv = ["populate", *map(str, fixtures), "--templates-dir", str(template.parent)]
+        with patch("sys.argv", [*argv, "--output-dir", str(populated)]):
+            populate_main()
+        names = sorted(p.name for p in populated.glob("example-*.xlsx"))
+        self.assertEqual(
+            names,
+            sorted(
+                [f"example-one-{template.name}"] + [f"example-two-{t.name}" for t in self.templates]
+            ),
+        )
+        argv = [
+            "validate",
+            *map(str, fixtures),
+            "--templates-dir",
+            str(template.parent),
+            "--populated-dir",
+            str(populated),
+            "--report",
+            str(self.output / "validation.yml"),
+        ]
+        result = {"status": "passed", "errors": [], "warnings": []}
+        with (
+            patch("sys.argv", argv),
+            patch("tools.validate.validate", return_value=result) as check,
+            self.assertRaises(SystemExit),
+        ):
+            validate_main()
+        calls = sorted((c.args[0].name, c.args[1].name) for c in check.call_args_list)
+        self.assertEqual(calls, sorted((name.split("-", 2)[2], name) for name in names))
 
     def test_self_certified_fixture_reconciles_component_credits_and_cgpa(self):
         data = load_applicant(Path(__file__).parent / "fixtures/gc-applicant.yml")
