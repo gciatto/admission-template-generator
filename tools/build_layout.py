@@ -454,7 +454,12 @@ class Builder:
                     x["hint"],
                 )
             else:
-                s.fmt(rng, numfmt="General" if key == "grade" or x["type"] == "scale" else "@")
+                s.fmt(
+                    rng,
+                    numfmt="General"
+                    if key in ("grade", "hours_per_credit") or x["type"] == "scale"
+                    else "@",
+                )
                 if key in ("other_details", "relevance"):
                     s.fmt(rng, v="top")
             if key in REPEATED_FIELDS.get(section, []):
@@ -673,6 +678,7 @@ class Builder:
         sh, names = self.sheets, self.names
         degrees, exams = STRINGS["degrees"], STRINGS["exams"]
         dc = degrees["checks"]
+        unavailable, creditless = degrees["hours_answers"]
         heading(sh[names["degrees"]], degrees["title"], degrees["note"])
         self.declare(sh[names["degrees"]])
         spec = specs("degrees")
@@ -694,7 +700,7 @@ class Builder:
                 ),
             ),
             choice(spec("degree_type"), True, degree_types),
-            num(spec("hours_per_credit")),
+            text(spec("hours_per_credit"), True),
             num(spec("total_credits"), True),
             num(spec("credits_acquired"), True),
             num(spec("overall_grade")),
@@ -724,7 +730,10 @@ class Builder:
                     f'IF(AND({v("graduation_date")}<>"",{v("graduation_date")}<{v("enrolment_date")}),"{dc["graduation_before_enrolment"]}","")'
                 ),
                 lambda r, m, v: (
-                    f'IF(AND({v("hours_per_credit")}="",{v("other_details")}=""),"{dc["hours_per_credit"]}","")'
+                    f'IF(AND({v("hours_per_credit")}<>"",{v("hours_per_credit")}<>"{unavailable}",'
+                    f'{v("hours_per_credit")}<>"{creditless}",'
+                    f"OR(NOT(ISNUMBER({v('hours_per_credit')})),{v('hours_per_credit')}<0)),"
+                    f'"{dc["hours_per_credit"]}","")'
                 ),
                 lambda r, m, v: self.overall_grade_check(v),
             ],

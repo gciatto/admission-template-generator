@@ -173,6 +173,16 @@ instructions:
         Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
+    - title: Report hours per credit
+      text: >-
+        Enter the awarding institution’s published hours per credit on Degrees when available.
+        For a documented estimate, divide scheduled class hours by course credits and multiply by 3
+        for typical coursework or by 2 for primarily practical work. Explain the source or method in
+        Other details. A contact-hours-only figure is acceptable if labelled there.
+        At Bologna, a CFU represents about 25 hours. ECTS commonly represents 25–30 hours per credit
+        (https://education.ec.europa.eu/sites/default/files/document-library-docs/ects-users-guide_en.pdf#page=10).
+        See https://en.wikipedia.org/wiki/Course_credit for background.
+        Enter Unavailable or No credit system where applicable and explain why. Exams show the linked degree’s answer.
     - title: Classify exams and degrees honestly and consistently
       text: >-
         Degree and exam type classifications are crucial for the timely and fair evaluation
@@ -385,8 +395,8 @@ degrees:
       header: &hours_per_credit Hours per credit
       example: 25
       hint: >-
-        Hours per credit in this qualification's system. State workload or contact hours in
-        Other details. Italian CFU default: 25 study hours.
+        Enter a number, Unavailable or No credit system. Explain the source, workload estimate
+        or contact-hours basis in Other details. See Report hours per credit in Instructions.
     total_credits:
       header: Total credits in the programme
       example: 180
@@ -456,11 +466,12 @@ degrees:
       hint: >-
         Identify the overall grade measure, source and scale direction. Explain missing values
         or Other types.
+  hours_answers: [Unavailable, No credit system]
   checks:
     graduation_date: "Add graduation date; "
     expected_graduation: "Add expected graduation; "
     graduation_before_enrolment: "Graduation before enrolment; "
-    hours_per_credit: "Add hours per credit or explain in Other details; "
+    hours_per_credit: "Enter numeric hours per credit, Unavailable or No credit system; "
     overall_measure: "Identify overall grade measure and source in Other details; "
     overall_scale_invalid: "Invalid overall grade scale; "
     overall_outside: "Overall grade outside range; "
@@ -499,7 +510,7 @@ exams:
       hint: 'Course credit value in the degree''s system (Italy: CFU). Failed or withdrawn attempts do not earn these credits.'
     hours_per_credit:
       header: *hours_per_credit
-      hint: From the linked degree.
+      hint: Read from Degrees. See Report hours per credit in Instructions for the estimate.
     grading_system:
       header: Grading system
       options: *grading_systems
