@@ -293,17 +293,22 @@ class GeneratorTests(unittest.TestCase):
             self.assertNotIn(removed, text)
         self.assertEqual(wb["Legend - Degree types"]["A6"].value, "Degree type")
         self.assertEqual(wb["Legend - Exam types"]["A6"].value, "Exam type")
-        self.assertEqual(
-            [c.value for row in wb["Lists"] for c in row if c.value in QUALIFICATIONS],
+        self.assertIn(
             QUALIFICATIONS,
+            [[c.value for c in column if c.value] for column in wb["Lists"].iter_cols()],
         )
         self.assertIn(
             "Doctorate / PhD / third-cycle qualification\n(dottorato di ricerca)", QUALIFICATIONS
         )
-        degree_fields = {c.value for c in wb["Degrees"][9]}
-        self.assertIn("Overall grade scale maximum", degree_fields)
-        self.assertIn("Exam scale maximum", degree_fields)
+        degree_fields = [c.value for c in wb["Degrees"][9]]
+        self.assertIn("Overall grade scale maximum *", degree_fields)
+        self.assertLess(
+            degree_fields.index("Exam grading system *"),
+            degree_fields.index("Exam scale minimum *"),
+        )
         exam_fields = {c.value for c in wb["Exams"][9]}
+        for field in ("Scale minimum *", "Pass threshold *", "Scale maximum *", "Honours *"):
+            self.assertIn(field, exam_fields)
         self.assertNotIn("Result *", exam_fields)
         self.assertNotIn("Result date *", exam_fields)
         self.assertIn("Exam date", exam_fields)

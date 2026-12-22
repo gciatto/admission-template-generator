@@ -123,6 +123,7 @@ class LayoutTests(unittest.TestCase):
                 route = fields["Evidence route"]
                 sheet[f"{route}11"] = "Native declaration"
                 sheet[f"{route}12"] = sheet[f"{route}13"] = "Language certificate"
+                sheet[f"{fields['Certificate type']}13"] = "Cambridge"
                 sheet[f"{fields['Issuer']}13"] = "Example institution"
                 sheet[f"{fields['Certificate date']}13"] = datetime(2026, 1, 1)
                 sheet[f"{fields['Certified CEFR']}13"] = "B2"
@@ -136,7 +137,7 @@ class LayoutTests(unittest.TestCase):
                 sheet = result[name]
                 for row in (10, 11, 13):
                     self.assertFalse(sheet[f"{check}{row}"].value)
-                self.assertIn("Add certificate issuer and date", sheet[f"{check}12"].value)
+                self.assertIn("Add certificate type, issuer and date", sheet[f"{check}12"].value)
                 self.assertIn("Missing Certified CEFR", sheet[f"{check}14"].value)
                 self.assertIn("Missing Evidence route", sheet[f"{check}14"].value)
                 result.close()
@@ -242,6 +243,62 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(exams["A15"].value, "EX006")
         self.assertEqual(result["Applicant info & summary"]["C22"].value, 5)
         self.assertEqual(result["Applicant info & summary"]["D22"].value, 5)
+        result.close()
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_degree_grades_are_required_but_accept_explicit_none(self):
+        path = build(CONFIG, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        degrees, exams = wb["Degrees"], wb["Exams"]
+        d, e = headers(degrees), headers(exams)
+        degrees[f"{d['Degree title']}10"] = "Title only"
+        complete = {
+            "Degree title": "Doctorate without grades",
+            "Qualification level": "Other",
+            "Institution": "Example University",
+            "Enrolment date": datetime(2017, 11, 1),
+            "Status": "Graduated",
+            "Graduation date": datetime(2021, 11, 1),
+            "Formal duration (months)": 48,
+            "Degree type": "Other",
+            "Hours per credit": 10,
+            "Total credits in the programme": 40,
+            "Total credits acquired by the candidate": 40,
+            "Overall average / final grade": "None",
+            "Overall grade scale minimum": "N/A",
+            "Overall grade pass threshold": "None",
+            "Overall grade scale maximum": "None",
+            "Exam grading system": "None",
+            "Exam scale minimum": "None",
+            "Exam pass threshold": "N/A",
+            "Exam scale maximum": "None",
+        }
+        for field, value in complete.items():
+            degrees[f"{d[field]}11"] = value
+        degrees[f"{d['Overall average / final grade']}12"] = "Unknown"
+        exams[f"{e['Exam title']}10"] = "Exam of a degree without exam defaults"
+        exams[f"{e['Degree ID']}10"] = "D002"
+        wb.save(path)
+        wb.close()
+        result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
+        degrees, exams = result["Degrees"], result["Exams"]
+        missing = degrees[f"{d['Check']}10"].value
+        for field in (
+            "Qualification level",
+            "Overall average / final grade",
+            "Overall grade scale maximum",
+            "Exam grading system",
+            "Exam scale minimum",
+        ):
+            self.assertIn(f"Missing {field};", missing)
+        # Explicit None answers satisfy the requirement; Other still needs Other details.
+        self.assertEqual(degrees[f"{d['Check']}11"].value, "Specify Other; ")
+        self.assertIn("Invalid number: Overall average", degrees[f"{d['Check']}12"].value)
+        # Exams never inherit an explicit None, and Honours defaults to No.
+        for field in ("Grading system", "Scale minimum", "Pass threshold", "Scale maximum"):
+            self.assertFalse(exams[f"{e[field]}10"].value, field)
+        self.assertEqual(exams[f"{e['Honours']}10"].value, "No")
+        self.assertFalse(exams[f"{e['Honours']}11"].value)
         result.close()
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")

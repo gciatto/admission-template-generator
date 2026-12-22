@@ -12,6 +12,8 @@ workbook:
   calculated: Calculated
   automatic: Automatic; do not edit
   required_mark: " *"
+  # Explicit answers for a required value that does not exist; the first is also a dropdown option.
+  none_answers: [None, N/A]
   prompts:
     default: Use the specified format or choose a listed value.
     empty: Choose a listed value or use the specified format.
@@ -367,9 +369,10 @@ degrees:
         - "Master’s degree / second-cycle qualification\n(laurea magistrale)"
         - "Single-cycle qualification\n(laurea magistrale a ciclo unico)"
         - "Doctorate / PhD / third-cycle qualification\n(dottorato di ricerca)"
+        - *other
       hint: >-
         Select the cycle, not the subject. See Instructions for examples. A different
-        qualification: leave blank and explain in Other details.
+        qualification: select Other and explain in Other details.
     institution:
       header: &institution Institution
       example: Example University
@@ -431,6 +434,7 @@ degrees:
         Italy: weighted exam average in /30, excluding the thesis mark. Elsewhere: official (C)GPA
         or average (to date if still studying), or final degree grade if no average exists.
         Give its original scale in the next columns and name the measure and source in Other details.
+        Here and in the three scale columns: number or None or N/A (no average or final grade).
     overall_scale_minimum:
       header: Overall grade scale minimum
       example: 0
@@ -441,8 +445,8 @@ degrees:
       header: Overall grade pass threshold
       example: 18
       hint: >-
-        Minimum passing overall grade (or maximum passing value if lower is better). Unknown:
-        leave blank and explain in Other details.
+        Minimum passing overall grade (or maximum passing value if lower is better): number or
+        None or N/A. Unknown: explain in Other details.
     overall_scale_maximum:
       header: Overall grade scale maximum
       example: 30
@@ -470,7 +474,9 @@ degrees:
         - Letter grade
         - Attendance only
         - *other
-      hint: 'How most exams of this degree are graded. Italy: Numeric (higher is better).'
+      hint: >-
+        How most exams of this degree are graded. Italy: Numeric (higher is better).
+        No exams: select None. The three exam scale columns take a number or None or N/A.
     other_details:
       header: &other_details Other details
       example: Weighted exam average, /30, higher is better; official transcript.
@@ -719,7 +725,7 @@ language_skills:
     other_details: *other_details_column
   checks:
     score_scale: "Score scale: enter two increasing numeric bounds separated by ;. "
-    certificate: "Add certificate issuer and date; "
+    certificate: "Add certificate type, issuer and date; "
 
 experiences_abroad:
   name: Experiences abroad

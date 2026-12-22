@@ -58,6 +58,8 @@ OTHER = WORKBOOK["other"]
 GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
 GRADUATED, GRADUATING = STRINGS["degrees"]["columns"]["status"]["options"]
 YES, NO = STRINGS["work_experience"]["columns"]["ongoing"]["options"]
+NONE_ANSWERS = WORKBOOK["none_answers"]
+NOT_APPLICABLE = STRINGS["exams"]["columns"]["honours"]["options"][2]
 DATE_RULE = {
     "type": "date",
     "operator": "between",
@@ -101,6 +103,11 @@ DEGREE_DEFAULTS = {
     "pass_threshold": "exam_pass_threshold",
     "scale_maximum": "exam_scale_maximum",
 }
+
+
+def is_none(ref: str) -> str:
+    """Formula: the cell holds None or N/A."""
+    return "OR(" + ",".join(f'{ref}="{a}"' for a in NONE_ANSWERS) + ")"
 
 
 def sheet_ref(name: str) -> str:
@@ -394,7 +401,8 @@ class Builder:
                     x["h"]
                     + (
                         WORKBOOK["required_mark"]
-                        if x.get("req")
+                        if x.get("mark")
+                        or x.get("req")
                         and (section != "language_skills" or x["key"] in ("language", "native"))
                         else ""
                     )
@@ -481,16 +489,20 @@ class Builder:
             elif x["type"] == "decimal":
                 s.fmt(rng, numfmt="0.##")
                 low = re.search(r"minimum|threshold|maximum|overall_grade|score", key)
-                s.validate(
-                    rng,
-                    {
-                        "type": "decimal",
-                        "operator": "between",
-                        "f1": -1000000 if low else 0,
-                        "f2": 1000000,
-                    },
-                    x["hint"],
-                )
+                rule = {
+                    "type": "decimal",
+                    "operator": "between",
+                    "f1": -1000000 if low else 0,
+                    "f2": 1000000,
+                }
+                if x.get("none"):
+                    top = f"{c}{start}"
+                    rule = {
+                        "type": "custom",
+                        "f1": f"OR(AND(ISNUMBER({top}),{top}>=-1000000,{top}<=1000000),"
+                        f"{is_none(top)})",
+                    }
+                s.validate(rng, rule, x["hint"])
             else:
                 s.fmt(
                     rng,
@@ -500,6 +512,9 @@ class Builder:
                 )
                 if key in ("other_details", "relevance"):
                     s.fmt(rng, v="top")
+            if "default" in x:
+                for r in range(start, end + 1):
+                    s.put(f"{c}{r}", [[f'=IF($B{r}="","","{x["default"]}")']])
             if key in REPEATED_FIELDS.get(section, []):
                 inherit = DEGREE_DEFAULTS.get(key) if section == "exams" else None
                 for r in range(start if inherit else start + 1, end + 1):
@@ -515,7 +530,7 @@ class Builder:
                     deg = next(t for t in self.tables if t["sheet"] == self.names["degrees"])
                     d, degrees = deg["map"][inherit], sheet_ref(self.names["degrees"])
                     src = f"INDEX({degrees}!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
-                    linked = f'IFERROR(IF({src}="","",{src}),"")'
+                    linked = f'IFERROR(IF(OR({src}="",{is_none(src)}),"",{src}),"")'
                     if r > start:
                         same_mode = (
                             f",${m['grading_system']}{r}=${m['grading_system']}{r - 1}"
@@ -586,8 +601,9 @@ class Builder:
                         f'"{msg["invalid_date"].format(header=h)}","")'
                     )
                 if x["type"] == "decimal":
+                    allowed = f",NOT({is_none(v(key))})" if x.get("none") else ""
                     terms.append(
-                        f'IF(AND({v(key)}<>"",NOT(ISNUMBER({v(key)}))),'
+                        f'IF(AND({v(key)}<>"",NOT(ISNUMBER({v(key)})){allowed}),'
                         f'"{msg["invalid_number"].format(header=h)}","")'
                     )
                 if x["type"] == "list":
@@ -728,7 +744,7 @@ class Builder:
         deg = [
             id_column(spec, "D"),
             text(spec("degree_title"), True),
-            choice(spec("qualification_level")),
+            choice(spec("qualification_level"), True),
             text(spec("institution"), True),
             date(spec("enrolment_date"), True),
             choice(spec("status"), True),
@@ -745,14 +761,19 @@ class Builder:
             text(spec("hours_per_credit"), True),
             num(spec("total_credits"), True),
             num(spec("credits_acquired"), True),
-            num(spec("overall_grade")),
-            num(spec("overall_scale_minimum")),
-            num(spec("overall_pass_threshold")),
-            num(spec("overall_scale_maximum")),
-            column(spec("exam_scale_minimum"), "scale", False),
-            column(spec("exam_pass_threshold"), "scale", False),
-            column(spec("exam_scale_maximum"), "scale", False),
-            choice(spec("exam_grading_system")),
+            *(
+                {**num(spec(k), True), "none": True}
+                for k in (
+                    "overall_grade",
+                    "overall_scale_minimum",
+                    "overall_pass_threshold",
+                    "overall_scale_maximum",
+                )
+            ),
+            choice(spec("exam_grading_system"), True, [*GRADING_SYSTEMS, NONE_ANSWERS[0]]),
+            column(spec("exam_scale_minimum"), "scale", True),
+            column(spec("exam_pass_threshold"), "scale", True),
+            column(spec("exam_scale_maximum"), "scale", True),
             text(spec("other_details")),
         ]
         self.checked_table(
@@ -798,10 +819,11 @@ class Builder:
             ),
             choice(spec("grading_system"), True),
             text(spec("grade"), True),
-            column(spec("scale_minimum"), "scale", False),
-            column(spec("pass_threshold"), "scale", False),
-            column(spec("scale_maximum"), "scale", False),
-            choice(spec("honours")),
+            # Checked only for grading systems that use a scale; marked to encourage filling.
+            column(spec("scale_minimum"), "scale", False, mark=True),
+            column(spec("pass_threshold"), "scale", False, mark=True),
+            column(spec("scale_maximum"), "scale", False, mark=True),
+            {**choice(spec("honours"), True), "default": NO},
             choice(spec("exam_type"), True, self.clusters("exam_sectors")),
             text(spec("other_details")),
         ]
@@ -859,7 +881,7 @@ class Builder:
         )
         complete = f'AND(ISNUMBER({low}),ISNUMBER({high}),{low}<>"",{high}<>"")'
         return (
-            f'IF({grade}="","",'
+            f'IF(OR({grade}="",{is_none(grade)}),"",'
             f'IF({v("other_details")}="","{msg["overall_measure"]}","")&'
             f'IF({complete},IF({low}>={high},"{msg["overall_scale_invalid"]}",'
             f'IF(OR({grade}<{low},{grade}>{high}),"{msg["overall_outside"]}","")),"{msg["overall_scale_incomplete"]}")&'
@@ -995,7 +1017,7 @@ class Builder:
                 [
                     lambda r, m, v: self.score_scale_check(v),
                     lambda r, m, v: (
-                        f'IF(AND({v("evidence_route")}="{certificate}",OR({v("issuer")}="",{v("certificate_date")}="")),"{lang["checks"]["certificate"]}","")'
+                        f'IF(AND({v("evidence_route")}="{certificate}",OR({v("certificate_type")}="",{v("certificate_type")}="{NOT_APPLICABLE}",{v("issuer")}="",{v("certificate_date")}="")),"{lang["checks"]["certificate"]}","")'
                     ),
                 ],
             )

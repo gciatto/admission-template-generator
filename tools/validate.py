@@ -12,7 +12,7 @@ from pathlib import Path
 import openpyxl
 import yaml
 
-from tools.build_layout import APPLICANT_INFO, PERSONAL_CHECK_CELL, REFERENCE_CELL
+from tools.build_layout import APPLICANT_INFO, NONE_ANSWERS, PERSONAL_CHECK_CELL, REFERENCE_CELL
 from tools.generate import require
 from tools.populate import (
     applicant_tag,
@@ -171,6 +171,13 @@ def validation_error(workbook, validation, value):
             and date(1900, 1, 1) <= normalized(value) <= date(2100, 12, 31)
             else "Invalid date"
         )
+    if validation.type == "custom":
+        # The only custom rule the layout writes: number or None or N/A.
+        if value in NONE_ANSWERS:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return "Invalid number"
+        return None if math.isfinite(value) and abs(value) <= 1000000 else "Invalid number"
     if validation.type in ("decimal", "whole"):
         if (
             isinstance(value, bool)

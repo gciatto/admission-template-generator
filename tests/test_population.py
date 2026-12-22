@@ -12,7 +12,7 @@ import yaml
 from test_generate import CONFIG, SOFFICE
 
 from tools import validate as validation
-from tools.build_layout import INSTRUCTIONS, OVERALL_GRADE, Builder
+from tools.build_layout import INSTRUCTIONS, OVERALL_GRADE, QUALIFICATIONS, Builder
 from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.populate import main as populate_main
@@ -34,6 +34,7 @@ def applicant():
             "Degrees": [
                 {
                     "Degree title": "Test degree",
+                    "Qualification level": QUALIFICATIONS[0],
                     "Institution": "Example University",
                     "Enrolment date": date(2020, 9, 1),
                     "Status": "Graduated",
@@ -43,6 +44,15 @@ def applicant():
                     "Hours per credit": 0,
                     "Total credits in the programme": 180,
                     "Total credits acquired by the candidate": 180,
+                    "Overall average / final grade": 27,
+                    "Overall grade scale minimum": 0,
+                    "Overall grade pass threshold": 18,
+                    "Overall grade scale maximum": 30,
+                    "Exam grading system": "Numeric (higher is better)",
+                    "Exam scale minimum": 0,
+                    "Exam pass threshold": 18,
+                    "Exam scale maximum": 30,
+                    "Other details": "Weighted exam average; synthetic transcript.",
                     "_source": "Synthetic regression fixture",
                 }
             ],
@@ -58,6 +68,7 @@ def applicant():
                     "Pass threshold": 0,
                     "Scale maximum": 1,
                     "Exam type": "Computer science",
+                    "Honours": "No",
                 },
                 {
                     "Exam title": "Pass/fail exam",
@@ -68,6 +79,7 @@ def applicant():
                     "Grade": "Pass",
                     "Exam type": "Other",
                     "Other details": "Non-numeric proficiency assessment",
+                    "Honours": "No",
                 },
             ],
             "Work experience": [

@@ -122,7 +122,14 @@ sections:
     Hours per credit: 10
     Total credits in the programme: 40
     Total credits acquired by the candidate: 40
-    Overall average / final grade: null
+    Overall average / final grade: None
+    Overall grade scale minimum: None
+    Overall grade pass threshold: None
+    Overall grade scale maximum: None
+    Exam grading system: None
+    Exam scale minimum: None
+    Exam pass threshold: None
+    Exam scale maximum: None
     Other details: 'Doctoral credits count lectures only: 40 acquired × 10 contact hours = 400 lecture
       hours, not CFU workload. 40 credits were required (applicant confirmation). Enrolment day estimated
       from CV month; outcome Positivo.'
@@ -139,7 +146,7 @@ sections:
       credit_basis: Formal frontal lecture/contact time only; not total study workload.
       required_credits: 40
   - Degree title: Percorso formativo - 24 cfu
-    Qualification level: null
+    Qualification level: Other
     Institution: Alma Mater Studiorum — Università di Bologna
     Enrolment date: 2017-07-01
     Status: Graduated
