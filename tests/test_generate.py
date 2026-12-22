@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 import openpyxl
 import yaml
+from openpyxl.worksheet.formula import ArrayFormula
 
 from tools.build_layout import (
     INSTRUCTIONS,
@@ -55,7 +56,8 @@ class GeneratorTests(unittest.TestCase):
                         (actual.protection.locked, actual.protection.hidden),
                     )
                     if cell.data_type == "f":
-                        self.assertEqual(cell.value, actual.value)
+                        text = lambda v: getattr(v, "text", v)
+                        self.assertEqual(text(cell.value), text(actual.value))
 
     def test_section_summary_wears_tab_colours_with_readable_text(self):
         cfg = deepcopy(self.config)
@@ -70,6 +72,29 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(cells["Degrees"].font.color.rgb[-6:], TEXT)
         self.assertEqual(cells["Exams"].font.color.rgb[-6:], "FFFFFF")
         self.assertEqual(readable("A16207"), "FFFFFF")
+
+    def test_section_summary_counts_are_array_formulas_for_excel(self):
+        # Without array formulas Excel reads one cell of IFERROR's range and counts 0.
+        ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]
+        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
+        self.assertGreater(len(rows), 1)
+        for r in rows:
+            for c in "CD":
+                cell = ins[f"{c}{r}"]
+                self.assertIsInstance(cell.value, ArrayFormula, cell.coordinate)
+                self.assertEqual(cell.value.ref, cell.coordinate)
+                self.assertIn("IFERROR", cell.value.text)
+
+    def test_section_summary_checks_turn_red_unless_ok(self):
+        ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]
+        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
+        cf = {str(k.sqref): v for k, v in ins.conditional_formatting._cf_rules.items()}
+        rules = cf[f"E{rows[0]}:H{rows[-1]}"]
+        check = next(iter(ins.parent["Degrees"].conditional_formatting._cf_rules.values()))
+        summary, column = rules[0].dxf, check[0].dxf
+        self.assertEqual(summary.fill.bgColor.rgb, column.fill.bgColor.rgb)
+        self.assertEqual(summary.font.color.rgb, column.font.color.rgb)
+        self.assertIn(INSTRUCTIONS["summary"]["checks"]["ok"], rules[0].formula[0])
 
     def test_section_summary_rows_fit_the_longest_combined_check(self):
         ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]

@@ -219,8 +219,10 @@ class PopulationTests(unittest.TestCase):
                 rule.errorStyle = None
             for row in sheet:
                 for cell in row:
-                    if cell.data_type == "f":
+                    if isinstance(cell.value, str) and cell.data_type == "f":
                         cell.value = cell.value.replace("'Degrees'!", "Degrees!")
+                    elif cell.data_type == "f":  # ArrayFormula
+                        cell.value.text = cell.value.text.replace("'Degrees'!", "Degrees!")
                     cell.number_format = cell.number_format.replace("yyyy-mm-dd", r"yyyy\-mm\-dd")
         workbook["Exams"]["A10"] = '="EX001"'
         workbook.save(clean)
@@ -267,7 +269,10 @@ class PopulationTests(unittest.TestCase):
                                 (cell.protection.locked, cell.protection.hidden),
                             )
                             if cell.protection.locked:
-                                self.assertEqual(actual.value, cell.value)
+                                self.assertEqual(
+                                    validation.normalized(actual.value),
+                                    validation.normalized(cell.value),
+                                )
                 if expected == "Other":
                     self.assertTrue(any("mapped to Other" in n for n in notices))
 

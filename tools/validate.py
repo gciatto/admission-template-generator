@@ -25,6 +25,7 @@ from tools.populate import (
 
 
 def normalized(value):
+    value = getattr(value, "text", value)  # ArrayFormula
     return value.date() if isinstance(value, datetime) else value
 
 
@@ -68,6 +69,7 @@ def formula_errors(workbook):
 
 def excel_form(value):
     """Drop the optional sheet-name quotes that a plain Excel save removes."""
+    value = getattr(value, "text", value)  # ArrayFormula
     return re.sub(r"'([A-Za-z_][\w.]*)'!", r"\1!", value) if isinstance(value, str) else value
 
 

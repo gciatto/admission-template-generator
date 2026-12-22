@@ -22,6 +22,7 @@ from openpyxl.utils.indexed_list import IndexedList
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.workbook.protection import WorkbookProtection
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.worksheet.formula import ArrayFormula
 from openpyxl.worksheet.protection import SheetProtection
 from openpyxl.worksheet.table import Table, TableColumn, TableStyleInfo
 from openpyxl.worksheet.views import Pane, Selection
@@ -1149,8 +1150,12 @@ class Builder:
                 + f'IF({action},{warning},"{checks["ok"]}")'
                 + ")" * len(status_actions)
             )
-            info.put(f"A{r}", [[n, f"='{n}'!B5", "=" + rows, "=" + warnings, check]])
+            # Excel evaluates IFERROR over a range inside SUMPRODUCT only in array formulas.
+            counts = [ArrayFormula(f"{c}{r}", "=" + f) for c, f in (("C", rows), ("D", warnings))]
+            info.put(f"A{r}", [[n, f"='{n}'!B5", *counts, check]])
         last = first + len(categories)
+        ok = f'AND($E{first + 1}<>"",$E{first + 1}<>"{checks["ok"]}")'
+        info.conditional.append((f"E{first + 1}:H{last}", ok, False))
         for r in range(header, last + 1):
             info.merge(f"E{r}:H{r}")
         info.fmt(
