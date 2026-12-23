@@ -190,6 +190,7 @@ instructions:
         Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
+        Exam types are set by the call, independently of degree types: an exam from an eligible degree may still be 'Other'.
     - title: Report hours per credit
       text: >-
         Enter the awarding institution’s published hours per credit on Degrees when available.
@@ -215,7 +216,7 @@ instructions:
         (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
         Use the Legend sheets to find the closest degree and exam type for your case,
         and report them accordingly in the 'Degrees' and 'Exams' sheets.
-        If none applies, select 'Other'.
+        If none applies, select 'Other'. An exam whose SSD is not in the legend is always 'Other'.
 
         Example: "Ingegneria e scienze informatiche" is a degree type "Computing & information engineering",
         whereas "Scienze psicologiche" is "Other".
@@ -584,7 +585,7 @@ exams:
       header: &exam_type Exam type
       hint: >-
         See Legend - Exam types: cluster of the SSD on your transcript. Several SSDs:
-        the one with most credits. None stated: closest description.
+        the one with most credits. SSD not in the legend: Other. None stated: closest description.
     other_details: &other_details_column
       header: *other_details
       example: ''
@@ -912,7 +913,7 @@ other_activities:
 legend_degree_types:
   name: Legend - Degree types
   title: "[Legend] Degree types — read only"
-  note: &legend_note >-
+  note: >-
     Find the code from your transcript in column B and select that row's type.
     Code not listed or no code: choose the closest description. Several codes: the
     one with most credits. Use Other only if nothing fits.
@@ -930,7 +931,10 @@ legend_degree_types:
 legend_exam_types:
   name: Legend - Exam types
   title: "[Legend] Exam types — read only"
-  note: *legend_note
+  note: >-
+    Exam types are set by the call, independently of degree types. Find your exam's SSD code in column B.
+    SSD not listed: select Other. No SSD on your transcript: choose the closest description. Several SSDs:
+    the one with most credits.
   headers:
     type: *exam_type
     codes: *legend_codes
