@@ -38,6 +38,7 @@ workbook:
     invalid_number: "Invalid number: {header}; "
     invalid_choice: "Invalid choice: {header}; "
     specify_other: "Specify Other; "
+    broken: "Broken formulas in this row: undo the last cut or move, or see Correct or remove an entry in Instructions. "
 
 applicant_info:
   name: Applicant info & summary
@@ -121,6 +122,7 @@ instructions:
       Grey cells are computed automatically via formulas: do not override them.
     review: >-
       Red cells flag gaps or errors: fix or explain them.
+      Dark red: broken formula, undo.
   steps:
     - title: Help us identify your application file by entering your personal details
       text: >-
@@ -365,6 +367,8 @@ instructions:
         use the original formula from the same cell in a fresh copy of the same template.
         To move an entry, type its values in the new row, check its ID and update any references,
         then clear the original inputs. Before moving a degree, check every exam linked to it.
+        You can copy and paste values, but cutting or dragging cells can break formulas. Broken formulas turn dark red,
+        and both the Check column and the Section summary report them.
         If an edit breaks a calculation, undo it immediately. If Undo is unavailable, reopen the last
         good copy, or re-enter values in a clean template and check linked IDs before submitting.
         To start a section again after widespread damage, use the same clean template and re-enter

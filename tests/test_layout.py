@@ -1,3 +1,4 @@
+import re
 import subprocess
 import tempfile
 import unittest
@@ -631,7 +632,37 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex[e["Grading system"] + "11"].value, "Numeric (higher is better)")
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
-    def test_conditional_formats_flag_missing_inputs(self):
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_cut_rows_report_broken_formulas_at_both_ends(self):
+        # Rewrite references as Excel does when B10:E10 is cut and pasted onto B12:E12.
+        path = build(CONFIG, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        exams = wb["Exams"]
+        exams["B12"], exams["C12"], exams["B14"] = "Moved exam", "D001", "Untouched exam"
+
+        def moved(match):
+            if match[2] == "12":
+                return "#REF!"
+            return f"{match[1]}12" if match[2] == "10" else match[0]
+
+        for row in exams.iter_rows(min_row=10, max_row=209):
+            for cell in row:
+                if cell.data_type == "f":
+                    # Text literals, such as the names the Check looks for, stay as they are.
+                    parts = cell.value.split('"')
+                    parts[::2] = [
+                        re.sub(r"(?<![A-Z!$])(\$?[B-E])(\d+)\b", moved, x) for x in parts[::2]
+                    ]
+                    cell.value = '"'.join(parts)
+        wb.save(path)
+        result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
+        for row in (10, 12):
+            self.assertIn("Broken formulas in this row", result["Exams"][f"O{row}"].value)
+        self.assertNotIn("Broken", result["Exams"]["O14"].value)
+        self.assertFalse(result["Exams"]["O11"].value)
+        self.assertIn("Formula error", result["Applicant info & summary"]["E22"].value)
+
+    def test_conditional_formats_flag_missing_inputs_and_broken_formulas(self):
         wb = openpyxl.load_workbook(build(CONFIG, self.root))
         for name, required, optional in (
             ("Degrees", ("Institution", "Graduation date", "Expected graduation"), ()),
@@ -647,7 +678,9 @@ class LayoutTests(unittest.TestCase):
             for field in required:
                 self.assertTrue(any(f'{h[field]}10=""' in f for f in rules[f"{h[field]}10"]), field)
             for field in optional:
-                self.assertFalse(any('=""' in f for f in rules.get(f"{h[field]}10", [])), field)
+                self.assertFalse(any('=""' in f for f in rules[f"{h[field]}10"]), field)
+            for field in ("ID", "Check"):
+                self.assertIn("ISFORMULA", rules[f"{h[field]}10"][0])
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_other_grading_and_pass_fail_honours_relax_requirements(self):

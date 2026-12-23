@@ -211,6 +211,7 @@ class Sheet:
         self.tables: list[tuple[str, str, str]] = []
         self.validations: list[tuple[str, dict[str, Any], str]] = []
         self.conditional: list[tuple[str, str, bool]] = []
+        self.broken: list[tuple[str, str]] = []
         self.unlocked: list[str] = []
         self.freeze = 0
 
@@ -562,11 +563,16 @@ class Builder:
         s.borders(f"A{header}:{last}{end}")
         if "check" in m:
             check_col = m["check"]
+            broken = f'ISNUMBER(SEARCH("{WORKBOOK["check"]["broken"]}",${check_col}{start}))'
             for x in cols:
-                if x["type"] == "formula":
-                    continue
                 c = m[x["key"]]
                 rng, top = f"{c}{start}:{c}{end}", f"{c}{start}"
+                if x["type"] == "formula":
+                    s.broken.append(
+                        (rng, f"OR(ISERROR({top}),NOT(_xlfn.ISFORMULA({top})),{broken})")
+                    )
+                    continue
+                s.broken.append((rng, f"ISERROR({top})"))
                 messages = list(CONDITIONAL_MESSAGES.get(x["key"], []))
                 if x.get("req"):
                     messages.append(WORKBOOK["check"]["missing"].format(header=x["h"]))
@@ -664,7 +670,17 @@ class Builder:
                     f'{v("other_details")}=""),"{msg["specify_other"]}","")'
                 )
             terms += [f(r, m, v) for f in extra]
-            return f'=IF({v("id")}="","",{"&".join(terms) if terms else chr(34) * 2})'
+            # The ID formula names every input of its row and never moves. If its text names other
+            # cells, a cut or drag redirected this row's formulas, even where no error shows.
+            intact = ",".join(
+                f'ISNUMBER(SEARCH("{v(x["key"])}<>",_xlfn.FORMULATEXT(${v("id")})))'
+                for x in original
+                if x["type"] != "formula"
+            )
+            return (
+                f'=IF(NOT(AND({intact})),"{msg["broken"]}",'
+                f'IF({v("id")}="","",{"&".join(terms) if terms else chr(34) * 2}))'
+            )
 
         cols.append(calc({**msg, "key": "check"}, check))
         return self.table(section, name, cols, start, count)
@@ -1394,6 +1410,16 @@ class Builder:
                         promptTitle=WORKBOOK["prompts"]["title"],
                         prompt=prompt[:255],
                     )
+                )
+            # Broken formulas come first, so that no other highlight hides them.
+            for ref, formula in s.broken:
+                ws.conditional_formatting.add(
+                    ref,
+                    FormulaRule(
+                        formula=[formula],
+                        fill=PatternFill("solid", bgColor=argb(ERROR_TEXT)),
+                        font=Font(color="FFFFFFFF", b=True),
+                    ),
                 )
             for ref, formula, bold in s.conditional:
                 ws.conditional_formatting.add(

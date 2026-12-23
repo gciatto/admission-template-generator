@@ -42,6 +42,13 @@ class GeneratorTests(unittest.TestCase):
         path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         return path
 
+    @staticmethod
+    def check_rules(sheet):
+        """Conditional formats of the Check column: broken formulas, then warnings."""
+        check = next(c.column_letter for c in sheet[9] if c.value == "Check")
+        rules = {str(k.sqref): v for k, v in sheet.conditional_formatting._cf_rules.items()}
+        return next(v for k, v in rules.items() if k.startswith(f"{check}10:"))
+
     def test_preserve_all_formulas_and_cell_protection(self):
         base = Builder(self.config).build()
         result = openpyxl.load_workbook(build(CONFIG, self.root))
@@ -90,8 +97,7 @@ class GeneratorTests(unittest.TestCase):
         rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
         cf = {str(k.sqref): v for k, v in ins.conditional_formatting._cf_rules.items()}
         rules = cf[f"E{rows[0]}:H{rows[-1]}"]
-        check = next(iter(ins.parent["Degrees"].conditional_formatting._cf_rules.values()))
-        summary, column = rules[0].dxf, check[0].dxf
+        summary, column = rules[0].dxf, self.check_rules(ins.parent["Degrees"])[-1].dxf
         self.assertEqual(summary.fill.bgColor.rgb, column.fill.bgColor.rgb)
         self.assertEqual(summary.font.color.rgb, column.font.color.rgb)
         self.assertIn(INSTRUCTIONS["summary"]["checks"]["ok"], rules[0].formula[0])
@@ -175,7 +181,10 @@ class GeneratorTests(unittest.TestCase):
         self.assertTrue(workbook["Exams"]["F11"].protection.locked)
         self.assertEqual(workbook["Applicant info & summary"]["B10"].number_format, "yyyy-mm-dd")
         rules = next(iter(workbook["Degrees"].conditional_formatting._cf_rules.values()))
-        self.assertEqual(rules[0].dxf.fill.bgColor.rgb[-6:], "FFCCCC")
+        self.assertEqual(rules[-1].dxf.fill.bgColor.rgb[-6:], "9C1C23")  # broken formulas
+        self.assertEqual(
+            self.check_rules(workbook["Degrees"])[-1].dxf.fill.bgColor.rgb[-6:], "FFCCCC"
+        )
 
     def test_language_modes_and_self_assessment_columns(self):
         for mode in ("disabled", "all", "english"):
