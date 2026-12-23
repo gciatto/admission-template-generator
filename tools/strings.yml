@@ -746,14 +746,14 @@ language_skills:
     score:
       header: Score
       example: 175
-      hint: Optional original score.
+      hint: 'Optional original score, unconverted. Pass/fail evidence: leave Score and Score scale blank.'
     score_scale:
       header: Score scale
-      example: 80;230
-      hint: Two numeric bounds separated by ;, e.g. 80;230. No conversion.
+      example: 80-230
+      hint: 'Written X-Y: X is the minimum, Y the maximum, e.g. 80-230 or 0-9. No conversion.'
     other_details: *other_details_column
   checks:
-    score_scale: "Score scale: enter two increasing numeric bounds separated by ;. "
+    score_scale: "Score scale: enter minimum-maximum, e.g. 80-230. "
     certificate: "Add certificate type, issuer and date; "
 
 experiences_abroad:

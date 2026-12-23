@@ -434,17 +434,19 @@ class LayoutTests(unittest.TestCase):
             for h, value in values.items():
                 exams[f"{e[h]}{r}"] = value
         scale_cases = [
-            ("0;9", 0, False),
-            ("80;230", 175, False),
+            ("0-9", 0, False),
+            ("80-230", 175, False),
+            ("0 - 4.5", 3, False),
+            ("0-4,5", 3, False),
+            ("80;230", 175, True),
             ("0–9", 5, True),
-            ("a;b", 5, True),
-            ("9;0", 5, True),
-            ("0;9;10", 5, True),
-            (";9", 5, True),
+            ("a-b", 5, True),
+            ("9-0", 5, True),
+            ("0-9-10", 5, True),
+            ("-9", 5, True),
             ("", 5, True),
             ("", None, False),
-            ("0;0", 0, True),
-            ("-10;10", 0, False),
+            ("0-0", 0, True),
         ]
         for r, (scale, score, _) in enumerate(scale_cases, 10):
             for h, value in {

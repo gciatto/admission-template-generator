@@ -891,10 +891,15 @@ class Builder:
     @staticmethod
     def score_scale_check(v: Callable[[str], str]) -> str:
         scale = v("score_scale")
-        split = f'FIND(";",{scale})'
-        low = f"VALUE(LEFT({scale},{split}-1))"
-        high = f"VALUE(MID({scale},{split}+1,LEN({scale})))"
-        valid = f'IFERROR(AND(LEN({scale})-LEN(SUBSTITUTE({scale},";",""))=1,LEN(TRIM(LEFT({scale},{split}-1)))>0,LEN(TRIM(MID({scale},{split}+1,LEN({scale}))))>0,{low}<{high}),FALSE)'
+
+        def number(part: str) -> str:
+            # Text bounds may use a dot or a comma, whatever the application's locale is.
+            return f'_xlfn.NUMBERVALUE(SUBSTITUTE({part},",","."),"."," ")'
+
+        split = f'FIND("-",{scale})'
+        low = number(f"LEFT({scale},{split}-1)")
+        high = number(f"MID({scale},{split}+1,LEN({scale}))")
+        valid = f'IFERROR(AND(LEN({scale})-LEN(SUBSTITUTE({scale},"-",""))=1,LEN(TRIM(LEFT({scale},{split}-1)))>0,LEN(TRIM(MID({scale},{split}+1,LEN({scale}))))>0,{low}<{high}),FALSE)'
         message = STRINGS["language_skills"]["checks"]["score_scale"]
         return f'IF(OR({scale}<>"",{v("score")}<>""),IF({valid},"","{message}"),"")'
 
