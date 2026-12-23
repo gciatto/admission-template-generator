@@ -165,8 +165,9 @@ instructions:
         and the last day of the month for end dates (e.g. YYYY-MM-31) instead of leaving them blank.
         Clarify that you are estimating a date in the 'Other details' column when present.
         Exam dates are optional. Use the transcript date if present. Otherwise use the last day
-        of the month, semester or academic year stated, in that order. Keep estimates between
-        enrolment and graduation when those dates are known. Leave the date blank if you cannot estimate it.
+        of the month, semester or academic year stated, in that order.
+        Leave the date blank if you cannot estimate it. Small inconsistencies with your enrolment
+        or graduation dates are acceptable.
         You can report activities and experiences whose dates overlap.
     - title: >-
         Help us assess your eligibility and your merit by
@@ -523,7 +524,7 @@ exams:
       example: '2024-06-20'
       hint: >-
         Use the transcript date or the end of the month, semester or academic year, in that order.
-        Keep it between enrolment and graduation. Explain estimates in Other details or leave blank.
+        Optional: explain estimates in Other details or leave blank.
     credits:
       header: Credits
       example: 6

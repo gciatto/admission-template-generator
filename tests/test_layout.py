@@ -88,8 +88,7 @@ class LayoutTests(unittest.TestCase):
             exams[f"D{row}"] = value
             self.assertEqual(exams[f"D{row}"].number_format, "yyyy-mm-dd")
         self.assertIn("academic year", exams["D8"].value)
-        self.assertIn("enrolment", exams["D8"].value)
-        self.assertIn("graduation", exams["D8"].value)
+        self.assertIn("Optional", exams["D8"].value)
         workbook.save(xlsx)
         workbook.close()
         result = openpyxl.load_workbook(self.recalculate(xlsx) / xlsx.name, data_only=True)
