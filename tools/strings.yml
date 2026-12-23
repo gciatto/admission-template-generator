@@ -317,7 +317,7 @@ instructions:
 
         * Attendance only = a scale where the only possible value is Attended.
         No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
-    - title: Cross-reference activities across sheets using their generated ID-fields
+    - title: Choose the right sheet, and cross-reference activities using their generated ID-fields
       text: >-
         Each table's first column is an ID-field that uniquely identifies each row.
         Such ID-fields are generated automatically by Excel:
@@ -326,8 +326,14 @@ instructions:
         You may use ID-fields to cross-reference activities across sheets,
         e.g. to clarify that a Work experience (W001) is the same activity as an Experience abroad (AB001).
 
-        We would appreciate it if you could cross-reference your rows across sheets whenever they
-        belong to the same activity.
+        * Curricular internships go in Training. If they also appear on your transcript, add them to Exams too.
+
+        * Language exams that were part of a degree go in both Exams and the language sheet, when present.
+        External language certificates and exams go in the language sheet only.
+
+        Whenever two rows describe the same activity, cite the other row's ID in 'Other details', e.g. "Also T001".
+        If in doubt, reporting something twice with a cross-reference is better than once,
+        and once is better than not at all.
     - title: Check carried-forward values and overwrite them if needed
       text: >-
         In some sheets, we put formulas to simplify your reporting.
@@ -606,8 +612,8 @@ work_experience:
   name: Work experience
   title: Work experience
   note: >-
-    One row per role. Include internships and volunteering; clearly identify their
-    type. Pink rows are examples. * = required.
+    One row per role. Include volunteering and internships outside your degree;
+    curricular internships go in Training. If in doubt, use both and cite the ID. * = required.
   columns:
     id: *id_column
     position:
@@ -647,7 +653,7 @@ work_experience:
     activity_type:
       header: &activity_type Activity type
       options: [Employment, Internship, Volunteering, Self-employed, *other]
-      hint: Select the relationship.
+      hint: 'Select the relationship. Curricular internship: use Training.'
     hours_per_week:
       header: Hours per week
       example: 40
@@ -719,7 +725,9 @@ language_skills:
         - Native declaration
         - Self-assessment only
         - *other
-      hint: Select the evidence you submit. For a native declaration, leave blank or select Native declaration.
+      hint: >-
+        Select the evidence you submit; several kinds: one row each. Exam within a degree: Transcript language
+        exam, and list it in Exams too. Native: leave blank or Native declaration.
     certificate_type:
       header: Certificate type
       options: [IELTS, TOEFL, Cambridge, University language centre, *other, Not applicable]
@@ -791,8 +799,8 @@ training:
   name: Training
   title: Training and additional education
   note: >-
-    Include training beyond your main academic programme. Identify curricular
-    activities. Do not claim internships already recorded under Work twice.
+    Include curricular internships and training beyond your main academic programme.
+    Also in Exams or Work experience? List it in both and cite the ID in Other details.
   columns:
     id: *id_column
     activity_title:
@@ -812,7 +820,9 @@ training:
         - Language course
         - *other
       example: Summer school
-      hint: Select the closest category for your activity.
+      hint: >-
+        Select the closest category. Curricular internships go here, and in Exams too if on your transcript:
+        cite the ID in Other details.
     institution:
       header: *institution
       example: Example Institute
