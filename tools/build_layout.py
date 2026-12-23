@@ -200,7 +200,7 @@ def wrapped_height(text: str, width: float, size: int = 11) -> int:
 class Sheet:
     """Accumulates cell styles the way the original authoring API merged them.
 
-    Every touched cell starts from Carlito 11; each format call merges only the
+    Every touched cell starts from Arial 11; each format call merges only the
     properties it names. Styles are materialised once, in Builder.materialise().
     """
 
@@ -223,7 +223,7 @@ class Sheet:
         return self.styles.setdefault(
             rc,
             {
-                "font": {"name": "Carlito", "size": 11, "bold": False, "italic": False},
+                "font": {"name": "Arial", "size": 11, "bold": False, "italic": False},
                 "fill": None,
                 "numfmt": "General",
                 "wrap": False,
@@ -311,7 +311,7 @@ def heading(s: Sheet, title: str, note: str, end: str = "H") -> None:
     s.fmt("A2", font={"name": "Arial", "size": 16, "bold": True, "color": TEXT})
     s.merge(f"A3:{end}4")
     s.put("A3", [[note]])
-    s.fmt(f"A3:{end}4", wrap=True, fill=GUIDE, height=16)
+    s.fmt(f"A3:{end}4", wrap=True, v="center", fill=GUIDE, height=16)
 
 
 # Column definitions: plain dicts. A spec is a strings.yml column plus its "key".
@@ -450,6 +450,7 @@ class Builder:
             fill=EXAMPLE,
             font={"name": "Arial", "size": 10, "italic": True, "color": "334155"},
             wrap=True,
+            v="center",
             height=22,
         )
         s.put(f"A{hints}", [[x.get("hint") or "" for x in cols]])
@@ -458,6 +459,7 @@ class Builder:
             fill=GUIDE,
             font={"name": "Arial", "size": 10, "color": "334155"},
             wrap=True,
+            v="top",
             height=22,
         )
         m = {x["key"]: col(i) for i, x in enumerate(cols)}
@@ -484,7 +486,7 @@ class Builder:
                 "host_city": 15,
                 "relevance": 51,
                 "other_details": 46,
-                "check": 40,
+                "check": 60,
                 "overall_grade": 27,
                 "grade": 17,
                 "grading_system": 22,
@@ -494,8 +496,21 @@ class Builder:
                 "total_credits": 19,
                 "credits_acquired": 20,
             }.get(key, {"date": 15, "decimal": 13, "scale": 14}.get(x["type"], 20))
+            # Input rows keep no fixed height, so that they grow with the text typed in them.
+            # Headers are bold, hence the two extra letters of room.
+            # Widen narrow columns, so that the frozen guidance leaves room for the input rows.
+            for shown, size, lines in (
+                (x["h"] + " MM", 11, 2),
+                (x["e"], 10, 2),
+                (x["hint"], 10, 7),
+            ):
+                while wrapped_height(str(shown or ""), s.widths[c], size) > lines * (size + 3) + 6:
+                    s.widths[c] += 1
+            # Centre short values: numbers and dates would touch the text of the next column.
+            if x["type"] in ("date", "decimal", "scale") or key in ("grade", "hours_per_credit"):
+                s.fmt(rng, h="center")
             if x["type"] == "formula":
-                s.fmt(rng, fill=FORMULA)
+                s.fmt(rng, fill=FORMULA, h=None if key == "check" else "center")
                 if key == "check":
                     s.fmt(rng, v="top")
                 for r in range(start, end + 1):
@@ -599,6 +614,7 @@ class Builder:
                     )
         status_width = sum(s.widths[col(i)] for i in range(2, 8))
         s.heights[5] = wrapped_height(WORKBOOK["status"]["guide"], status_width)
+        s.heights[1] = 6
         s.freeze = 9
         return meta
 
@@ -692,6 +708,7 @@ class Builder:
     def declare(self, s: Sheet) -> None:
         status = WORKBOOK["status"]
         s.put("A5", [[status["label"]]])
+        s.fmt("A5:B5", v="center")
         s.put("B5", [[status["options"][0]]])
         s.fmt("B5", fill=INPUT)
         s.unlocked.append("B5")
@@ -772,7 +789,7 @@ class Builder:
         p.borders("A7:H12")
         for r, (key, field) in enumerate(details["fields"].items(), PERSONAL_START):
             if key == "birth_date":
-                p.fmt(f"B{r}", numfmt="yyyy-mm-dd")
+                p.fmt(f"B{r}", numfmt="yyyy-mm-dd", h="center")
                 p.validate(f"B{r}", DATE_RULE, field["hint"])
             elif key == "citizenship":
                 p.validate(
@@ -782,7 +799,9 @@ class Builder:
         p.put("A14", [[reference["label"]]])
         p.merge("C14:H15")
         p.put("C14", [[reference["hint"]]])
-        p.fmt("C14:H15", fill=GUIDE, wrap=True)
+        p.fmt("A14:B14", v="center", height=20)
+        p.fmt("B14", h="center")
+        p.fmt("C14:H15", fill=GUIDE, wrap=True, v="center")
         p.fmt("B14", fill=INPUT, numfmt="yyyy-mm-dd")
         p.unlocked.append("B14")
         p.validate("B14", DATE_RULE, reference["hint"])
@@ -1252,6 +1271,7 @@ class Builder:
             v="center",
             height=32,
         )
+        info.fmt(f"C{first}:D{last}", h="center")
         # Allow a status message plus both warning messages, including explicit line breaks.
         combined_height = max(
             wrapped_height(
@@ -1273,7 +1293,7 @@ class Builder:
     def instructions(self) -> None:
         ins = self.sheets[self.names["instructions"]]
         heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="E")
-        ins.widths.update(dict.fromkeys("ABCDE", 34))
+        ins.widths.update(dict.fromkeys("ABCDE", 28))
         for row, title in (
             (6, INSTRUCTIONS["colours_title"]),
             (STEPS_HEADER, INSTRUCTIONS["steps_title"]),
@@ -1465,7 +1485,9 @@ class Builder:
                 )
             view = ws.sheet_view
             view.showGridLines = False
-            view.zoomScale = view.zoomScaleNormal = 85
+            # Tables need the width; the instructions are read at full size.
+            zoom = 100 if s.name == self.names["instructions"] else 85
+            view.zoomScale = view.zoomScaleNormal = zoom
             if s.freeze:
                 x = 0 if s.name in FREEZE_ROWS_ONLY else 2
                 top = f"{'C' if x else 'A'}{s.freeze + 1}"

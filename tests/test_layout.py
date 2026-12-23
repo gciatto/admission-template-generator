@@ -710,6 +710,14 @@ class LayoutTests(unittest.TestCase):
             self.assertNotIn("Honours", exams[f"{e['Check']}{r}"].value)
         self.assertIn("Missing Honours", exams[f"{e['Check']}13"].value)
 
+    def test_frozen_headers_leave_room_for_input_rows(self):
+        for config in (CONFIG, CONFIG.with_name("computer-science-engineering-ies.yml")):
+            for sheet in openpyxl.load_workbook(build(config, self.root)):
+                if sheet.tables:
+                    frozen = sum(sheet.row_dimensions[r].height or 15 for r in range(1, 10))
+                    # At 85% zoom, about 310 px of the 450 px a small laptop shows.
+                    self.assertLess(frozen, 275, sheet.title)
+
     def test_example_dates_follow_the_academic_year(self):
         wb = openpyxl.load_workbook(build(CONFIG, self.root))
         degrees = wb["Degrees"]
