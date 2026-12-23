@@ -40,7 +40,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Failed; no credits earned. Date not on transcript.
   - Exam title: ISLAMIC SOCIAL AND ECONOMIC THOUGHT
@@ -51,7 +51,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Humanities. Date not on transcript.
   - Exam title: DIFFERENTIAL AND INTEGRAL CALCULUS - I
@@ -62,7 +62,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: COMPUTING FUNDAMENTALS
@@ -73,7 +73,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: ENGLISH WRITING AND GRAMMAR
@@ -84,7 +84,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Communication. Date not on transcript.
   - Exam title: FOUNDATIONS OF PROGRAMMING [G]
@@ -95,7 +95,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Retake of EX001. Date not on transcript.
   - Exam title: PUBLIC SPEAKING
@@ -106,7 +106,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Communication. Date not on transcript.
   - Exam title: FOUNDATIONS OF STATISTICS
@@ -117,7 +117,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: OBJECT-ORIENTED PROGRAMMING METHODS
@@ -128,7 +128,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: DIFFERENTIAL AND INTEGRAL CALCULUS - II
@@ -139,7 +139,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: GENERAL PHYSICS
@@ -150,7 +150,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Physics
     Other details: Date not on transcript.
   - Exam title: DISCRETE STRUCTURES
@@ -161,7 +161,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: INFERENTIAL STATISTICS
@@ -172,7 +172,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: MATRIX ALGEBRA
@@ -183,7 +183,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Date not on transcript.
   - Exam title: DATA STRUCTURES AND ABSTRACTIONS
@@ -194,7 +194,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: DIGITAL CIRCUIT DESIGN
@@ -205,7 +205,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: NUMERICAL METHODS
@@ -216,7 +216,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Withdrawn; no credits earned. Date not on transcript.
   - Exam title: FOUNDATIONS OF INTELLIGENT SYSTEMS
@@ -227,7 +227,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: DATA COMMUNICATIONS AND NETWORKING
@@ -238,7 +238,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: HISTORY OF PAKISTAN
@@ -249,7 +249,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Humanities. Date not on transcript.
   - Exam title: COMPUTER ORGANIZATION & ASSEMBLY LANGUAGE
@@ -260,7 +260,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: AUTOMATA THEORY
@@ -271,7 +271,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Withdrawn; no credits earned. Date not on transcript.
   - Exam title: AUTOMATA THEORY
@@ -282,7 +282,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Retake of EX022. Date not on transcript.
   - Exam title: SOFTWARE DEVELOPMENT METHODS
@@ -293,7 +293,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: SECURING NETWORKS
@@ -304,7 +304,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: PROFESSIONAL COMMUNICATION
@@ -315,7 +315,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Communication. Date not on transcript.
   - Exam title: DATA MANAGEMENT SYSTEMS
@@ -326,7 +326,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: OPERATING SYSTEMS CONCEPTS
@@ -337,7 +337,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: ELEMENTS OF ACCOUNTING
@@ -348,7 +348,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Accounting. Date not on transcript.
   - Exam title: PARALLEL AND DISTRIBUTED SYSTEMS
@@ -359,7 +359,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: CYBERSECURITY
@@ -370,7 +370,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: FOUNDATIONS OF CRYPTOLOGY
@@ -381,7 +381,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: ALGORITHM DESIGN AND ANALYSIS
@@ -392,7 +392,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Withdrawn; no credits earned. Date not on transcript.
   - Exam title: SOFTWARE DESIGN PATTERNS
@@ -403,7 +403,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: INFORMATION SECURITY ESSENTIALS
@@ -414,7 +414,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: ALGORITHM DESIGN AND ANALYSIS
@@ -425,7 +425,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Retake of EX033. Date not on transcript.
   - Exam title: INTERACTION DESIGN
@@ -436,7 +436,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: NUMERICAL METHODS
@@ -447,7 +447,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Mathematics
     Other details: Retake of EX017. Date not on transcript.
   - Exam title: FOUNDATIONS OF ASTRONOMY
@@ -458,7 +458,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Natural sciences. Date not on transcript.
   - Exam title: ETHICS AND INFORMATION SECURITY
@@ -469,7 +469,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: PERSIAN I
@@ -480,7 +480,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Other
     Other details: Language course. Date not on transcript.
   - Exam title: CAPSTONE PROJECT II
@@ -491,7 +491,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: SOFTWARE DESIGN AND ARCHITECTURE
@@ -502,7 +502,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   - Exam title: IOT SYSTEMS
@@ -513,7 +513,7 @@ sections:
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
-    Honours: Not applicable
+    Honours: N/A
     Exam type: Computer science
     Other details: Date not on transcript.
   Work experience:

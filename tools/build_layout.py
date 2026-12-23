@@ -56,10 +56,11 @@ TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 SIDES = ("left", "right", "top", "bottom")
 OTHER = WORKBOOK["other"]
 GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
+PASS_FAIL = GRADING_SYSTEMS[2]
 GRADUATED, GRADUATING = STRINGS["degrees"]["columns"]["status"]["options"]
 YES, NO = STRINGS["work_experience"]["columns"]["ongoing"]["options"]
 NONE_ANSWERS = WORKBOOK["none_answers"]
-NOT_APPLICABLE = STRINGS["exams"]["columns"]["honours"]["options"][2]
+NOT_APPLICABLE = STRINGS["language_skills"]["columns"]["certificate_type"]["options"][-1]
 DATE_RULE = {
     "type": "date",
     "operator": "between",
@@ -514,7 +515,7 @@ class Builder:
                     s.fmt(rng, v="top")
             if "default" in x:
                 for r in range(start, end + 1):
-                    s.put(f"{c}{r}", [[f'=IF($B{r}="","","{x["default"]}")']])
+                    s.put(f"{c}{r}", [[f'=IF($B{r}="","",{x["default"](r, m)})']])
             if key in REPEATED_FIELDS.get(section, []):
                 inherit = DEGREE_DEFAULTS.get(key) if section == "exams" else None
                 for r in range(start if inherit else start + 1, end + 1):
@@ -592,6 +593,8 @@ class Builder:
                     missing = f"AND({missing},NOT({exempt}))"
                 if section == "degrees" and x["key"].startswith("exam_") and x["type"] == "scale":
                     missing = f'AND({missing},{v("exam_grading_system")}<>"{OTHER}")'
+                if section == "exams" and x["key"] == "honours":
+                    missing = f'AND({missing},{v("grading_system")}<>"{PASS_FAIL}")'
                 if section == "other_activities" and x["key"] == "start_date":
                     missing = f'AND({missing},OR({v("activity_type")}<>"{AWARD}",{v("other_details")}=""))'
                 terms.append(f'IF({missing},"{msg["missing"].format(header=x["h"])}","")')
@@ -825,7 +828,12 @@ class Builder:
             column(spec("scale_minimum"), "scale", False, mark=True),
             column(spec("pass_threshold"), "scale", False, mark=True),
             column(spec("scale_maximum"), "scale", False, mark=True),
-            {**choice(spec("honours"), True), "default": NO},
+            {
+                **choice(spec("honours"), True),
+                "default": lambda r, m: (
+                    f'IF({m["grading_system"]}{r}="{PASS_FAIL}","{NONE_ANSWERS[1]}","{NO}")'
+                ),
+            },
             choice(spec("exam_type"), True, self.clusters("exam_sectors")),
             text(spec("other_details")),
         ]

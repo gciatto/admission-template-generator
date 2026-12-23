@@ -632,20 +632,32 @@ class LayoutTests(unittest.TestCase):
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
-    def test_other_grading_makes_exam_scales_optional(self):
+    def test_other_grading_and_pass_fail_honours_relax_requirements(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
-        degrees = wb["Degrees"]
-        d = headers(degrees)
+        degrees, exams = wb["Degrees"], wb["Exams"]
+        d, e = headers(degrees), headers(exams)
         for r, system in ((10, "Other"), (11, "Numeric (higher is better)")):
             degrees[f"B{r}"], degrees[f"{d['Exam grading system']}{r}"] = "Degree", system
         for field in ("Exam scale minimum", "Exam pass threshold", "Exam scale maximum"):
             degrees[f"{d[field]}11"] = None
+        honours = e["Honours"]
+        for r, system in ((10, "Pass/fail"), (11, "Pass/fail"), (12, "Pass/fail")):
+            exams[f"B{r}"], exams[f"{e['Grading system']}{r}"] = "Exam", system
+        exams["B13"], exams[f"{e['Grading system']}13"] = "Exam", "Numeric (higher is better)"
+        exams[f"{honours}11"], exams[f"{honours}12"] = None, "Yes"
+        exams[f"{honours}13"] = None
+        exams["B14"] = "Exam"
         wb.save(path)
         result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
-        degrees = result["Degrees"]
+        degrees, exams = result["Degrees"], result["Exams"]
         self.assertNotIn("Missing Exam scale", degrees[f"{d['Check']}10"].value)
         self.assertIn("Missing Exam scale minimum", degrees[f"{d['Check']}11"].value)
+        self.assertEqual(exams[f"{honours}10"].value, "N/A")
+        self.assertEqual(exams[f"{honours}14"].value, "No")
+        for r in (10, 11, 12):
+            self.assertNotIn("Honours", exams[f"{e['Check']}{r}"].value)
+        self.assertIn("Missing Honours", exams[f"{e['Check']}13"].value)
 
     def test_example_dates_follow_the_academic_year(self):
         wb = openpyxl.load_workbook(build(CONFIG, self.root))

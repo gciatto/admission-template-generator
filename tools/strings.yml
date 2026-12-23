@@ -324,6 +324,8 @@ instructions:
 
         If a single exam is graded differently from the rest of the degree, change its grading system in 'Exams':
         e.g. a passed "Idoneità" is Pass/fail with grade Pass, in a degree that is otherwise numeric.
+        Honours does not mean that you passed: for Pass/fail exams, leave it as N/A
+        unless your transcript reports an actual distinction.
     - title: Choose the right sheet, and cross-reference activities using their generated ID-fields
       text: >-
         Each table's first column is an ID-field that uniquely identifies each row.
@@ -586,9 +588,11 @@ exams:
       hint: *italy_max
     honours:
       header: Honours
-      options: &yes_no_na ['Yes', 'No', Not applicable]
+      options: ['Yes', 'No', None, N/A]
       example: 'No'
-      hint: Yes for lode / cum laude / distinction.
+      hint: >-
+        Yes for lode / cum laude / distinction. It does not mean passed: for Pass/fail exams, leave it
+        N/A, None or blank unless a distinction is documented.
     exam_type:
       header: &exam_type Exam type
       hint: >-
