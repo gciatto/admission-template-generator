@@ -20,7 +20,7 @@ sections:
     Hours per credit: 25
     Total credits in the programme: 180
     Total credits acquired by the candidate: 180
-    Overall average / final grade: 28.91
+    Weighted average (GPA) or final grade: 28.91
     Overall grade scale minimum: 0
     Overall grade pass threshold: 18
     Overall grade scale maximum: 30
@@ -71,7 +71,7 @@ sections:
     Hours per credit: 25
     Total credits in the programme: 120
     Total credits acquired by the candidate: 120
-    Overall average / final grade: 29.88
+    Weighted average (GPA) or final grade: 29.88
     Overall grade scale minimum: 0
     Overall grade pass threshold: 18
     Overall grade scale maximum: 30
@@ -122,7 +122,7 @@ sections:
     Hours per credit: 10
     Total credits in the programme: 40
     Total credits acquired by the candidate: 40
-    Overall average / final grade: None
+    Weighted average (GPA) or final grade: None
     Overall grade scale minimum: None
     Overall grade pass threshold: None
     Overall grade scale maximum: None
@@ -156,7 +156,7 @@ sections:
     Hours per credit: 25
     Total credits in the programme: 24
     Total credits acquired by the candidate: 24
-    Overall average / final grade: 28.5
+    Weighted average (GPA) or final grade: 28.5
     Overall grade scale minimum: 0
     Overall grade pass threshold: 18
     Overall grade scale maximum: 30

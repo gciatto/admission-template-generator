@@ -263,7 +263,7 @@ class LayoutTests(unittest.TestCase):
             "Hours per credit": 10,
             "Total credits in the programme": 40,
             "Total credits acquired by the candidate": 40,
-            "Overall average / final grade": "None",
+            "Weighted average (GPA) or final grade": "None",
             "Overall grade scale minimum": "N/A",
             "Overall grade pass threshold": "None",
             "Overall grade scale maximum": "None",
@@ -274,7 +274,7 @@ class LayoutTests(unittest.TestCase):
         }
         for field, value in complete.items():
             degrees[f"{d[field]}11"] = value
-        degrees[f"{d['Overall average / final grade']}12"] = "Unknown"
+        degrees[f"{d['Weighted average (GPA) or final grade']}12"] = "Unknown"
         exams[f"{e['Exam title']}10"] = "Exam of a degree without exam defaults"
         exams[f"{e['Degree ID']}10"] = "D002"
         wb.save(path)
@@ -284,7 +284,7 @@ class LayoutTests(unittest.TestCase):
         missing = degrees[f"{d['Check']}10"].value
         for field in (
             "Qualification level",
-            "Overall average / final grade",
+            "Weighted average (GPA) or final grade",
             "Overall grade scale maximum",
             "Exam grading system",
             "Exam scale minimum",
@@ -292,7 +292,7 @@ class LayoutTests(unittest.TestCase):
             self.assertIn(f"Missing {field};", missing)
         # Explicit None answers satisfy the requirement; Other still needs Other details.
         self.assertEqual(degrees[f"{d['Check']}11"].value, "Specify Other; ")
-        self.assertIn("Invalid number: Overall average", degrees[f"{d['Check']}12"].value)
+        self.assertIn("Invalid number: Weighted average", degrees[f"{d['Check']}12"].value)
         # Exams never inherit an explicit None, and Honours defaults to No.
         for field in ("Grading system", "Scale minimum", "Pass threshold", "Scale maximum"):
             self.assertFalse(exams[f"{e[field]}10"].value, field)

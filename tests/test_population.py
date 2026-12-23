@@ -44,7 +44,7 @@ def applicant():
                     "Hours per credit": 0,
                     "Total credits in the programme": 180,
                     "Total credits acquired by the candidate": 180,
-                    "Overall average / final grade": 27,
+                    "Weighted average (GPA) or final grade": 27,
                     "Overall grade scale minimum": 0,
                     "Overall grade pass threshold": 18,
                     "Overall grade scale maximum": 30,

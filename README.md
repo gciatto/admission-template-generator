@@ -92,7 +92,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | --- | --- |
 | Instructions | Landing page with the colour legend above the completion guidance. |
 | Applicant info & summary | Personal details and reference date, followed by the section summary and its checks. |
-| Degrees | Up to 8 qualifications: credits, duration, overall average or final grade with its own scale, and separate exam grading defaults. |
+| Degrees | Up to 8 qualifications: credits, duration, weighted average (GPA) or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 recorded exam results, including unsuccessful attempts: linked degree, exam date, course credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
 | Language skills / English proficiency | Configurable, up to 20 records: certification, optional score/scale, and configurable CEFR self-assessment columns. |
@@ -112,7 +112,7 @@ explanation. Credit hours must identify their basis (total workload or contact t
 in Other details. For awards with only a year known, put the year in Other details;
 a single-date or year-only award does not require an end date or claim a duration.
 
-Overall average / final grade identifies the programme-wide result. State its measure,
+Weighted average (GPA) or final grade identifies the programme-wide result. State its measure,
 source and scale direction in Other details. Italian qualifications use the weighted
 exam average in /30, excluding the separate thesis/final degree mark. Elsewhere use
 the official institutional (C)GPA/average, or the final degree grade only when no
