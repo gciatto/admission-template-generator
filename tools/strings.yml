@@ -159,6 +159,7 @@ instructions:
         Dates should appear as YYYY-MM-DD automatically.
         If you insert dates in your local format, Excel may convert them into YYYY-MM-DD automatically:
         double-check that the converted date is correct.
+        Type decimals with the separator your spreadsheet application uses (e.g. 27.5 or 27,5).
         When you are unsure about an exact date, try to estimate the month and year at least.
         For estimated dates, insert the 1st of the month for starts dates (e.g. YYYY-MM-01)
         and the last day of the month for end dates (e.g. YYYY-MM-31) instead of leaving them blank.
