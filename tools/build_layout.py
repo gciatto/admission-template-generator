@@ -106,6 +106,22 @@ DEGREE_DEFAULTS = {
 }
 
 
+# Conditionally required inputs and the check messages that ask for them; by column key.
+# Always-required inputs are found through the "Missing {header}" message instead.
+CONDITIONAL_MESSAGES = {
+    "graduation_date": [STRINGS["degrees"]["checks"]["graduation_date"]],
+    "expected_graduation": [STRINGS["degrees"]["checks"]["expected_graduation"]],
+    "end_date": [STRINGS["work_experience"]["checks"]["end_date"]],
+    "certificate_type": [STRINGS["language_skills"]["checks"]["certificate"]],
+    "issuer": [STRINGS["language_skills"]["checks"]["certificate"]],
+    "certificate_date": [STRINGS["language_skills"]["checks"]["certificate"]],
+    "other_details": [
+        WORKBOOK["check"]["specify_other"],
+        STRINGS["degrees"]["checks"]["overall_measure"],
+    ],
+}
+
+
 def is_none(ref: str) -> str:
     """Formula: the cell holds None or N/A."""
     return "OR(" + ",".join(f'{ref}="{a}"' for a in NONE_ANSWERS) + ")"
@@ -545,7 +561,21 @@ class Builder:
                     s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
         s.borders(f"A{header}:{last}{end}")
         if "check" in m:
-            c = m["check"]
+            check_col = m["check"]
+            for x in cols:
+                if x["type"] == "formula":
+                    continue
+                c = m[x["key"]]
+                rng, top = f"{c}{start}:{c}{end}", f"{c}{start}"
+                messages = list(CONDITIONAL_MESSAGES.get(x["key"], []))
+                if x.get("req"):
+                    messages.append(WORKBOOK["check"]["missing"].format(header=x["h"]))
+                if messages:
+                    asked = ",".join(
+                        f'ISNUMBER(SEARCH("{t.strip()}",${check_col}{start}))' for t in messages
+                    )
+                    s.conditional.append((rng, f'AND({top}="",OR({asked}))', False))
+            c = check_col
             s.conditional.append((f"{c}{start}:{c}{end}", f'{c}{start}<>""', True))
         meta = {"sheet": sheet, "name": name, "start": start, "end": end, "cols": cols, "map": m}
         self.tables.append(meta)

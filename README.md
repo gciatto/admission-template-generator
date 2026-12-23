@@ -107,6 +107,8 @@ editable, and exam grading defaults come from the linked degree. In Excel, you
 can resize columns and rows while the sheet is protected. Protection
 prevents accidental edits; it does not encrypt applicant data or verify claims.
 
+Mandatory inputs turn red while a started row lacks them.
+
 Programmes without a credit system may leave both credit totals blank with an
 explanation. Credit hours must identify their basis (total workload or contact time)
 in Other details. For awards with only a year known, put the year in Other details;

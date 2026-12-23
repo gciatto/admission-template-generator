@@ -120,7 +120,7 @@ instructions:
     formula: >-
       Grey cells are computed automatically via formulas: do not override them.
     review: >-
-      Red cells flag warnings or errors. Fix what you can and explain the rest in Other details.
+      Red cells flag gaps or errors: fix or explain them.
   steps:
     - title: Help us identify your application file by entering your personal details
       text: >-

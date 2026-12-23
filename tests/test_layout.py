@@ -631,6 +631,24 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex[e["Grading system"] + "11"].value, "Numeric (higher is better)")
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
+    def test_conditional_formats_flag_missing_inputs(self):
+        wb = openpyxl.load_workbook(build(CONFIG, self.root))
+        for name, required, optional in (
+            ("Degrees", ("Institution", "Graduation date", "Expected graduation"), ()),
+            ("Exams", ("Degree ID", "Honours"), ("Exam date",)),
+            ("Work experience", ("City", "End date"), ()),
+        ):
+            sheet = wb[name]
+            h = headers(sheet)
+            rules = {
+                str(area.sqref).split(":")[0]: [r.formula[0] for r in found]
+                for area, found in sheet.conditional_formatting._cf_rules.items()
+            }
+            for field in required:
+                self.assertTrue(any(f'{h[field]}10=""' in f for f in rules[f"{h[field]}10"]), field)
+            for field in optional:
+                self.assertFalse(any('=""' in f for f in rules.get(f"{h[field]}10", [])), field)
+
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_other_grading_and_pass_fail_honours_relax_requirements(self):
         path = build(CONFIG, self.root / "input")
