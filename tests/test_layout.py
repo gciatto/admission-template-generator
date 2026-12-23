@@ -725,6 +725,26 @@ class LayoutTests(unittest.TestCase):
             for rule in sheet.data_validations.dataValidation:
                 self.assertNotIn("{year", str(rule.prompt))
 
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_sheets_link_to_their_instruction_steps(self):
+        path = build(CONFIG.with_name("computer-science-engineering-ies.yml"), self.root / "input")
+        converted = self.recalculate(convert_ods(path, SOFFICE)) / path.name
+        for book in (path, converted):
+            wb = openpyxl.load_workbook(book)
+            for sheet in wb:
+                if sheet.title in ("Instructions", "Lists"):
+                    continue
+                row = 5 if sheet.title.startswith("Legend") else 6
+                links = [c for c in sheet[row] if c.hyperlink]
+                self.assertTrue(links, sheet.title)
+                for cell in links:
+                    target = cell.hyperlink.location.replace("'", "")
+                    self.assertEqual(target, f"Instructions!{cell.value}")
+                    self.assertTrue(wb["Instructions"][cell.value].value)
+            grading = [c.value for c in wb["Degrees"][6] if c.hyperlink]
+            titles = [wb["Instructions"][f"A{v[1:]}"].value for v in grading]
+            self.assertTrue(any("grading system" in t for t in titles))
+
 
 if __name__ == "__main__":
     unittest.main()

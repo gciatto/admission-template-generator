@@ -39,6 +39,8 @@ workbook:
     invalid_choice: "Invalid choice: {header}; "
     specify_other: "Specify Other; "
     broken: "Broken formulas in this row: undo the last cut or move, or see Correct or remove an entry in Instructions. "
+  instruction_links:
+    label: "See instructions:"
 
 applicant_info:
   name: Applicant info & summary
@@ -123,8 +125,10 @@ instructions:
     review: >-
       Red cells flag gaps or errors: fix or explain them.
       Dark red: broken formula, undo.
+  # Each step lists the sheets that link to it (keys of this file).
   steps:
-    - title: Help us identify your application file by entering your personal details
+    - sheets: [applicant_info]
+      title: Help us identify your application file by entering your personal details
       text: >-
         Complete the personal fields on Applicant info & summary and enter the 'Application date' (the application deadline, if you do not know it yet).
     - title: In each section (sheet), edit YELLOW cells only
@@ -132,7 +136,8 @@ instructions:
         Everything else is locked.
         The asterisk (*) means some information is required.
         You can increase a row height to read longer entries.
-    - title: >-
+    - sheets: [applicant_info]
+      title: >-
         Sections (sheets) are 'Incomplete', by default.
         Mark them as 'Completed' or 'Deliberately empty' when you're done with them.
       text: >-
@@ -155,7 +160,8 @@ instructions:
         Do not fill any cell aside the YELLOW ones.
         Some YELLOW cells come with formulas that fill them automatically with common values:
         you are free to overwrite them if they are not correct for your case.
-    - title: >-
+    - sheets: [degrees, exams, work_experience, language_skills, experiences_abroad, training, other_activities]
+      title: >-
         Some YELLOW cells come with constraints on their admissible values: use dropdowns, numbers, or ISO-formatted dates
       text: >-
         Some cell formats are constrained (e.g. date, number, dropdown lists).
@@ -176,7 +182,8 @@ instructions:
         Leave the date blank if you cannot estimate it. Small inconsistencies with your enrolment
         or graduation dates are acceptable.
         You can report activities and experiences whose dates overlap.
-    - title: >-
+    - sheets: [degrees, exams, legend_degree_types, legend_exam_types]
+      title: >-
         Help us assess your eligibility and your merit by
         reporting (and by classifying) relevant degrees of yours
         and their recorded exam results
@@ -193,7 +200,8 @@ instructions:
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
         Exam types are set by the call, independently of degree types: an exam from an eligible degree may still be 'Other'.
-    - title: Report hours per credit
+    - sheets: [degrees, exams]
+      title: Report hours per credit
       text: >-
         Enter the awarding institution’s published hours per credit on Degrees when available.
         For a documented estimate, divide scheduled class hours by course credits and multiply by 3
@@ -203,7 +211,8 @@ instructions:
         (https://education.ec.europa.eu/sites/default/files/document-library-docs/ects-users-guide_en.pdf#page=10).
         See https://en.wikipedia.org/wiki/Course_credit for background.
         Enter Unavailable or No credit system where applicable and explain why. Exams show the linked degree’s answer.
-    - title: Classify exams and degrees honestly and consistently
+    - sheets: [degrees, exams, legend_degree_types, legend_exam_types]
+      title: Classify exams and degrees honestly and consistently
       text: >-
         Degree and exam type classifications are crucial for the timely and fair evaluation
         of your eligibility and merit.
@@ -236,7 +245,8 @@ instructions:
         whereas "BSc in Psychology" is "Other".
         Similarly, "Operating systems" is an exam type "Computer science",
         whereas "Muslim studies" is "Other".
-    - title: Help us understand what kind of qualification cycle your current degree belongs to
+    - sheets: [degrees]
+      title: Help us understand what kind of qualification cycle your current degree belongs to
       text: >-
         * Bachelor’s degree (first cycle, "laurea" or "laurea triennale" in Italian):
         usually 36 months in Europe; often 48 months in the US; may be 24 months in some countries.
@@ -258,7 +268,8 @@ instructions:
 
         Do not guess the cycle based on the formal duration of your degree.
         Most commonly, the cycle is stated on your degree certificate or transcript.
-    - title: Help us better understand your academing grades, scores, or marks
+    - sheets: [degrees]
+      title: Help us better understand your academic grades, scores, or marks
       text: >-
         * Weighted exam average = sum of (exam_grade × exam_credits) for all exams / sum of (exam_credits) for all exams.
         This is commonly called "media ponderata" or "base di laurea" in Italy,
@@ -298,7 +309,8 @@ instructions:
 
         - final degree grades are numbers from 0 (minimum) to 110 (maximum),
         with 66 being the passing threshold.
-    - title: Also help us understand the grading system used for your individual exams
+    - sheets: [degrees, exams]
+      title: Also help us understand the grading system used for your individual exams
       text: >-
         We also care about your individual exams' grades, scores, or marks,
         and, in particular: the minumum, passing threshold, and maximum values of their passing scales.
@@ -328,7 +340,8 @@ instructions:
         e.g. a passed "Idoneità" is Pass/fail with grade Pass, in a degree that is otherwise numeric.
         Honours does not mean that you passed: for Pass/fail exams, leave it as N/A
         unless your transcript reports an actual distinction.
-    - title: Choose the right sheet, and cross-reference activities using their generated ID-fields
+    - sheets: [exams, work_experience, language_skills, experiences_abroad, training, other_activities]
+      title: Choose the right sheet, and cross-reference activities using their generated ID-fields
       text: >-
         Each table's first column is an ID-field that uniquely identifies each row.
         Such ID-fields are generated automatically by Excel:
@@ -347,7 +360,8 @@ instructions:
         Whenever two rows describe the same activity, cite the other row's ID in 'Other details', e.g. "Also T001".
         If in doubt, reporting something twice with a cross-reference is better than once,
         and once is better than not at all.
-    - title: Check carried-forward values and overwrite them if needed
+    - sheets: [degrees, exams]
+      title: Check carried-forward values and overwrite them if needed
       text: >-
         In some sheets, we put formulas to simplify your reporting.
         When values are commonly similar across the same column,
@@ -360,7 +374,8 @@ instructions:
         Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
         For a one-exam override, restore the grading system and any changed bounds on the next exam
         that uses the original scale. Later exams on the same degree can then inherit the restored values.
-    - title: Correct or remove an entry
+    - sheets: [degrees, exams, work_experience, language_skills, experiences_abroad, training, other_activities]
+      title: Correct or remove an entry
       text: >-
         Clear the contents of the yellow inputs you entered or overwrote. Leave the row itself,
         grey cells and untouched yellow formulas in place. If you need a default you overwrote,

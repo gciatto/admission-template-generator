@@ -23,6 +23,7 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.workbook.protection import WorkbookProtection
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.formula import ArrayFormula
+from openpyxl.worksheet.hyperlink import Hyperlink
 from openpyxl.worksheet.protection import SheetProtection
 from openpyxl.worksheet.table import Table, TableColumn, TableStyleInfo
 from openpyxl.worksheet.views import Pane, Selection
@@ -53,6 +54,7 @@ LEGENDS = {STRINGS[k]["name"] for k in ("legend_degree_types", "legend_exam_type
 TABS = "334155 FFFFFF 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 475569 94A3B8"
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
+LINK = "0563C1"
 SIDES = ("left", "right", "top", "bottom")
 OTHER = WORKBOOK["other"]
 GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
@@ -71,6 +73,7 @@ PERSONAL_START = 8
 REFERENCE_CELL = "B14"
 APPLICANT_INFO = STRINGS["applicant_info"]["name"]
 SUMMARY_HEADER = 19
+STEPS_HEADER = 9
 PERSONAL_CHECK_CELL = f"E{SUMMARY_HEADER + 1}"
 REFERENCE = f"'{APPLICANT_INFO}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = STRINGS["degrees"]["columns"]["overall_grade"]["header"]
@@ -212,6 +215,7 @@ class Sheet:
         self.validations: list[tuple[str, dict[str, Any], str]] = []
         self.conditional: list[tuple[str, str, bool]] = []
         self.broken: list[tuple[str, str]] = []
+        self.links: list[tuple[str, str, str]] = []
         self.unlocked: list[str] = []
         self.freeze = 0
 
@@ -1270,7 +1274,10 @@ class Builder:
         ins = self.sheets[self.names["instructions"]]
         heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="E")
         ins.widths.update(dict.fromkeys("ABCDE", 34))
-        for row, title in ((6, INSTRUCTIONS["colours_title"]), (9, INSTRUCTIONS["steps_title"])):
+        for row, title in (
+            (6, INSTRUCTIONS["colours_title"]),
+            (STEPS_HEADER, INSTRUCTIONS["steps_title"]),
+        ):
             ref = f"A{row}:E{row}"
             ins.merge(ref)
             ins.put(f"A{row}", [[title]])
@@ -1303,7 +1310,7 @@ class Builder:
                 height=max(ins.heights.get(top, 0), wrapped_height(label, ins.widths[c], 10)),
             )
         ins.borders(f"A{top}:E{top}")
-        top = 9
+        top = STEPS_HEADER
         title_width = ins.widths["A"] - 2
         text_width = sum(ins.widths[c] for c in "BCDE")
         steps = INSTRUCTIONS["steps"]
@@ -1325,6 +1332,28 @@ class Builder:
             ins.fmt(f"A{r}", font={"bold": True})
         ins.borders(f"A{top + 1}:E{top + len(steps)}")
 
+    def instruction_links(self) -> None:
+        """On each sheet, one link per instruction step that lists it."""
+        for section, name in self.names.items():
+            if name not in self.sheets:
+                continue
+            steps = [
+                (STEPS_HEADER + i, step["title"])
+                for i, step in enumerate(INSTRUCTIONS["steps"], 1)
+                if section in step.get("sheets", [])
+            ]
+            if not steps:
+                continue
+            s, row = self.sheets[name], 5 if name in LEGENDS else 6
+            font = {"name": "Arial", "size": 10, "color": TEXT}
+            s.put(f"B{row}", [[WORKBOOK["instruction_links"]["label"]]])
+            s.fmt(f"B{row}", font=font, h="right")
+            for i, (step_row, title) in enumerate(steps, 2):
+                ref = f"{col(i)}{row}"
+                s.put(ref, [[f"B{step_row}"]])
+                s.fmt(ref, font={**font, "color": LINK, "underline": "single"}, h="center")
+                s.links.append((ref, f"'{self.names['instructions']}'!B{step_row}", title))
+
     def build(self) -> openpyxl.Workbook:
         self.legends()
         self.degrees_and_exams()
@@ -1333,6 +1362,7 @@ class Builder:
         self.instructions()
         self.personal()
         self.summary()
+        self.instruction_links()
         names = [*self.lists.values(), ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A$17")]
         return self.materialise(names)
 
@@ -1360,6 +1390,7 @@ class Builder:
                     sz=f["size"],
                     b=f["bold"] or None,
                     i=f["italic"] or None,
+                    u=f.get("underline"),
                     color=argb(f["color"]) if f.get("color") else None,
                 )
                 if st["fill"]:
@@ -1376,6 +1407,8 @@ class Builder:
                 cell.protection = Protection(locked=(r, c) not in unlocked, hidden=False)
             for ref in s.merges:
                 ws.merge_cells(ref)
+            for ref, target, tip in s.links:
+                ws[ref].hyperlink = Hyperlink(ref=ref, location=target, tooltip=tip[:255])
             for letter, w in s.widths.items():
                 ws.column_dimensions[letter].width = w
             for r, h in s.heights.items():
