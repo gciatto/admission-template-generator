@@ -631,6 +631,22 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex[e["Grading system"] + "11"].value, "Numeric (higher is better)")
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_other_grading_makes_exam_scales_optional(self):
+        path = build(CONFIG, self.root / "input")
+        wb = openpyxl.load_workbook(path)
+        degrees = wb["Degrees"]
+        d = headers(degrees)
+        for r, system in ((10, "Other"), (11, "Numeric (higher is better)")):
+            degrees[f"B{r}"], degrees[f"{d['Exam grading system']}{r}"] = "Degree", system
+        for field in ("Exam scale minimum", "Exam pass threshold", "Exam scale maximum"):
+            degrees[f"{d[field]}11"] = None
+        wb.save(path)
+        result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
+        degrees = result["Degrees"]
+        self.assertNotIn("Missing Exam scale", degrees[f"{d['Check']}10"].value)
+        self.assertIn("Missing Exam scale minimum", degrees[f"{d['Check']}11"].value)
+
     def test_example_dates_follow_the_academic_year(self):
         wb = openpyxl.load_workbook(build(CONFIG, self.root))
         degrees = wb["Degrees"]

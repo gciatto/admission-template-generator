@@ -318,6 +318,12 @@ instructions:
 
         * Attendance only = a scale where the only possible value is Attended.
         No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
+
+        * Other = anything else. The scale minimum, passing threshold and maximum are optional and free-form.
+        Explain the system in 'Other details'.
+
+        If a single exam is graded differently from the rest of the degree, change its grading system in 'Exams':
+        e.g. a passed "Idoneità" is Pass/fail with grade Pass, in a degree that is otherwise numeric.
     - title: Choose the right sheet, and cross-reference activities using their generated ID-fields
       text: >-
         Each table's first column is an ID-field that uniquely identifies each row.
@@ -503,7 +509,7 @@ degrees:
         - *other
       hint: >-
         How most exams of this degree are graded. Italy: Numeric (higher is better).
-        No exams: select None. The three exam scale columns take a number or None or N/A.
+        No exams: select None. The three exam scale columns take a number or None or N/A; with Other they are optional.
     other_details:
       header: &other_details Other details
       example: Weighted exam average, /30, higher is better; official transcript.

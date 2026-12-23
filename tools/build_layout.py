@@ -590,6 +590,8 @@ class Builder:
                         f'{v("other_details")}<>"")'
                     )
                     missing = f"AND({missing},NOT({exempt}))"
+                if section == "degrees" and x["key"].startswith("exam_") and x["type"] == "scale":
+                    missing = f'AND({missing},{v("exam_grading_system")}<>"{OTHER}")'
                 if section == "other_activities" and x["key"] == "start_date":
                     missing = f'AND({missing},OR({v("activity_type")}<>"{AWARD}",{v("other_details")}=""))'
                 terms.append(f'IF({missing},"{msg["missing"].format(header=x["h"])}","")')
