@@ -193,6 +193,7 @@ instructions:
         At the very least, report every exam whose type is listed in Legend - Exam types, i.e. is not 'Other'.
         Ideally, report all exams of all the degrees you declare: this lets the committee reconstruct
         information when some data is missing or inconsistent.
+        A minor is not a separate degree: mention it in 'Other details' of the main degree, and link its exams to that degree.
         You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
         give the outcome (passed, failed or withdrawn) in Other details. Keep unsuccessful attempts
         out of the earned total in Degrees.
@@ -413,7 +414,10 @@ degrees:
     degree_title:
       header: Degree title
       example: BSc Computer Science
-      hint: Official title as on your certificate; add an English translation if useful.
+      hint: >-
+        Official title as on your certificate; add an English translation if useful.
+        A minor is not a separate degree: mention it in Other details of the main degree,
+        and link its exams to that degree.
     qualification_level:
       header: Qualification level
       options:
