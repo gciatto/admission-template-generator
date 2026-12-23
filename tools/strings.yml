@@ -174,6 +174,10 @@ instructions:
         and their recorded exam results
       text: >-
         Use the 'Degrees' and 'Exams' sheets to declare all your degrees and exam results relevant to {topics}.
+        The more exams you report, the better.
+        At the very least, report every exam whose type is listed in Legend - Exam types, i.e. is not 'Other'.
+        Ideally, report all exams of all the degrees you declare: this lets the committee reconstruct
+        information when some data is missing or inconsistent.
         You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
         give the outcome (passed, failed or withdrawn) in Other details. Keep unsuccessful attempts
         out of the earned total in Degrees.
@@ -500,7 +504,7 @@ exams:
   name: Exams
   title: Exams
   note: >-
-    Report results relevant to eligibility and merit, including recorded unsuccessful attempts.
+    The more exams, the better: at least every exam whose type is not Other, ideally all exams of all your degrees.
     Classify honestly using Legend - Exam types; the committee
     will verify classifications. Degree ID-fields load editable exam grading defaults.
   columns:
