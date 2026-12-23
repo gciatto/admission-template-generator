@@ -329,6 +329,8 @@ instructions:
 
         * Curricular internships go in Training. If they also appear on your transcript, add them to Exams too.
 
+        * Apprenticeships go in Work experience. You may add them to Training too.
+
         * Language exams that were part of a degree go in both Exams and the language sheet, when present.
         External language certificates and exams go in the language sheet only.
 
@@ -613,7 +615,7 @@ work_experience:
   name: Work experience
   title: Work experience
   note: >-
-    One row per role. Include volunteering and internships outside your degree;
+    One row per role. Include apprenticeships, volunteering and internships outside your degree;
     curricular internships go in Training. If in doubt, use both and cite the ID. * = required.
   columns:
     id: *id_column
@@ -653,7 +655,7 @@ work_experience:
         Not an eligibility score.
     activity_type:
       header: &activity_type Activity type
-      options: [Employment, Internship, Volunteering, Self-employed, *other]
+      options: [Employment, Apprenticeship, Internship, Volunteering, Self-employed, *other]
       hint: 'Select the relationship. Curricular internship: use Training.'
     hours_per_week:
       header: Hours per week
