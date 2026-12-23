@@ -270,7 +270,11 @@ instructions:
         use the final degree grade only if no overall average is available.
         If the two differ, we prefer the average.
         If you are still studying, report your average so far.
-        Identify the measure and source in 'Other details'; do not convert it.
+        Identify the measure and source in 'Other details'.
+
+        Never convert any grade, neither overall nor of a single exam: enter it exactly as reported by your institution.
+        This is why we ask for the scale of each grade.
+        For instance, a GPA of 3.6 on a 0–4 scale and exams graded 0–100 each keep their own scale.
 
         Despite weighted exam averages and final degree grades being numbers,
         they may be scaled differently across countries and institutions.
@@ -438,7 +442,7 @@ degrees:
       header: Weighted average (GPA) or final grade
       example: 27.5
       hint: >-
-        If the two differ, report the average, not the final grade.
+        If the two differ, report the average, not the final grade. Do not convert it.
         Italy: weighted exam average in /30, excluding the thesis mark. Elsewhere: official (C)GPA
         or average (to date if still studying), or final degree grade if no average exists.
         Give its original scale in the next columns and name the measure and source in Other details.
@@ -545,7 +549,7 @@ exams:
       header: Grade
       example: 28
       hint: >-
-        Use the recorded grade, even below pass. 30 e lode: grade 30, Honours Yes.
+        Use the recorded grade, unconverted, even below pass. 30 e lode: grade 30, Honours Yes.
         Pass or Fail for pass/fail, Attended for attendance. Explain ambiguity in Other details.
     scale_minimum:
       header: Scale minimum
