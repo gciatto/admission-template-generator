@@ -58,7 +58,7 @@ exam_sectors:
   Replace the former boolean `language_skills` values with `all` / `disabled`.
   The example populator maps English records to English proficiency, omits other
   languages and disabled self-assessments, and reports each omission.
-- Optional `institution`, `url` and `deadline` customize the landing page and reference
+- Optional `institution`, `url` and `deadline` customize the landing page and application
   date. Use an ISO date for the deadline, e.g. `'2027-05-20'`. Optional `colors`
   customize the palette and tabs; quote hex values such as `'#FFF2A6'`.
   See the [DTM definition](programmes/digital-transformation-management.yml) for examples.
@@ -91,7 +91,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | Sheet | Contents |
 | --- | --- |
 | Instructions | Landing page with the colour legend above the completion guidance. |
-| Applicant info & summary | Personal details and reference date, followed by the section summary and its checks. |
+| Applicant info & summary | Personal details and application date, followed by the section summary and its checks. |
 | Degrees | Up to 8 qualifications: credits, duration, weighted average (GPA) or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 recorded exam results, including unsuccessful attempts: linked degree, exam date, course credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |

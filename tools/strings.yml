@@ -40,7 +40,7 @@ workbook:
 applicant_info:
   name: Applicant info & summary
   title: Applicant info & summary
-  note: Enter your personal details and reference date, then review the section checks below.
+  note: Enter your personal details and application date, then review the section checks below.
 
 instructions:
   name: Instructions
@@ -80,10 +80,11 @@ instructions:
         example: &italy IT — Italy
         hint: Select your main citizenship.
     reference_date:
-      label: Reference date *
+      label: Application date *
       hint: >-
-        Use your application date or the application deadline date.
-        This will be useful on other sections to compute durations and checks for ongoing activities.
+        The day you submit your application, or the application deadline if you do not know it yet,
+        e.g. 2027-03-31. Ongoing activities are counted up to this date;
+        activities starting later get a warning.
   summary:
     title: Section summary
     headers:
@@ -121,7 +122,7 @@ instructions:
   steps:
     - title: Help us identify your application file by entering your personal details
       text: >-
-        Complete the personal fields on Applicant info & summary and enter the application deadline as the 'Reference date'.
+        Complete the personal fields on Applicant info & summary and enter the 'Application date' (the application deadline, if you do not know it yet).
     - title: In each section (sheet), edit YELLOW cells only
       text: >-
         Everything else is locked.
@@ -636,7 +637,7 @@ work_experience:
     duration: &duration_column
       header: Duration (months)
       hint: >-
-        Calendar duration through reference date; inclusive days / 30.4375.
+        Calendar duration through application date; inclusive days / 30.4375.
         Not an eligibility score.
     activity_type:
       header: &activity_type Activity type
@@ -656,8 +657,8 @@ work_experience:
     end_date: "Add end date; "
     ongoing_end_date: "Ongoing: clear end date; "
     end_before_start: "End before start; "
-    reference_date: "Set reference date on Applicant info & summary; "
-    after_reference: "Starts after reference date; "
+    reference_date: "Set application date on Applicant info & summary; "
+    after_reference: "Starts after the application date (Applicant info & summary, B14); "
 
 language_skills:
   name: Language skills
@@ -825,7 +826,7 @@ training:
     completion:
       header: Completion
       options: [Completed, Ongoing, Not completed, *other]
-      hint: Status at reference date.
+      hint: Status at application date.
     part_of_degree:
       header: Part of main degree?
       options: *yes_no
@@ -881,7 +882,7 @@ other_activities:
     duration:
       <<: *duration_column
       hint: >-
-        Calendar duration through reference date when a period is supplied.
+        Calendar duration through application date when a period is supplied.
         Single-date/year-only awards have no duration. Not an eligibility score.
     total_hours:
       header: *total_hours

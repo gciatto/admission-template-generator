@@ -730,7 +730,7 @@ class Builder:
         p.fmt("C14:H15", fill=GUIDE, wrap=True)
         p.fmt("B14", fill=INPUT, numfmt="yyyy-mm-dd")
         p.unlocked.append("B14")
-        p.validate("B14", DATE_RULE)
+        p.validate("B14", DATE_RULE, reference["hint"])
 
     def degrees_and_exams(self) -> None:
         sh, names = self.sheets, self.names
