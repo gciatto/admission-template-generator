@@ -40,7 +40,7 @@ exam_sectors:
 ```
 
 - Give `slug` a unique lowercase, hyphenated name; it determines output filenames.
-  `academic_year` adds a suffix such as `-ay27-28`.
+  `academic_year` adds a suffix such as `-ay27-28` and sets the years of the example dates.
 - Define the degree-class and scientific-sector (SSD) groups for your admission
   call. Each group needs a unique name, a description and `{code, en, it}` entries.
   A code belongs to only one group within each classification. **Other** is added

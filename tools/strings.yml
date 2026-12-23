@@ -3,6 +3,8 @@
 # Repeated texts are defined once with an &anchor and reused with *alias (or `<<: *alias`).
 # Quote values YAML would otherwise turn into booleans, numbers or dates ('Yes', '2024-01-01').
 # Placeholders in braces ({header}, {skill}, {topics}) are filled in by the generator.
+# {year-N} is N years before the programme's academic year starts: example dates describe someone who
+# graduated the summer before applying.
 
 workbook:
   # Shared by every sheet: document title, validation pop-ups, generic table parts.
@@ -69,7 +71,7 @@ instructions:
         hint: *write_in_full
       birth_date:
         label: Birth date *
-        example: '2001-04-15'
+        example: '{year-23}-04-15'
         hint: Real date; displayed YYYY-MM-DD.
       birth_place:
         label: Birth place *
@@ -83,7 +85,7 @@ instructions:
       label: Application date *
       hint: >-
         The day you submit your application, or the application deadline if you do not know it yet,
-        e.g. 2027-03-31. Ongoing activities are counted up to this date;
+        e.g. {year-0}-03-31. Ongoing activities are counted up to this date;
         activities starting later get a warning.
   summary:
     title: Section summary
@@ -393,7 +395,7 @@ degrees:
       hint: Official awarding institution.
     enrolment_date:
       header: Enrolment date
-      example: '2021-09-01'
+      example: '{year-4}-09-15'
       hint: >-
         Official enrolment date in this degree, as your documents prove. Include preparatory study only
         if the official record does. Day unknown: use the 1st of the month and say so in Other details.
@@ -403,13 +405,13 @@ degrees:
       hint: Graduated = degree awarded. Graduating = still studying.
     graduation_date:
       header: Graduation date
-      example: '2024-07-15'
+      example: '{year-1}-07-15'
       hint: >-
         Official award date, as your documents prove. Graduated only. Day unknown: use the last day of the month.
     expected_graduation:
       header: Expected graduation
-      example: '2027-07-15'
-      hint: Your best estimate. Graduating only.
+      example: ''
+      hint: Your best estimate, e.g. {year-0}-07-15. Graduating only; leave blank if Graduated.
     formal_duration:
       header: Formal duration (months)
       example: 36
@@ -531,7 +533,7 @@ exams:
         Select the ID from Degrees (e.g. D001). Loads that degree’s exam grading defaults.
     exam_date:
       header: Exam date
-      example: '2024-06-20'
+      example: '{year-2}-06-20'
       hint: >-
         Use the transcript date or the end of the month, semester or academic year, in that order.
         Optional: explain estimates in Other details or leave blank.
@@ -626,11 +628,11 @@ work_experience:
       hint: 'Work location. Remote: the city where you lived.'
     start_date: &start_date_column
       header: Start date
-      example: '2024-01-01'
+      example: '{year-2}-01-01'
       hint: 'Day unknown: use the 1st of the month and say so in Other details.'
     end_date: &end_date_column
       header: End date
-      example: '2024-06-30'
+      example: '{year-2}-06-30'
       hint: 'Blank if ongoing. Day unknown: use the last day of the month.'
     ongoing: &ongoing_column
       header: Ongoing?
@@ -728,7 +730,7 @@ language_skills:
       hint: Official certificate / evidence provider.
     certificate_date:
       header: Certificate date
-      example: '2025-06-01'
+      example: '{year-2}-06-01'
       hint: Award / test date, if applicable.
     score:
       header: Score

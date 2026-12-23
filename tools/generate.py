@@ -221,14 +221,20 @@ def build(config_path, output_dir):
         workbook[APPLICANT_INFO][REFERENCE_CELL] = programme["deadline"]
         workbook[APPLICANT_INFO][REFERENCE_CELL].number_format = "yyyy-mm-dd"
     topics = ", ".join(programme["topics"])
+    first_year = int(programme.get("academic_year", str(date.today().year))[:4])
+
+    def fill(text):
+        text = text.replace(TOPICS, topics)
+        return re.sub(r"\{year-(\d+)\}", lambda m: str(first_year - int(m[1])), text)
+
     for sheet in workbook:
         for row in sheet:
             for cell in row:
                 if cell.data_type != "f" and isinstance(cell.value, str):
-                    cell.value = cell.value.replace(TOPICS, topics)
+                    cell.value = fill(cell.value)
         for dv in sheet.data_validations.dataValidation:
             if dv.prompt:
-                dv.prompt = dv.prompt.replace(TOPICS, topics)[:255]
+                dv.prompt = fill(dv.prompt)[:255]
         if sheet.title in {
             STRINGS[k]["name"]
             for k in ("work_experience", "training", "other_activities", "experiences_abroad")

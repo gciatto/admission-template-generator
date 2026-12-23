@@ -629,6 +629,21 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex[e["Grading system"] + "11"].value, "Numeric (higher is better)")
         self.assertGreater(work["I10"].value, 10)  # ongoing: runs to reference date
 
+    def test_example_dates_follow_the_academic_year(self):
+        wb = openpyxl.load_workbook(build(CONFIG, self.root))
+        degrees = wb["Degrees"]
+        example = {k: degrees[f"{c}7"].value for k, c in headers(degrees).items()}
+        self.assertEqual(example["Status"], "Graduated")
+        self.assertEqual(example["Enrolment date"], "2023-09-15")
+        self.assertEqual(example["Graduation date"], "2026-07-15")
+        self.assertIsNone(example["Expected graduation"])
+        for sheet in wb:
+            for row in sheet:
+                for cell in row:
+                    self.assertNotIn("{year", str(cell.value))
+            for rule in sheet.data_validations.dataValidation:
+                self.assertNotIn("{year", str(rule.prompt))
+
 
 if __name__ == "__main__":
     unittest.main()
