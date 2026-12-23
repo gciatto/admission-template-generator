@@ -65,8 +65,8 @@ instructions:
         label: First name(s) *
         example: Alex
         hint: &write_in_full >-
-          Write in full; expand national abbreviations, 
-          e.g. MD → Mohammed, 
+          Write in full; expand national abbreviations,
+          e.g. MD → Mohammed,
           even if used on your ID document.
       surname:
         label: Surname(s) *
@@ -104,7 +104,7 @@ instructions:
       missing: Complete all required personal fields.
     checks:
       not_started: >-
-        Mark the section as 'Completed' or 'Deliberately empty' 
+        Mark the section as 'Completed' or 'Deliberately empty'
         (in cell B5 of the corresponding sheet).
       none_conflicts: "'Deliberately empty' conflicts with the rows you entered."
       provided_empty: Add rows or choose 'Deliberately empty'
@@ -143,7 +143,7 @@ instructions:
       text: >-
         You can fill the sections in any order, but the more you fill the better.
         Leave them empty only if you have nothing to declare.
-        Leaving a sectiom empty implies the admission committee will have nothing to evaluate in that section.
+        Leaving a section empty implies the admission committee will have nothing to evaluate in that section.
 
         Double-check which and how many sections you have completed
         on Applicant info & summary.
@@ -167,21 +167,27 @@ instructions:
         Some cell formats are constrained (e.g. date, number, dropdown lists).
         Click on a dropdown cell to see the available options.
         Otherwise, look for the expected format in the guidance row.
-        Dates should appear as YYYY-MM-DD automatically.
+
+        * Dates should appear as YYYY-MM-DD automatically.
         If you insert dates in your local format, Excel may convert them into YYYY-MM-DD automatically:
         double-check that the converted date is correct.
-        Type decimals with the separator your spreadsheet application uses (e.g. 27.5 or 27,5).
-        For degrees, report only official dates that your documents can prove.
+
+        * Type decimals with the separator your spreadsheet application uses (e.g. 27.5 or 27,5).
+
+        * For degrees, report only official dates that your documents can prove.
         When only the day is unknown, use the 1st of the month for start dates (e.g. YYYY-MM-01)
         and the last day of the month for end dates (e.g. YYYY-MM-31).
-        For other activities, when you are unsure about an exact date, estimate the month and year in the same way
+
+        * For other activities, when you are unsure about an exact date, estimate the month and year in the same way
         instead of leaving the date blank.
         Clarify that you are estimating a date in the 'Other details' column when present.
-        Exam dates are optional. Use the transcript date if present. Otherwise use the last day
+
+        * Exam dates are optional. Use the transcript date if present. Otherwise use the last day
         of the month, semester or academic year stated, in that order.
         Leave the date blank if you cannot estimate it. Small inconsistencies with your enrolment
         or graduation dates are acceptable.
-        You can report activities and experiences whose dates overlap.
+
+        * You can report activities and experiences whose dates overlap.
     - sheets: [degrees, exams, legend_degree_types, legend_exam_types]
       title: >-
         Help us assess your eligibility and your merit by
@@ -189,15 +195,19 @@ instructions:
         and their recorded exam results
       text: >-
         Use the 'Degrees' and 'Exams' sheets to declare all your degrees and exam results relevant to {topics}.
-        The more exams you report, the better.
+
+        * The more exams you report, the better.
         At the very least, report every exam whose type is listed in Legend - Exam types, i.e. is not 'Other'.
         Ideally, report all exams of all the degrees you declare: this lets the committee reconstruct
         information when some data is missing or inconsistent.
-        A minor is not a separate degree: mention it in 'Other details' of the main degree, and link its exams to that degree.
-        You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
+
+        * A minor is not a separate degree: mention it in 'Other details' of the main degree, and link its exams to that degree.
+
+        * You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
         give the outcome (passed, failed or withdrawn) in Other details. Keep unsuccessful attempts
         out of the earned total in Degrees.
-        Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
+
+        * Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
         Exam types are set by the call, independently of degree types: an exam from an eligible degree may still be 'Other'.
@@ -222,7 +232,7 @@ instructions:
         * For candidates holding an ITALIAN degree:
         your degree certificate already reports the official degree type
         (laurea, laurea magistrale, laurea magistrale a ciclo unico),
-        as well as the offical degree class
+        as well as the official degree class
         (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
         and the official scientific-disciplinary sector (SSD) of each listed exam
         (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
@@ -314,7 +324,7 @@ instructions:
       title: Also help us understand the grading system used for your individual exams
       text: >-
         We also care about your individual exams' grades, scores, or marks,
-        and, in particular: the minumum, passing threshold, and maximum values of their passing scales.
+        and, in particular: the minimum, passing threshold, and maximum values of their passing scales.
 
         In particular, we need you to indicate the grading system used for each exam of yours:
 
@@ -371,6 +381,7 @@ instructions:
         In the 'Exams' sheet, grading settings carry forward only while the Degree ID stays the same.
         Changing Degree ID loads the newly linked degree's grading defaults.
         Of course, you can and should overwrite these carried-forward values if they are not correct for your case.
+
         When you want to override a carried-forward value, simply type the correct value in the cell.
         Pay attention because rows below may carry forward the value you just typed, which may not be correct for them.
         For a one-exam override, restore the grading system and any changed bounds on the next exam
@@ -381,13 +392,17 @@ instructions:
         Clear the contents of the yellow inputs you entered or overwrote. Leave the row itself,
         grey cells and untouched yellow formulas in place. If you need a default you overwrote,
         use the original formula from the same cell in a fresh copy of the same template.
-        To move an entry, type its values in the new row, check its ID and update any references,
+
+        * To move an entry, type its values in the new row, check its ID and update any references,
         then clear the original inputs. Before moving a degree, check every exam linked to it.
-        You can copy and paste values, but cutting or dragging cells can break formulas. Broken formulas turn dark red,
+
+        * You can copy and paste values, but cutting or dragging cells can break formulas. Broken formulas turn dark red,
         and both the Check column and the Section summary report them.
-        If an edit breaks a calculation, undo it immediately. If Undo is unavailable, reopen the last
+
+        * If an edit breaks a calculation, undo it immediately. If Undo is unavailable, reopen the last
         good copy, or re-enter values in a clean template and check linked IDs before submitting.
-        To start a section again after widespread damage, use the same clean template and re-enter
+
+        * To start a section again after widespread damage, use the same clean template and re-enter
         the other sections in their original rows.
     - title: Check before submitting
       text: >-
@@ -437,8 +452,8 @@ degrees:
       header: Enrolment date
       example: '{year-4}-09-15'
       hint: >-
-        Official enrolment date in this degree, as your documents prove. Include preparatory study only
-        if the official record does. Day unknown: use the 1st of the month and say so in Other details.
+        Official date, as your documents prove. Preparatory study counts only if the official record
+        includes it. Day unknown: 1st of the month.
     status:
       header: Status
       options: [Graduated, Graduating]
@@ -470,8 +485,8 @@ degrees:
       header: &hours_per_credit Hours per credit
       example: 25
       hint: >-
-        Enter a number, Unavailable or No credit system. Explain the source, workload estimate
-        or contact-hours basis in Other details. See Report hours per credit in Instructions.
+        A number, Unavailable or No credit system. Explain the source in Other details.
+        See Report hours per credit in Instructions.
     total_credits:
       header: Total credits in the programme
       example: 180
@@ -488,11 +503,9 @@ degrees:
       header: Weighted average (GPA) or final grade
       example: 27.5
       hint: >-
-        If the two differ, report the average, not the final grade. Do not convert it.
-        Italy: weighted exam average in /30, excluding the thesis mark. Elsewhere: official (C)GPA
-        or average (to date if still studying), or final degree grade if no average exists.
-        Give its original scale in the next columns and name the measure and source in Other details.
-        Here and in the three scale columns: number or None or N/A (no average or final grade).
+        If the two differ, report the average, unconverted. Italy: exam average in /30, without the
+        thesis mark. Elsewhere: official (C)GPA or average so far; final grade only if there is none.
+        Name the measure and source in Other details. No grade: None or N/A.
     overall_scale_minimum:
       header: Overall grade scale minimum
       example: 0
@@ -588,9 +601,8 @@ exams:
       header: Grading system
       options: *grading_systems
       hint: >-
-        Carried forward from the previous exam for the same degree. Changing Degree ID loads
-        the linked degree's default. Use numeric bounds for numeric grades. For letter grades,
-        record institutional symbols as given. Pass/fail or attendance: bounds may be blank.
+        Copied from the previous exam, or from the degree when Degree ID changes. Numeric: fill the
+        three scale columns. Letter: use your institution's symbols. Otherwise they may be blank.
     grade:
       header: Grade
       example: 28
