@@ -39,7 +39,8 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business or Management
+    Exam type: Other
+    Other details: Law.
     Honours: 'No'
   - Exam title: PUBLIC LAW FOR ECONOMISTS
     Degree ID: D001
@@ -50,7 +51,8 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business or Management
+    Exam type: Other
+    Other details: Law.
     Honours: 'No'
   - Exam title: ITALIAN
     Degree ID: D001
@@ -107,7 +109,8 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Business or Management
+    Exam type: Other
+    Other details: Law.
   - Exam title: ORGANISATION OF THE FIRM
     Degree ID: D001
     Exam date: 2024-05-16
@@ -227,7 +230,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business or Management
+    Exam type: Economics
     Honours: 'No'
   - Exam title: BUSINESS STATISTICS
     Degree ID: D001
@@ -393,6 +396,7 @@ provenance:
   - Explained the overall grade and the final mark.
   - Dated the final examination on the graduation date; it was after graduation.
   - Recorded the internship as Pass/fail.
-  - Reclassified the Italian language and mathematics exams as Other.
+  - Reclassified the Italian language, mathematics and law exams as Other, and business history as
+    Economics.
   - Normalized the internship activity type, typos and duplicated notes.
   - Recorded the Cambridge certificate as a language certificate and replaced placeholder hosts.

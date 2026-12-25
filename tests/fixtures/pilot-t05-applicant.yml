@@ -40,7 +40,7 @@ sections:
     Status: Graduating
     Expected graduation: 2029-09-11
     Formal duration (months): 24
-    Degree type: Computer Science or Engineering
+    Degree type: Other
     Hours per credit: 25
     Total credits in the programme: 120
     Total credits acquired by the candidate: 18
@@ -52,7 +52,7 @@ sections:
     Exam pass threshold: 18
     Exam scale maximum: 30
     Exam grading system: Numeric (higher is better)
-    Other details: Class LM-32 (Ingegneria informatica). Part-time enrolment, hence the later expected
+    Other details: Class LM-32 (Ingegneria informatica), not in the legend. Part-time enrolment, hence the later expected
       graduation (estimate). Overall grade = weighted average of graded exams so far, 28.30/30 (official
       transcript), higher is better; the pass/fail English exam is excluded.
   Exams:
@@ -416,3 +416,4 @@ provenance:
   - Converted from the submitted ODS file.
   - Removed campus names and calendar references from notes.
   - Kept the explicit native Italian declaration as entered.
+  - Reclassified the LM-32 degree as Other, because the legend does not list its class.

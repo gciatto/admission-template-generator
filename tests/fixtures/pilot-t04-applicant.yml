@@ -350,7 +350,8 @@ sections:
     Grading system: Letter grade
     Grade: A
     Honours: N/A
-    Exam type: Business or Management
+    Exam type: Other
+    Other details: Communication.
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
@@ -669,5 +670,5 @@ provenance:
   - Replaced 1 hour per credit with Unavailable and explained the unit.
   - Used letter grading without numeric exam bounds.
   - Removed exam dates that repeated the graduation date for every exam.
-  - Reclassified mathematics, science, language and social-science exams with explanations.
+  - Reclassified mathematics, science, language, communication and social-science exams with explanations.
   - Classified an online course as a professional course.

@@ -67,7 +67,7 @@ sections:
     Status: Graduated
     Graduation date: &id004 2017-03-16
     Formal duration (months): 24
-    Degree type: Computer Science or Engineering
+    Degree type: Other
     Hours per credit: 25
     Total credits in the programme: 120
     Total credits acquired by the candidate: 120
@@ -75,7 +75,7 @@ sections:
     Overall grade scale minimum: 0
     Overall grade pass threshold: 18
     Overall grade scale maximum: 30
-    Other details: Class LM-32; closest cluster by description. Official weighted average /30; final result
+    Other details: Class LM-32 (Ingegneria informatica), not in the legend. Official weighted average /30; final result
       110/110 cum laude. Enrolment day estimated from CV month; 25 hours/CFU and 0/18/30 exam scale use
       Italian conventions.
     _source: gc/gc-career-0000746243.html
@@ -98,8 +98,7 @@ sections:
     _final_assessment:
       credits: 18
       source: *id002
-    _classification_basis: LM-32 is documented but not listed in either programme definition; Computing
-      & information engineering remains a subject-based classification.
+    _classification_basis: LM-32 is documented but not listed in either programme definition, hence Other.
     _estimated_dates:
       Enrolment date:
         source_month: 2014-10
