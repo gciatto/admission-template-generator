@@ -347,7 +347,9 @@ def date(spec: dict[str, Any], req: bool = False) -> Column:
 def choice(spec: dict[str, Any], req: bool = False, values: list[str] | None = None) -> Column:
     values = spec.get("options", []) if values is None else values
     x = column(spec, "list", req, values=values)
-    x["e"] = spec.get("example", values[0] if values else None)
+    # Programmes name their own clusters, so a shared example may not be one of the choices.
+    example = spec.get("example")
+    x["e"] = values[0] if values and example not in values else example
     return x
 
 
@@ -476,8 +478,8 @@ class Builder:
                 "qualification_level": 30,
                 "institution": 26,
                 "host_organisation": 30,
-                "degree_type": 27,
-                "exam_type": 21,
+                "degree_type": 34,
+                "exam_type": 32,
                 "status": 15,
                 "ongoing": 12,
                 "country": 17,
@@ -724,32 +726,66 @@ class Builder:
         ]:
             legend = STRINGS[section]
             s = self.sheets[self.names[section]]
-            heading(s, legend["title"], legend["note"], "E")
-            grouped = [
-                [
-                    g["name"],
-                    ", ".join(c["code"] for c in g["codes"]),
-                    "; ".join(c["en"] for c in g["codes"]),
-                    "; ".join(c["it"] for c in g["codes"]),
-                    g["description"],
-                ]
-                for g in self.config[field]
+            groups = self.config[field]
+            # Without former codes (degree classes), their column is left out.
+            has_former = any(c.get("former") for g in groups for c in g["codes"])
+            keys = [k for k in legend["headers"] if k != "former" or has_former]
+            last = col(len(keys) - 1)
+            heading(s, legend["title"], legend["note"], last)
+
+            def names(code: dict[str, Any], language: str, formerly: str) -> str:
+                """The current name, then any former names that differ from it."""
+                current = code[language]
+                old = [f[language] for f in code.get("former", []) if f[language] != current]
+                return current + (f"\n({formerly} {'; '.join(old)})" if old else "")
+
+            # One row per code: whichever keyword applicants find, its type is beside it.
+            rows = [
+                {
+                    "type": g["name"],
+                    "codes": c["code"].replace(", ", "\n"),
+                    "former": "\n".join(f["code"] for f in c.get("former", [])),
+                    "english": names(c, "en", legend["formerly"]),
+                    "italian": names(c, "it", legend["formerly"]),
+                    "guide": c["description"],
+                }
+                for g in groups
+                for c in g["codes"]
             ]
-            grouped.append([OTHER, "", "", "", legend["other_guide"]])
-            n = len(grouped)
-            s.put("A6", [list(legend["headers"].values())])
-            s.put("A7", grouped)
-            s.fmt(f"A6:E{6 + n}", font={"name": "Arial", "size": 11}, wrap=True, v="center")
-            s.fmt("A6:E6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=30)
-            s.widths.update(A=25, B=17, C=33, D=33, E=49)
-            for i, row in enumerate(grouped):
-                height = max(wrapped_height(v, s.widths[col(j)]) for j, v in enumerate(row))
-                s.fmt(f"A{7 + i}:E{7 + i}", height=max(27, height))
-            s.fmt(f"E7:E{6 + n}", fill=GUIDE)
-            s.borders(f"A6:E{6 + n}")
-            s.merge(f"A{9 + n}:E{10 + n}")
+            rows.append({"type": OTHER, "guide": legend["other_guide"]})
+            table = [[row.get(k, "") for k in keys] for row in rows]
+            n = len(table)
+            s.put("A6", [[legend["headers"][k] for k in keys]])
+            s.put("A7", table)
+            if has_former:  # exam types: one merged cell per type
+                r = 7
+                for g in groups:
+                    end = r + len(g["codes"]) - 1
+                    if end > r:
+                        s.put(f"A{r + 1}", [[None]] * (end - r))
+                        s.merge(f"A{r}:A{end}")
+                    r = end + 1
+            s.fmt(f"A6:{last}{6 + n}", font={"name": "Arial", "size": 11}, wrap=True, v="center")
+            s.fmt(f"A6:{last}6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=34)
+            s.fmt(f"A7:A{6 + n}", font={"bold": True})
+            widths = {
+                "type": 23,
+                "codes": 15,
+                "former": 13,
+                "english": 31,
+                "italian": 31,
+                "guide": 63,
+            }
+            s.widths.update({col(i): widths[k] for i, k in enumerate(keys)})
+            for r, row in enumerate(table, 7):
+                # Slightly narrower than the column, as a margin against clipped lines.
+                height = max(wrapped_height(v, s.widths[col(j)] * 0.93) for j, v in enumerate(row))
+                s.fmt(f"A{r}:{last}{r}", height=max(27, height))
+            s.fmt(f"{last}7:{last}{6 + n}", fill=GUIDE)
+            s.borders(f"A6:{last}{6 + n}")
+            s.merge(f"A{9 + n}:{last}{10 + n}")
             s.put(f"A{9 + n}", [[legend["source"]]])
-            s.fmt(f"A{9 + n}:E{10 + n}", wrap=True)
+            s.fmt(f"A{9 + n}:{last}{10 + n}", wrap=True)
             s.freeze = 6
 
     def personal(self) -> None:

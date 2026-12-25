@@ -11,89 +11,171 @@ programme:
   - economics
   - digital transformation
 degree_classes:
-- name: Economics & business
-  description: Administration, accounting, finance, business management, economic theory and markets.
+- name: Computer Science or Engineering
+  codes:
+  - code: L-8
+    en: Information Engineering
+    it: Ingegneria dell'informazione
+    description: Engineering degrees concerned with information processing, computing, electronics,
+      telecommunications, automation, robotics, and control systems. Typical programmes include computer
+      engineering, software engineering, electronic engineering, telecommunications engineering, and
+      automation engineering.
+  - code: L-31
+    en: Computer Science and Technologies
+    it: Scienze e tecnologie informatiche
+    description: Degrees focused on the scientific and technological foundations of computing, including
+      programming, algorithms, data structures, software development, computer systems, databases, artificial
+      intelligence, cybersecurity, and theoretical computer science.
+- name: Industrial Engineering
+  codes:
+  - code: L-9
+    en: Industrial Engineering
+    it: Ingegneria industriale
+    description: Engineering degrees concerned with the design, production, operation, and optimization
+      of industrial products, processes, and systems. Typical programmes include mechanical engineering,
+      manufacturing engineering, management engineering, aerospace engineering, electrical engineering,
+      energy engineering, chemical engineering, and materials engineering.
+- name: Economics or Business Management
   codes:
   - code: L-16
-    en: Administration and organisation sciences
+    en: Administration and Organization Sciences
     it: Scienze dell'amministrazione e dell'organizzazione
+    description: Degrees focused on the administration, governance, and organization of public and private
+      institutions, including public administration, organizational studies, administrative law, public
+      policy, human resource management, and institutional management.
   - code: L-18
-    en: Economics and business management sciences
+    en: Economics and Business Administration
     it: Scienze dell'economia e della gestione aziendale
+    description: Degrees focused on the management and economic functioning of businesses, including
+      business administration, accounting, corporate finance, marketing, management, business strategy,
+      entrepreneurship, and organizational management.
   - code: L-33
-    en: Economic sciences
+    en: Economics
     it: Scienze economiche
+    description: Degrees focused on the theoretical and empirical study of economic systems, including
+      microeconomics, macroeconomics, econometrics, economic policy, international economics, public
+      economics, and economic development.
 - name: Statistics
-  description: Probability, statistical inference, data analysis and statistical modelling.
   codes:
   - code: L-41
     en: Statistics
     it: Statistica
-- name: Computing & information engineering
-  description: Programming, algorithms, software, databases, computer systems, electronics, telecommunications
-    and automation.
-  codes:
-  - code: L-31
-    en: Computer science and technologies
-    it: Scienze e tecnologie informatiche
-  - code: L-8
-    en: Information engineering
-    it: Ingegneria dell'informazione
-- name: Industrial engineering
-  description: Mechanical, energy, manufacturing, chemical and other industrial engineering.
-  codes:
-  - code: L-9
-    en: Industrial engineering
-    it: Ingegneria industriale
+    description: Degrees focused on the collection, analysis, modelling, and interpretation of quantitative
+      data, including probability, statistical inference, applied statistics, survey methodology, data
+      analysis, statistical computing, and quantitative methods for scientific, economic, and social
+      applications.
 exam_sectors:
-- name: Business & management
-  description: Accounting, company administration, strategy, marketing, operations, corporate finance,
-    organisation, human resources, banking and financial institutions.
+- name: Business or Management
   codes:
-  - code: SECS-P/07
-    en: Business administration and accounting
+  - code: 13/ECON-06, ECON-06/A
+    en: Business Administration, Accounting and Performance Measurement
     it: Economia aziendale
-  - code: SECS-P/08
+    former:
+    - code: SECS-P/07
+      en: Business Administration and Accounting Studies
+      it: Economia aziendale
+    description: Business administration, financial and managerial accounting, auditing, budgeting,
+      management control, corporate reporting, and organizational performance measurement.
+  - code: 13/ECON-07, ECON-07/A
     en: Management
     it: Economia e gestione delle imprese
-  - code: SECS-P/09
-    en: Corporate finance
-    it: Finanza aziendale
-  - code: SECS-P/10
-    en: Organisation and human resources
+    former:
+    - code: SECS-P/08
+      en: Management
+      it: Economia e gestione delle imprese
+    description: Business strategy, marketing, entrepreneurship, innovation management, operations management,
+      supply chain management, and international business.
+  - code: 13/ECON-08, ECON-08/A
+    en: Organization Studies
     it: Organizzazione aziendale
-  - code: SECS-P/11
-    en: Financial markets and institutions
-    it: Economia degli intermediari finanziari
-- name: Computer science
-  description: Programming, algorithms, software engineering, databases, AI, computer architecture and
-    information processing systems.
+    former:
+    - code: SECS-P/10
+      en: Organization and Human Resource Management
+      it: Organizzazione aziendale
+    description: Organizational design, organizational behavior, human resource management, leadership,
+      organizational change, and coordination of business processes.
+  - code: 13/ECON-09, ECON-09/A, ECON-09/B
+    en: Financial Markets, Financial Institutions, Corporate Finance
+    it: Economia degli intermediari finanziari e finanza aziendale
+    former:
+    - code: SECS-P/09
+      en: Corporate Finance
+      it: Finanza aziendale
+    - code: SECS-P/11
+      en: Financial Markets and Institutions
+      it: Economia degli intermediari finanziari
+    description: Corporate financial decisions, investment analysis, capital structure, banking, insurance,
+      financial markets, financial instruments, portfolio management, and financial risk management.
+- name: Computer Science or Engineering
   codes:
-  - code: INF/01
-    en: Computer science
-    it: Informatica
-  - code: ING-INF/05
-    en: Information processing systems
+  - code: 09/IINF-05, IINF-05/A
+    en: Information Processing Systems
     it: Sistemi di elaborazione delle informazioni
+    former:
+    - code: ING-INF/05
+      en: Information Processing Systems
+      it: Sistemi di elaborazione delle informazioni
+    description: Computer engineering, including computer architectures, programming, software engineering,
+      operating systems, computer networks, distributed systems, databases, artificial intelligence,
+      cybersecurity, embedded systems, and information systems.
+  - code: 01/INFO-01, INFO-01/A
+    en: Informatics
+    it: Informatica
+    former:
+    - code: INF/01
+      en: Computer Science
+      it: Informatica
+    description: Theoretical and applied computer science, including algorithms, data structures, computational
+      complexity, programming languages, software engineering, databases, artificial intelligence, machine
+      learning, computer systems, and human–computer interaction.
 - name: Economics
-  description: Microeconomics, macroeconomics, economic policy, taxation, public spending, econometrics
-    and economic history.
   codes:
-  - code: SECS-P/01
+  - code: 13/ECON-01, ECON-01/A
     en: Economics
     it: Economia politica
-  - code: SECS-P/02
-    en: Economic policy
+    former:
+    - code: SECS-P/01
+      en: Economics
+      it: Economia politica
+    description: Microeconomics, macroeconomics, economic theory, consumer and producer behavior, market
+      mechanisms, economic growth, game theory, and behavioral economics.
+  - code: 13/ECON-02, ECON-02/A
+    en: Economic Policy
     it: Politica economica
-  - code: SECS-P/03
-    en: Public economics
+    former:
+    - code: SECS-P/02
+      en: Economic Policy
+      it: Politica economica
+    description: Design and evaluation of economic policies, monetary and fiscal policy, international
+      economics, economic development, labor market policies, and government intervention in the economy.
+  - code: 13/ECON-03, ECON-03/A
+    en: Public Economics
     it: Scienza delle finanze
-  - code: SECS-P/05
+    former:
+    - code: SECS-P/03
+      en: Public Economics
+      it: Scienza delle finanze
+    description: Economics of the public sector, taxation, public expenditure, public goods, welfare
+      systems, income redistribution, public debt, and public finance.
+  - code: 13/ECON-05, ECON-05/A
     en: Econometrics
     it: Econometria
-  - code: SECS-P/12
-    en: Economic history
-    it: Storia economica
+    former:
+    - code: SECS-P/05
+      en: Econometrics
+      it: Econometria
+    description: Statistical and mathematical methods for analyzing economic data, including regression
+      analysis, causal inference, time-series analysis, panel data analysis, economic modelling, and
+      forecasting.
+  - code: 13/STEC-01 (STEC-01/B only)
+    en: Economic History and History of Economics
+    it: Storia dell'economia
+    former:
+    - code: SECS-P/12
+      en: Economic History
+      it: Storia economica
+    description: Historical evolution of economies, economic institutions, trade, industrialization,
+      technological change, production systems, and financial systems.
 colors:
   palette:
     input: '#FFF2A6'

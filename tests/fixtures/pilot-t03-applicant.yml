@@ -39,7 +39,7 @@ sections:
     Status: Graduated
     Graduation date: 2024-10-18
     Formal duration (months): 36
-    Degree type: Economics & business
+    Degree type: Economics or Business Management
     Hours per credit: 15
     Total credits in the programme: 48
     Total credits acquired by the candidate: 48
@@ -100,7 +100,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Inglese audiovisivo I
     Degree ID: D001
@@ -220,7 +220,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Inglese audiovisivo II
     Degree ID: D001
@@ -673,7 +673,7 @@ sections:
     Grading system: Pass/fail
     Grade: Pass
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Tirocinio professionale e di laurea
     Degree ID: D001
@@ -685,7 +685,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Progetto di tesi di laurea
     Degree ID: D001
@@ -759,7 +759,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Analisi matematica II
     Degree ID: D002
@@ -795,7 +795,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Strategia e governo d'impresa
     Degree ID: D002
@@ -807,7 +807,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Psicologia generale
     Degree ID: D002
@@ -843,7 +843,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Risorse umane e comportamento organizzativo
     Degree ID: D002
@@ -855,7 +855,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Neuroscienze e scienze cognitive
     Degree ID: D002
@@ -891,7 +891,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Contabilità e finanza d'impresa
     Degree ID: D002
@@ -903,7 +903,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Metodologia della ricerca e scrittura della tesi
     Degree ID: D002
@@ -915,7 +915,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Analisi dei dati d'impresa
     Degree ID: D002
@@ -927,7 +927,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Fondamenti di intelligenza artificiale
     Degree ID: D002
@@ -939,7 +939,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript; estimated as the end of the semester.
   - Exam title: Tesi di laurea (minor)
     Degree ID: D002
@@ -951,7 +951,7 @@ sections:
     Pass threshold: 60
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.
   Work experience:
   - Position: OCR Program Assistant Intern
@@ -1010,6 +1010,6 @@ provenance:
   - Replaced invented day-by-day exam dates with semester-end estimates.
   - Recorded Pass. as Pass under Pass/fail and numbered repeated course titles.
   - Fixed title typos; reclassified mathematics and psychology exams as Other and business planning as
-    Business & management.
+    Business or Management.
   - Kept an untitled exam row that only holds Honours and a note, as a partly filled row.
   - Explained hours per credit as contact hours and removed an unhelpful language note.

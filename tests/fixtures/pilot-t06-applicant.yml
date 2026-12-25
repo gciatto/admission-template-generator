@@ -16,7 +16,7 @@ sections:
     Status: Graduated
     Graduation date: 2025-11-11
     Formal duration (months): 48
-    Degree type: Computing & information engineering
+    Degree type: Computer Science or Engineering
     Total credits in the programme: 131
     Total credits acquired by the candidate: 132
     Weighted average (GPA) or final grade: 3.22
@@ -41,7 +41,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Failed; no credits earned. Date not on transcript.
   - Exam title: ISLAMIC SOCIAL AND ECONOMIC THOUGHT
     Degree ID: D001
@@ -74,7 +74,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: ENGLISH WRITING AND GRAMMAR
     Degree ID: D001
@@ -96,7 +96,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Retake of EX001. Date not on transcript.
   - Exam title: PUBLIC SPEAKING
     Degree ID: D001
@@ -129,7 +129,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: DIFFERENTIAL AND INTEGRAL CALCULUS - II
     Degree ID: D001
@@ -195,7 +195,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: DIGITAL CIRCUIT DESIGN
     Degree ID: D001
@@ -206,7 +206,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: NUMERICAL METHODS
     Degree ID: D001
@@ -228,7 +228,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: DATA COMMUNICATIONS AND NETWORKING
     Degree ID: D001
@@ -239,7 +239,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: HISTORY OF PAKISTAN
     Degree ID: D001
@@ -261,7 +261,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: AUTOMATA THEORY
     Degree ID: D001
@@ -272,7 +272,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Withdrawn; no credits earned. Date not on transcript.
   - Exam title: AUTOMATA THEORY
     Degree ID: D001
@@ -283,7 +283,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Retake of EX022. Date not on transcript.
   - Exam title: SOFTWARE DEVELOPMENT METHODS
     Degree ID: D001
@@ -294,7 +294,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: SECURING NETWORKS
     Degree ID: D001
@@ -305,7 +305,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: PROFESSIONAL COMMUNICATION
     Degree ID: D001
@@ -327,7 +327,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: OPERATING SYSTEMS CONCEPTS
     Degree ID: D001
@@ -338,7 +338,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: ELEMENTS OF ACCOUNTING
     Degree ID: D001
@@ -360,7 +360,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: CYBERSECURITY
     Degree ID: D001
@@ -371,7 +371,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: FOUNDATIONS OF CRYPTOLOGY
     Degree ID: D001
@@ -382,7 +382,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: ALGORITHM DESIGN AND ANALYSIS
     Degree ID: D001
@@ -393,7 +393,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Withdrawn; no credits earned. Date not on transcript.
   - Exam title: SOFTWARE DESIGN PATTERNS
     Degree ID: D001
@@ -404,7 +404,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: INFORMATION SECURITY ESSENTIALS
     Degree ID: D001
@@ -415,7 +415,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: ALGORITHM DESIGN AND ANALYSIS
     Degree ID: D001
@@ -426,7 +426,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Retake of EX033. Date not on transcript.
   - Exam title: INTERACTION DESIGN
     Degree ID: D001
@@ -437,7 +437,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: NUMERICAL METHODS
     Degree ID: D001
@@ -470,7 +470,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: PERSIAN I
     Degree ID: D001
@@ -492,7 +492,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: SOFTWARE DESIGN AND ARCHITECTURE
     Degree ID: D001
@@ -503,7 +503,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   - Exam title: IOT SYSTEMS
     Degree ID: D001
@@ -514,7 +514,7 @@ sections:
     Pass threshold: E
     Scale maximum: A
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: Date not on transcript.
   Work experience:
   - Position: Associate GRC Consultant

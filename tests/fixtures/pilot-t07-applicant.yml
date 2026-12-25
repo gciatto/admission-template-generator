@@ -16,7 +16,7 @@ sections:
     Status: Graduated
     Graduation date: 2025-12-28
     Formal duration (months): 36
-    Degree type: Economics & business
+    Degree type: Economics or Business Management
     Hours per credit: 25
     Total credits in the programme: 180
     Total credits acquired by the candidate: 180
@@ -39,7 +39,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: PUBLIC LAW FOR ECONOMISTS
     Degree ID: D001
@@ -50,7 +50,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: ITALIAN
     Degree ID: D001
@@ -73,7 +73,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: MICROECONOMIC THEORY
     Degree ID: D001
@@ -95,7 +95,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: COMMERCIAL LAW
     Degree ID: D001
@@ -107,7 +107,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Business & management
+    Exam type: Business or Management
   - Exam title: ORGANISATION OF THE FIRM
     Degree ID: D001
     Exam date: 2024-05-16
@@ -117,7 +117,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: CORPORATE FINANCE AND FINANCIAL MARKETS
     Degree ID: D001
@@ -128,7 +128,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: MANAGEMENT ACCOUNTING
     Degree ID: D001
@@ -139,7 +139,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: MANAGEMENT OF FIRMS
     Degree ID: D001
@@ -150,7 +150,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: MACROECONOMIC THEORY
     Degree ID: D001
@@ -172,7 +172,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: PUBLIC SECTOR MANAGEMENT AND ECONOMICS
     Degree ID: D001
@@ -183,7 +183,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: PEOPLE MANAGEMENT
     Degree ID: D001
@@ -194,7 +194,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: FURTHER ACCOUNTING
     Degree ID: D001
@@ -205,7 +205,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: SUSTAINABILITY REPORTING AND ACCOUNTABILITY
     Degree ID: D001
@@ -216,7 +216,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: HISTORY OF BUSINESS ORGANISATIONS
     Degree ID: D001
@@ -227,7 +227,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: BUSINESS STATISTICS
     Degree ID: D001
@@ -260,7 +260,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: BUSINESS AND FINANCIAL MATHEMATICS
     Degree ID: D001
@@ -283,7 +283,7 @@ sections:
     Scale minimum: 0
     Pass threshold: 18
     Scale maximum: 30
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: 'No'
   - Exam title: FINAL EXAM
     Degree ID: D001
@@ -291,7 +291,7 @@ sections:
     Credits: 3
     Grading system: Pass/fail
     Grade: Pass
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: N/A
   - Exam title: CURRICULAR INTERNSHIP
     Degree ID: D001
@@ -299,7 +299,7 @@ sections:
     Credits: 12
     Grading system: Pass/fail
     Grade: Pass
-    Exam type: Business & management
+    Exam type: Business or Management
     Honours: N/A
   Work experience:
   - Position: Assistant to the CFO

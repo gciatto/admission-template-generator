@@ -16,7 +16,7 @@ sections:
     Status: Graduated
     Graduation date: 2021-08-23
     Formal duration (months): 48
-    Degree type: Computing & information engineering
+    Degree type: Computer Science or Engineering
     Hours per credit: 20
     Total credits in the programme: 240
     Total credits acquired by the candidate: 240
@@ -36,7 +36,7 @@ sections:
     Grading system: Letter grade
     Grade: A-
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
@@ -46,7 +46,7 @@ sections:
     Grading system: Letter grade
     Grade: A-
     Honours: N/A
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Scale minimum: F
     Pass threshold: E
     Scale maximum: A
@@ -67,7 +67,7 @@ sections:
     Grading system: Pass/fail
     Grade: Pass
     Honours: N/A
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Curricular internship recorded as pass/fail.
   - Exam title: Introductory Accounting
     Degree ID: D001
@@ -79,7 +79,7 @@ sections:
     Pass threshold: 40
     Scale maximum: 100
     Honours: 'No'
-    Exam type: Business & management
+    Exam type: Business or Management
     Other details: Recorded on a 0–100 scale.
   Work experience:
   - Position: Jr. Product Owner

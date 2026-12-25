@@ -20,77 +20,174 @@ programme:
   - networking, internet and web technologies
   - mathematics and statistics
 degree_classes:
-- name: Computing & information engineering
-  description: Degree classes that directly satisfy the curricular requirements (programming, algorithms,
-    software, computer systems, electronics, telecommunications and automation).
+- name: Computer Science or Engineering
   codes:
-  - code: L-31
-    en: Computer science and technologies
-    it: Scienze e tecnologie informatiche
   - code: L-8
-    en: Information engineering
+    en: Information Engineering
     it: Ingegneria dell'informazione
-- name: Mathematics & physics
-  description: Mathematical or physical sciences; eligible only through the 42-CFU route (at least 18
-    CFU in computer science sectors).
-  codes:
-  - code: L-35
-    en: Mathematical sciences
-    it: Scienze matematiche
-  - code: L-30
-    en: Physical sciences and technologies
-    it: Scienze e tecnologie fisiche
+    description: Engineering degrees concerned with information processing, computing, electronics,
+      telecommunications, automation, robotics, and control systems. Typical programmes include computer
+      engineering, software engineering, electronic engineering, telecommunications engineering, and
+      automation engineering.
+  - code: L-31
+    en: Computer Science and Technologies
+    it: Scienze e tecnologie informatiche
+    description: Degrees focused on the scientific and technological foundations of computing, including
+      programming, algorithms, data structures, software development, computer systems, databases, artificial
+      intelligence, cybersecurity, and theoretical computer science.
 exam_sectors:
-- name: Computer science
-  description: Programming, algorithms, software engineering, databases, operating systems, networks,
-    computer architecture and information processing systems. At least 18 CFU required.
+- name: Computer Science or Engineering
   codes:
-  - code: INF/01
-    en: Computer science
+  - code: INFO-01/A
+    en: Informatics
     it: Informatica
-  - code: ING-INF/05
-    en: Information processing systems
+    former:
+    - code: INF/01
+      en: Computer Science
+      it: Informatica
+    description: Theoretical and applied computer science, including algorithms, data structures, computational
+      complexity, computability, programming languages, software engineering, databases, artificial
+      intelligence, machine learning, computer systems, and human–computer interaction.
+  - code: IINF-05/A
+    en: Information Processing Systems
     it: Sistemi di elaborazione delle informazioni
+    former:
+    - code: ING-INF/05
+      en: Information Processing Systems
+      it: Sistemi di elaborazione delle informazioni
+    description: Computer engineering, including computer architectures, programming, software engineering,
+      operating systems, computer networks, distributed systems, databases, artificial intelligence,
+      cybersecurity, embedded systems, and information systems.
 - name: Mathematics
-  description: Logic, algebra, geometry, analysis, probability and mathematical statistics, numerical
-    analysis and operations research.
   codes:
-  - code: MAT/01
-    en: Mathematical logic
+  - code: MATH-01/A
+    en: Mathematical Logic
     it: Logica matematica
-  - code: MAT/02
+    former:
+    - code: MAT/01
+      en: Mathematical Logic
+      it: Logica matematica
+    description: Propositional and predicate logic, formal reasoning, proof theory, model theory, set
+      theory, computability, and the logical foundations of mathematics.
+  - code: MATH-01/B
+    en: Mathematics Education and History of Mathematics
+    it: Didattica e storia della matematica
+    former:
+    - code: MAT/04
+      en: Complementary Mathematics
+      it: Matematiche complementari
+    description: Mathematics teaching and learning, historical development of mathematical concepts,
+      foundations of mathematics, and interdisciplinary approaches to mathematical education.
+  - code: MATH-02/A
     en: Algebra
     it: Algebra
-  - code: MAT/03
+    former:
+    - code: MAT/02
+      en: Algebra
+      it: Algebra
+    description: Abstract algebra, algebraic structures, groups, rings, fields, vector spaces, linear
+      algebra, matrices, number theory, and algebraic methods.
+  - code: MATH-02/B
     en: Geometry
     it: Geometria
-  - code: MAT/04
-    en: Complementary mathematics
-    it: Matematiche complementari
-  - code: MAT/05
-    en: Mathematical analysis
+    former:
+    - code: MAT/03
+      en: Geometry
+      it: Geometria
+    description: Analytic geometry, Euclidean and non-Euclidean geometry, linear algebra, affine and
+      projective geometry, differential geometry, topology, and geometric structures.
+  - code: MATH-03/A
+    en: Mathematical Analysis
     it: Analisi matematica
-  - code: MAT/06
-    en: Probability and mathematical statistics
+    former:
+    - code: MAT/05
+      en: Mathematical Analysis
+      it: Analisi matematica
+    description: Calculus, limits, continuity, differentiation, integration, sequences and series, real
+      and complex analysis, functional analysis, and differential equations.
+  - code: MATH-03/B
+    en: Probability and Mathematical Statistics
     it: Probabilità e statistica matematica
-  - code: MAT/07
-    en: Mathematical physics
+    former:
+    - code: MAT/06
+      en: Probability and Mathematical Statistics
+      it: Probabilità e statistica matematica
+    description: Probability theory, random variables, probability distributions, stochastic processes,
+      statistical inference, estimation, hypothesis testing, and mathematical foundations of statistical
+      learning.
+  - code: MATH-04/A
+    en: Mathematical Physics
     it: Fisica matematica
-  - code: MAT/08
-    en: Numerical analysis
+    former:
+    - code: MAT/07
+      en: Mathematical Physics
+      it: Fisica matematica
+    description: Mathematical modelling of physical phenomena, classical and analytical mechanics, dynamical
+      systems, differential equations, continuum mechanics, and mathematical methods for physical systems.
+  - code: MATH-05/A
+    en: Numerical Analysis
     it: Analisi numerica
-  - code: MAT/09
-    en: Operations research
+    former:
+    - code: MAT/08
+      en: Numerical Analysis
+      it: Analisi numerica
+    description: Numerical methods for solving mathematical problems, numerical linear algebra, approximation,
+      interpolation, numerical integration, numerical solutions of differential equations, scientific
+      computing, and error analysis.
+  - code: MATH-06/A
+    en: Operations Research
     it: Ricerca operativa
+    former:
+    - code: MAT/09
+      en: Operations Research
+      it: Ricerca operativa
+    description: Mathematical optimization, linear and nonlinear programming, integer programming, combinatorial
+      optimization, decision theory, network optimization, scheduling, and mathematical models for resource
+      allocation.
 - name: Physics
-  description: Experimental, theoretical and matter physics.
   codes:
-  - code: FIS/01
-    en: Experimental physics
-    it: Fisica sperimentale
-  - code: FIS/02
-    en: Theoretical physics, mathematical models and methods
-    it: Fisica teorica, modelli e metodi matematici
-  - code: FIS/03
-    en: Physics of matter
-    it: Fisica della materia
+  - code: PHYS-01/A
+    en: Experimental Physics of Fundamental Interactions and Applications
+    it: Fisica sperimentale delle interazioni fondamentali e applicazioni
+    former:
+    - code: FIS/01
+      en: Experimental Physics
+      it: Fisica sperimentale
+    description: Experimental investigation of fundamental physical phenomena and interactions, physical
+      measurements, experimental methods, instrumentation, classical physics, particle physics, and
+      related technological applications.
+  - code: PHYS-02/A
+    en: Theoretical Physics of Fundamental Interactions, Models, Mathematical Methods and Applications
+    it: Fisica teorica delle interazioni fondamentali, modelli, metodi matematici e applicazioni
+    former:
+    - code: FIS/02
+      en: Theoretical Physics, Mathematical Models and Methods
+      it: Fisica teorica, modelli e metodi matematici
+    description: Theoretical foundations of physics, classical and quantum mechanics, electromagnetism,
+      relativity, fundamental interactions, and mathematical and computational models of physical phenomena.
+  - code: PHYS-03/A
+    en: Experimental Physics of Matter and Applications
+    it: Fisica sperimentale della materia e applicazioni
+    former:
+    - code: FIS/01
+      en: Experimental Physics
+      it: Fisica sperimentale
+    - code: FIS/03
+      en: Physics of Matter
+      it: Fisica della materia
+    description: Experimental study of the physical properties of matter, including solid-state physics,
+      condensed matter, semiconductors, optics, photonics, material characterization, and experimental
+      techniques.
+  - code: PHYS-04/A
+    en: Theoretical Physics of Matter, Models, Mathematical Methods and Applications
+    it: Fisica teorica della materia, modelli, metodi matematici e applicazioni
+    former:
+    - code: FIS/02
+      en: Theoretical Physics, Mathematical Models and Methods
+      it: Fisica teorica, modelli e metodi matematici
+    - code: FIS/03
+      en: Physics of Matter
+      it: Fisica della materia
+    description: Theoretical and computational modelling of matter, including statistical mechanics,
+      thermodynamics, quantum mechanics, condensed matter physics, electronic properties of materials,
+      and many-body systems.

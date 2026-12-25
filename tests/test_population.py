@@ -40,7 +40,7 @@ def applicant():
                     "Status": "Graduated",
                     "Graduation date": date(2023, 9, 1),
                     "Formal duration (months)": 36,
-                    "Degree type": "Computing & information engineering",
+                    "Degree type": "Computer Science or Engineering",
                     "Hours per credit": 0,
                     "Total credits in the programme": 180,
                     "Total credits acquired by the candidate": 180,
@@ -67,7 +67,7 @@ def applicant():
                     "Scale minimum": -1,
                     "Pass threshold": 0,
                     "Scale maximum": 1,
-                    "Exam type": "Computer science",
+                    "Exam type": "Computer Science or Engineering",
                     "Honours": "No",
                 },
                 {

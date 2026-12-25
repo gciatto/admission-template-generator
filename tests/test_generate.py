@@ -117,13 +117,19 @@ class GeneratorTests(unittest.TestCase):
         config["degree_classes"].append(
             {
                 "name": "Design",
-                "description": "Design methods and visual communication.",
-                "codes": [{"code": "EXAMPLE", "en": "Design", "it": "Design"}],
+                "codes": [
+                    {
+                        "code": "EXAMPLE",
+                        "en": "Design",
+                        "it": "Design",
+                        "description": "Design methods and visual communication.",
+                    }
+                ],
             }
         )
         workbook = openpyxl.load_workbook(build(self.write_config(config), self.root))
-        self.assertEqual(workbook["Legend - Degree types"]["A11"].value, "Design")
-        self.assertEqual(workbook["Legend - Degree types"]["A12"].value, "Other")
+        self.assertEqual(workbook["Legend - Degree types"]["A14"].value, "Design")
+        self.assertEqual(workbook["Legend - Degree types"]["A15"].value, "Other")
         dv = next(d for d in workbook["Degrees"].data_validations.dataValidation if "K10" in d)
         sheet, area = next(workbook.defined_names[dv.formula1].destinations)
         self.assertEqual([r[0].value for r in workbook[sheet][area]][-2:], ["Design", "Other"])
@@ -137,7 +143,7 @@ class GeneratorTests(unittest.TestCase):
             deadline="2027-05-20",
             academic_year="2027/28",
         )
-        cfg["degree_classes"] = [cfg["degree_classes"][1]]
+        cfg["degree_classes"] = [cfg["degree_classes"][3]]
         cfg["exam_sectors"] = [cfg["exam_sectors"][1]]
         cfg["colors"]["palette"].update(input="#E0F0D0", error_fill="#FFCCCC", border="#112233")
         cfg["colors"]["tabs"]["Degrees"] = "#AA5500"
@@ -160,7 +166,7 @@ class GeneratorTests(unittest.TestCase):
         )
         for name, column, expected in [
             ("Degrees", "K", "Statistics"),
-            ("Exams", "M", "Computer science"),
+            ("Exams", "M", "Computer Science or Engineering"),
         ]:
             s = workbook[name]
             dv = next(d for d in s.data_validations.dataValidation if f"{column}10" in d)
@@ -361,8 +367,42 @@ class GeneratorTests(unittest.TestCase):
             ["First name(s) *", "Surname(s) *", "Birth date *", "Birth place *", "Citizenship *"],
         )
 
+    def test_legends_list_current_and_former_codes_beside_their_type(self):
+        for path in (ROOT / "programmes").glob("*.yml"):
+            config = load_config(path)
+            wb = Builder(config).build()
+            for title, field in (
+                ("Legend - Degree types", "degree_classes"),
+                ("Legend - Exam types", "exam_sectors"),
+            ):
+                rows = list(wb[title].iter_rows(min_row=6, values_only=True))
+                codes = [(g["name"], c) for g in config[field] for c in g["codes"]]
+                merged = {str(m) for m in wb[title].merged_cells.ranges}
+                shown = None
+                for (name, code), row in zip(codes, rows[1:], strict=False):
+                    shown = row[0] or shown  # exam types are merged over their codes
+                    with self.subTest(programme=path.stem, code=code["code"]):
+                        self.assertEqual(shown, name)
+                        text = "\n".join(str(v) for v in row if v)
+                        former = code.get("former", [])
+                        for word in [*code["code"].split(", "), code["description"]]:
+                            self.assertIn(word, text)
+                        for entry in (code, *former):
+                            self.assertIn(entry["en"], text)
+                            self.assertIn(entry["it"], text)
+                        for entry in former:
+                            self.assertIn(entry["code"], text)
+                self.assertEqual(rows[len(codes) + 1][0], "Other")
+                self.assertEqual("SSD" in rows[0], field == "exam_sectors")
+                size = len(config[field][0]["codes"])
+                self.assertEqual(f"A7:A{6 + size}" in merged, field == "exam_sectors")
+
     def test_reject_ambiguous_or_unsafe_configuration(self):
         variants = []
+        bad = deepcopy(self.config)
+        former = bad["exam_sectors"][0]["codes"][0]["former"]
+        bad["exam_sectors"][1]["codes"][0]["former"] = former
+        variants.append(bad)
         bad = deepcopy(self.config)
         bad["programme"]["language_skills"] = "invalid"
         variants.append(bad)

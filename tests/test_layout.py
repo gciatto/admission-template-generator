@@ -429,7 +429,7 @@ class LayoutTests(unittest.TestCase):
                 "Scale minimum": low,
                 "Pass threshold": threshold,
                 "Scale maximum": high,
-                "Exam type": "Computer science",
+                "Exam type": "Computer Science or Engineering",
                 "Other details": "Test classification",
             }
             for h, value in values.items():
@@ -524,7 +524,7 @@ class LayoutTests(unittest.TestCase):
                 "Status": "Graduated",
                 "Graduation date": datetime(2023, 9, 1),
                 "Formal duration (months)": 36,
-                "Degree type": "Computing & information engineering",
+                "Degree type": "Computer Science or Engineering",
                 "Hours per credit": 25,
                 "Total credits in the programme": 180,
                 "Total credits acquired by the candidate": 180,
@@ -571,13 +571,13 @@ class LayoutTests(unittest.TestCase):
                 datetime(2021, 9, 1),
                 datetime(2024, 9, 1),
             )
-            deg[d["Degree type"] + "10"] = "Computing & information engineering"
+            deg[d["Degree type"] + "10"] = "Computer Science or Engineering"
             deg[d["Hours per credit"] + "10"] = 25
             deg[d["Exam scale minimum"] + "10"], deg[d["Exam scale maximum"] + "10"] = 0, 110
             deg[d["Exam grading system"] + "10"] = "Numeric (higher is better)"
             deg["B11"], deg["B12"] = "Second degree", "Third degree"
             ex["B10"], ex["C10"] = "Test exam", "D001"
-            ex[e["Exam type"] + "10"] = "Computer science"
+            ex[e["Exam type"] + "10"] = "Computer Science or Engineering"
             ex[e["Scale minimum"] + "10"], ex[e["Scale maximum"] + "10"] = 0, 30
             ex["B11"] = "Second exam"
             ex["B12"], ex["G12"] = "One pass/fail exam", "Pass/fail"

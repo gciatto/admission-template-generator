@@ -233,16 +233,17 @@ instructions:
         your degree certificate already reports the official degree type
         (laurea, laurea magistrale, laurea magistrale a ciclo unico),
         as well as the official degree class
-        (e.g. L-31, L-8—corresponding to the degree type 'Computing & information engineering'),
-        and the official scientific-disciplinary sector (SSD) of each listed exam
-        (e.g. ING-INF/05, INF/01—corresponding to the exam type 'Computer science').
+        (e.g. L-31, L-8—corresponding to the degree type 'Computer Science or Engineering'),
+        and your transcript may report the scientific-disciplinary group (GSD) or sector (SSD) of each exam
+        (e.g. INFO-01/A, formerly INF/01—corresponding to the exam type 'Computer Science or Engineering').
+        These codes changed recently: look yours up in both the GSD (new) and SSD (old) columns of Legend - Exam types.
         Use the Legend sheets to find the closest degree and exam type for your case,
         and report them accordingly in the 'Degrees' and 'Exams' sheets.
-        If none applies, select 'Other'. An exam whose SSD is not in the legend is always 'Other'.
+        If none applies, select 'Other'. A degree class or an exam code that is not in the legend is always 'Other'.
 
-        Example: "Ingegneria e scienze informatiche" is a degree type "Computing & information engineering",
+        Example: "Ingegneria e scienze informatiche" is a degree type "Computer Science or Engineering",
         whereas "Scienze psicologiche" is "Other".
-        Similarly, "Sistemi operativi" is an exam type "Computer science",
+        Similarly, "Sistemi operativi" is an exam type "Computer Science or Engineering",
         whereas "Idoneità lingua inglese" is "Other".
 
         * For candidates holding a NON-ITALIAN degree:
@@ -252,9 +253,9 @@ instructions:
         If unsure, pick the closest type and motivate your choice in the 'Other details' column.
         If none fits, select 'Other'.
 
-        Example: "BsC in Software Engineering" is a degree type "Computing & information engineering",
+        Example: "BsC in Software Engineering" is a degree type "Computer Science or Engineering",
         whereas "BSc in Psychology" is "Other".
-        Similarly, "Operating systems" is an exam type "Computer science",
+        Similarly, "Operating systems" is an exam type "Computer Science or Engineering",
         whereas "Muslim studies" is "Other".
     - sheets: [degrees]
       title: Help us understand what kind of qualification cycle your current degree belongs to
@@ -478,9 +479,10 @@ degrees:
       hint: Calculated for graduated degrees only; elapsed days / 30.4375.
     degree_type:
       header: &degree_type Degree type
+      example: Computer Science or Engineering
       hint: >-
         See Legend - Degree types: cluster of the class on your certificate (e.g. L-31).
-        No class stated: closest description.
+        Class not in the legend: Other. No class stated: closest description.
     hours_per_credit:
       header: &hours_per_credit Hours per credit
       example: 25
@@ -630,9 +632,10 @@ exams:
         N/A, None or blank unless a distinction is documented.
     exam_type:
       header: &exam_type Exam type
+      example: Computer Science or Engineering
       hint: >-
-        See Legend - Exam types: cluster of the SSD on your transcript. Several SSDs:
-        the one with most credits. SSD not in the legend: Other. None stated: closest description.
+        See Legend - Exam types: cluster of the code (new GSD or old SSD) on your transcript.
+        Several codes: the one with most credits. Code not in the legend: Other. None stated: closest description.
     other_details: &other_details_column
       header: *other_details
       example: ''
@@ -961,16 +964,18 @@ legend_degree_types:
   name: Legend - Degree types
   title: "[Legend] Degree types — read only"
   note: >-
-    Find the code from your transcript in column B and select that row's type.
-    Code not listed or no code: choose the closest description. Several codes: the
-    one with most credits. Use Other only if nothing fits.
+    Look up your Italian degree class (e.g. L-31), or its name, and select that row's type.
+    Class not listed: select Other. No Italian class: choose the closest description, or Other if nothing fits.
   headers:
     type: *degree_type
-    codes: &legend_codes Included Italian codes
+    codes: Italian class
     english: &legend_english English names
     italian: &legend_italian Italian names
     guide: &legend_guide Plain-language guide
-  other_guide: &other_guide No listed cluster fits. Explain the subject in Other details.
+  formerly: &formerly 'formerly:'
+  other_guide: >-
+    Degrees whose primary disciplinary focus does not correspond to any of the above degree classes.
+    Explain the subject in Other details.
   source: >-
     Clusters group official Italian degree classes for self-classification. Applicant
     classifications are subject to committee review.
@@ -979,18 +984,22 @@ legend_exam_types:
   name: Legend - Exam types
   title: "[Legend] Exam types — read only"
   note: >-
-    Exam types are set by the call, independently of degree types. Find your exam's SSD code in column B.
-    SSD not listed: select Other. No SSD on your transcript: choose the closest description. Several SSDs:
-    the one with most credits.
+    Exam types are set by the call, independently of degree types. Look up the code on your transcript
+    in both the GSD (new) and SSD (old) columns, or its name, and select the type beside it. Code not listed: Other. No code: closest description.
+    Several codes: the one with most credits.
   headers:
     type: *exam_type
-    codes: *legend_codes
+    codes: GSD
+    former: SSD
     english: *legend_english
     italian: *legend_italian
     guide: *legend_guide
-  other_guide: *other_guide
+  formerly: *formerly
+  other_guide: >-
+    Exams whose primary subject matter does not correspond to any of the above disciplinary sectors.
+    Explain the subject in Other details.
   source: >-
-    Clusters group official Italian subject codes (SSD) for self-classification. Applicant
+    Clusters group official Italian scientific-disciplinary groups (GSD) and sectors (SSD) for self-classification. Applicant
     classifications are subject to committee review.
 
 lists:

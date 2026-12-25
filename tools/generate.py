@@ -117,9 +117,9 @@ def load_config(path):
     for field in ("degree_classes", "exam_sectors"):
         groups = config.get(field)
         require(isinstance(groups, list) and bool(groups), f"{field} must be a non-empty list")
-        names, codes = set(), set()
+        names, current, owners = set(), set(), {}
         for group in groups:
-            keys(group, {"name", "description", "codes"}, field)
+            keys(group, {"name", "codes"}, field)
             name = string(group.get("name"), f"{field}.name", 120)
             require(
                 name.casefold() not in {"other", "unknown", "not applicable"},
@@ -127,20 +127,28 @@ def load_config(path):
             )
             require(name.casefold() not in names, f"Duplicate cluster: {name}")
             names.add(name.casefold())
-            string(group.get("description"), f"{field}.description")
             require(
                 isinstance(group.get("codes"), list) and bool(group["codes"]),
                 f"{name}: codes must not be empty",
             )
             for code in group["codes"]:
-                keys(code, {"code", "en", "it"}, f"{name}.codes")
-                for part in ("code", "en", "it"):
-                    string(code.get(part), f"{name}.codes.{part}", 250)
-                require(
-                    code["code"].casefold() not in codes,
-                    f"Code belongs to multiple clusters: {code['code']}",
-                )
-                codes.add(code["code"].casefold())
+                keys(code, {"code", "en", "it", "former", "description"}, f"{name}.codes")
+                string(code.get("description"), f"{name}.codes.description")
+                former = code.get("former", [])
+                require(isinstance(former, list), f"{name}.codes.former must be a list")
+                for entry in former:
+                    keys(entry, {"code", "en", "it"}, f"{name}.codes.former")
+                for entry in (code, *former):
+                    for part in ("code", "en", "it"):
+                        string(entry.get(part), f"{name}.codes.{part}", 250)
+                    for keyword in entry["code"].casefold().split(", "):
+                        # A former code may have been split, but only within one cluster.
+                        require(
+                            owners.setdefault(keyword, name) == name and keyword not in current,
+                            f"Code listed twice or in multiple clusters: {keyword}",
+                        )
+                        if entry is code:
+                            current.add(keyword)
     colors = config.get("colors", {})
     keys(colors, {"palette", "tabs"}, "colors")
     keys(colors.get("palette", {}), set(PALETTE), "colors.palette")

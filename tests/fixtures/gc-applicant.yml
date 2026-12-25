@@ -16,7 +16,7 @@ sections:
     Status: Graduated
     Graduation date: &id003 2014-10-09
     Formal duration (months): 36
-    Degree type: Computing & information engineering
+    Degree type: Computer Science or Engineering
     Hours per credit: 25
     Total credits in the programme: 180
     Total credits acquired by the candidate: 180
@@ -47,7 +47,7 @@ sections:
     _final_assessment:
       credits: 6
       source: *id001
-    _classification_basis: L-8 is explicitly listed in the Computing & information engineering cluster
+    _classification_basis: L-8 is explicitly listed in the Computer Science or Engineering cluster
       of both programme definitions.
     _estimated_dates:
       Enrolment date:
@@ -67,7 +67,7 @@ sections:
     Status: Graduated
     Graduation date: &id004 2017-03-16
     Formal duration (months): 24
-    Degree type: Computing & information engineering
+    Degree type: Computer Science or Engineering
     Hours per credit: 25
     Total credits in the programme: 120
     Total credits acquired by the candidate: 120
@@ -118,7 +118,7 @@ sections:
     Status: Graduated
     Graduation date: 2022-06-16
     Formal duration (months): 48
-    Degree type: Computing & information engineering
+    Degree type: Computer Science or Engineering
     Hours per credit: 10
     Total credits in the programme: 40
     Total credits acquired by the candidate: 40
@@ -195,7 +195,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: '15305'
@@ -311,7 +311,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: '47478'
@@ -471,7 +471,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: '03716'
@@ -517,7 +517,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: 08574
@@ -540,7 +540,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: 09679
@@ -610,7 +610,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: 09032
@@ -682,7 +682,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: '58260'
@@ -705,7 +705,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: INF/01. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000622963.html
     _course_code: '37521'
@@ -747,7 +747,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '29443'
@@ -770,7 +770,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '72527'
@@ -793,7 +793,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '69864'
@@ -822,7 +822,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '58260'
@@ -845,7 +845,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '69897'
@@ -868,7 +868,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '70089'
@@ -891,7 +891,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '66861'
@@ -914,7 +914,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: INF/01. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '70088'
@@ -937,7 +937,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '72523'
@@ -960,7 +960,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '60889'
@@ -983,7 +983,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '32492'
@@ -1006,7 +1006,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'No'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '69867'
@@ -1029,7 +1029,7 @@ sections:
     Pass threshold: 18
     Scale maximum: 30
     Honours: 'Yes'
-    Exam type: Computer science
+    Exam type: Computer Science or Engineering
     Other details: 'Self-certified SSD: ING-INF/05. Scale 0/18/30 uses Italian grading conventions.'
     _source: gc/gc-career-0000746243.html
     _course_code: '69866'

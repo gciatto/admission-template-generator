@@ -28,23 +28,31 @@ programme:
 
 degree_classes:
   - name: Statistics
-    description: Probability, statistical inference and data analysis.
     codes:
-      - {code: L-41, en: Statistics, it: Statistica}
+      - code: L-41
+        en: Statistics
+        it: Statistica
+        description: Probability, statistical inference and data analysis.
 
 exam_sectors:
   - name: Computer science
-    description: Programming, algorithms and computer systems.
     codes:
-      - {code: INF/01, en: Computer science, it: Informatica}
+      - code: INFO-01/A
+        en: Informatics
+        it: Informatica
+        former:
+          - {code: INF/01, en: Computer science, it: Informatica}
+        description: Programming, algorithms and computer systems.
 ```
 
 - Give `slug` a unique lowercase, hyphenated name; it determines output filenames.
   `academic_year` adds a suffix such as `-ay27-28` and sets the years of the example dates.
 - Define the degree-class and scientific-sector (SSD) groups for your admission
-  call. Each group needs a unique name, a description and `{code, en, it}` entries.
+  call. Each group needs a unique name and a list of codes; each code needs its English
+  and Italian names and a description. Separate equivalent codes with a comma, e.g.
+  `13/ECON-06, ECON-06/A`. Optional `former` entries list the codes and names it replaced.
   A code belongs to only one group within each classification. **Other** is added
-  automatically; dropdowns show group names, while legends explain their codes.
+  automatically; dropdowns show group names, while legends have one row per code.
 - `topics` supplies relevance guidance. `language_skills` accepts `disabled` (default),
   `all` (Language skills), or `english` (English proficiency, English records only).
   `language_self_assessment: true` (default) includes the four CEFR self-assessment
