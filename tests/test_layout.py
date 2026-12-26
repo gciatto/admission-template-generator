@@ -717,6 +717,7 @@ class LayoutTests(unittest.TestCase):
         degrees[f"{d['Exam scale maximum']}11"] = 30
         for c in exam_scale:
             exams[f"{c}16"] = 5
+        exams["B19"], exams[f"{e['Grading system']}19"] = "Exam", "Attendance only"
         honours = e["Honours"]
         for r, system in ((10, "Pass/fail"), (11, "Pass/fail"), (12, "Pass/fail")):
             exams[f"B{r}"], exams[f"{e['Grading system']}{r}"] = "Exam", system
@@ -746,6 +747,9 @@ class LayoutTests(unittest.TestCase):
         self.assertIn("Enter scale minimum", exams[f"{e['Check']}15"].value)
         self.assertEqual([exams[f"{c}17"].value for c in exam_scale], [5] * 3)
         self.assertEqual([exams[f"{c}18"].value for c in exam_scale], [7] * 3)
+        self.assertFalse(exams["C10"].value)  # N/A needs no degree
+        for r in (10, 19):
+            self.assertEqual([exams[f"{c}{r}"].value for c in exam_scale], ["N/A"] * 3)
         self.assertNotIn("Enter scale", exams[f"{e['Check']}17"].value)
         self.assertIn("Missing Exam scale minimum", degrees[f"{d['Check']}11"].value)
         self.assertEqual(exams[f"{honours}10"].value, "N/A")

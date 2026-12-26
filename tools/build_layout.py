@@ -631,9 +631,12 @@ class Builder:
                             else ""
                         )
                         linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""{same_mode}),{prev},{linked})'
+                    linked = f'IF(OR($B{r}="",$C{r}=""),"",{linked})'
                     if x["type"] == "scale":
-                        linked = f'IF({is_one_of(mode, NO_SCALE)},"{NONE_ANSWERS[1]}",{linked})'
-                    s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
+                        # Whatever the degree, even before one is chosen.
+                        no_scale = is_one_of(mode, NO_SCALE)
+                        linked = f'IF(AND($B{r}<>"",{no_scale}),"{NONE_ANSWERS[1]}",{linked})'
+                    s.put(f"{c}{r}", [["=" + linked]])
         s.borders(f"A{header}:{last}{end}")
         if "check" in m:
             check_col = m["check"]
