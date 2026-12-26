@@ -145,7 +145,11 @@ class LayoutTests(unittest.TestCase):
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_summary_displays_status_actions_and_warning_actions_together(self):
-        xlsx = build(CONFIG, self.root / "input")
+        config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+        config["programme"]["language_skills"] = "english"
+        source = self.root / "programme.yml"
+        source.write_text(yaml.safe_dump(config), encoding="utf-8")
+        xlsx = build(source, self.root / "input")
         workbook = openpyxl.load_workbook(xlsx)
         workbook["Degrees"]["B10"] = "Degree missing details"
         workbook["Exams"]["B5"] = "Completed"

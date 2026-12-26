@@ -291,6 +291,13 @@ class PopulationTests(unittest.TestCase):
                 if expected == "Other":
                     self.assertTrue(any("mapped to Other" in n for n in notices))
 
+    def test_population_omits_either_language_section_without_a_language_sheet(self):
+        data = applicant()
+        data["sections"]["English proficiency"] = data["sections"]["Language skills"]
+        _, notices = populate(self.templates[0], data, self.output)
+        for name in ("Language skills", "English proficiency"):
+            self.assertIn(f"{name}: omitted by this programme", notices)
+
     def test_english_only_population_omits_other_languages_and_disabled_self_assessments(self):
         config = load_config(CONFIG)
         config["programme"].update(language_skills="english", language_self_assessment=False)

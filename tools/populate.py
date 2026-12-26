@@ -103,12 +103,13 @@ def workbook_updates(workbook, data):
             isinstance(records, list) and all(isinstance(r, dict) for r in records),
             f"{name}: expected a list of records",
         )
-        if name == "Language skills":
-            if "English proficiency" in workbook.sheetnames:
-                name = "English proficiency"
-            elif name not in workbook.sheetnames:
-                notices.append("Language skills: omitted by this programme")
+        languages = ("English proficiency", "Language skills")
+        if name in languages:
+            sheets = [n for n in languages if n in workbook.sheetnames]
+            if not sheets:
+                notices.append(f"{name}: omitted by this programme")
                 continue
+            name = sheets[0]
         if name == "English proficiency":
             omitted = sum(r.get("Language") != "English" for r in records)
             if omitted:

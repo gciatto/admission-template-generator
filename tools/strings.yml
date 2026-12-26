@@ -376,7 +376,7 @@ instructions:
         * Apprenticeships go in Work experience. You may add them to Training too.
 
         * Language exams that were part of a degree go in both Exams and the language sheet, when present.
-        External language certificates and exams go in the language sheet only.
+        External language certificates and exams go in the language sheet only: leave them out if there is none.
 
         Whenever two rows describe the same activity, cite the other row's ID in 'Other details', e.g. "Also T001".
         If in doubt, reporting something twice with a cross-reference is better than once,
