@@ -203,6 +203,9 @@ instructions:
         Ideally, report all exams of all the degrees you declare: this lets the committee reconstruct
         information when some data is missing or inconsistent.
 
+        * If your degrees are from Italian institutions, filling in the Exams sheet is not strictly mandatory, yet appreciated.
+        If you skip it, mark it as 'Deliberately empty'.
+
         * A minor is not a separate degree: mention it in 'Other details' of the main degree, and link its exams to that degree.
 
         * You may include recorded failed attempts and withdrawals. When the Grade is ambiguous,
@@ -581,6 +584,9 @@ exams:
     The more exams, the better: at least every exam whose type is not Other, ideally all exams of all your degrees.
     Classify honestly using Legend - Exam types; the committee
     will verify classifications. Degree ID-fields load editable exam grading defaults.
+  italian_degrees: >-
+    Degree from an Italian institution? Filling in this sheet is not strictly mandatory, yet appreciated.
+    If you skip it, set the Status below to Deliberately empty.
   columns:
     id: *id_column
     exam_title:

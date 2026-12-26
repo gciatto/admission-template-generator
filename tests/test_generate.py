@@ -303,6 +303,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(info["A21"].value, section_link("Degrees"))
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
         self.assertIn("home country", wb["Experiences abroad"]["C2"].value)
+        self.assertIn("not strictly mandatory", wb["Exams"]["C2"].value)
         for name in ("Degrees", "Exams", "Work experience", "Other activities"):
             self.assertTrue(wb[name]["C5"].alignment.wrap_text)
             self.assertGreater(wb[name].row_dimensions[5].height, 15)

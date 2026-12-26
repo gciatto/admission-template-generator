@@ -352,6 +352,15 @@ def heading(s: Sheet, title: str, note: str, end: str = "H") -> None:
     s.fmt(f"A3:{end}4", wrap=True, v="center", fill=GUIDE, height=16)
 
 
+def title_note(s: Sheet, note: str) -> None:
+    """Guidance beside the title: the title keeps A2:B2, the note takes C2:H2."""
+    s.merges[s.merges.index("A2:H2")] = "A2:B2"
+    s.merge("C2:H2")
+    s.put("C2", [[note]])
+    s.fmt("C2:H2", fill=GUIDE, font={"size": 10}, wrap=True, v="center", height=32)
+    s.fmt("A2", v="center")
+
+
 # Column definitions: plain dicts. A spec is a strings.yml column plus its "key".
 Column = dict[str, Any]
 RowFn = Callable[[int, dict[str, str], int, int], str]
@@ -1018,6 +1027,7 @@ class Builder:
             text(spec("other_details")),
         ]
         heading(sh[names["exams"]], exams["title"], exams["note"])
+        title_note(sh[names["exams"]], exams["italian_degrees"])
         self.declare(sh[names["exams"]])
         exam_meta = self.checked_table(
             "exams",
@@ -1237,13 +1247,8 @@ class Builder:
             text(spec("relevance"), True),
             text(spec("other_details")),
         ]
-        # Explain "abroad" beside the title: the title keeps A2:B2, the note takes C2:H2.
         ab = sheet("experiences_abroad")
-        ab.merges[ab.merges.index("A2:H2")] = "A2:B2"
-        ab.merge("C2:H2")
-        ab.put("C2", [[abroad_strings["home_country"]]])
-        ab.fmt("C2:H2", fill=GUIDE, font={"size": 10}, wrap=True, v="center", height=32)
-        ab.fmt("A2", v="center")
+        title_note(ab, abroad_strings["home_country"])
         self.declare(ab)
         remote = abroad_strings["columns"]["participation"]["remote"]
         self.checked_table(
