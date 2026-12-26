@@ -19,6 +19,7 @@ from openpyxl.styles import PatternFill
 
 from tools.build_layout import (
     APPLICANT_INFO,
+    EXCEL_MARGIN,
     LEGENDS,
     LINK,
     NAMES,
@@ -269,7 +270,7 @@ def build(config_path, output_dir):
                     width = sheet.column_dimensions[cell.column_letter].width
                     sheet.row_dimensions[8].height = max(
                         sheet.row_dimensions[8].height or 0,
-                        wrapped_height(cell.value, width, 10),
+                        wrapped_height(cell.value, width * EXCEL_MARGIN, 10),
                     )
     recolor(workbook, config.get("colors", {}))
     for sheet in workbook:

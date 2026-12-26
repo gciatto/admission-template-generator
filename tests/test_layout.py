@@ -10,7 +10,7 @@ import openpyxl
 import yaml
 from test_generate import CONFIG, SOFFICE
 
-from tools.build_layout import OVERALL_GRADE, QUALIFICATIONS, REFERENCE_CELL
+from tools.build_layout import OVERALL_GRADE, QUALIFICATIONS, REFERENCE_CELL, wrapped_height
 from tools.generate import build, convert_ods
 
 
@@ -779,6 +779,11 @@ class LayoutTests(unittest.TestCase):
                     frozen = sum(sheet.row_dimensions[r].height or 15 for r in range(1, 10))
                     # At 85% zoom, about 310 px of the 450 px a small laptop shows.
                     self.assertLess(frozen, 275, sheet.title)
+                    # Excel fits a little less text per line than estimated.
+                    for cell in sheet[8]:
+                        width = sheet.column_dimensions[cell.column_letter].width * 0.95
+                        needed = wrapped_height(str(cell.value or ""), width, 10)
+                        self.assertLessEqual(needed, sheet.row_dimensions[8].height, cell)
 
     def test_example_dates_follow_the_academic_year(self):
         wb = openpyxl.load_workbook(build(CONFIG, self.root))

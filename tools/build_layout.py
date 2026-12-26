@@ -55,6 +55,8 @@ TABS = "334155 FFFFFF 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 47
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 LINK = "0563C1"
+# Excel fits slightly less text per line than wrapped_height estimates.
+EXCEL_MARGIN = 0.95
 MUTED = "334155"
 SIDES = ("left", "right", "top", "bottom")
 OTHER = WORKBOOK["other"]
@@ -540,7 +542,10 @@ class Builder:
                 (x["e"], 10, 2),
                 (x["hint"], 10, 7),
             ):
-                while wrapped_height(str(shown or ""), s.widths[c], size) > lines * (size + 3) + 6:
+                while (
+                    wrapped_height(str(shown or ""), s.widths[c] * EXCEL_MARGIN, size)
+                    > lines * (size + 3) + 6
+                ):
                     s.widths[c] += 1
             # Centre short values: numbers and dates would touch the text of the next column.
             if x["type"] in ("date", "decimal", "scale") or key in ("grade", "hours_per_credit"):
@@ -668,7 +673,7 @@ class Builder:
                 value = s.values.get((row, i + 1), "")
                 if value:
                     s.heights[row] = max(
-                        s.heights[row], wrapped_height(str(value), s.widths[c], size)
+                        s.heights[row], wrapped_height(str(value), s.widths[c] * EXCEL_MARGIN, size)
                     )
         status_width = sum(s.widths[col(i)] for i in range(2, 8))
         s.heights[5] = wrapped_height(WORKBOOK["status"]["guide"], status_width)
