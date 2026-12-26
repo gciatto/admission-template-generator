@@ -55,6 +55,7 @@ TABS = "334155 FFFFFF 7C3AED 9333EA 0F766E C2410C BE185D 4D7C0F A16207 64748B 47
 INPUT, GUIDE, EXAMPLE, FORMULA, HEADER = "FFF2A6", "DBEAFE", "FCE7F3", "E8EDF2", "23374D"
 TEXT, BORDER, ERROR_FILL, ERROR_TEXT = "172033", "AAB6C4", "FCE3E3", "9C1C23"
 LINK = "0563C1"
+MUTED = "334155"
 SIDES = ("left", "right", "top", "bottom")
 OTHER = WORKBOOK["other"]
 GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
@@ -458,7 +459,7 @@ class Builder:
         s.fmt(
             f"A{sample}:{last}{sample}",
             fill=EXAMPLE,
-            font={"name": "Arial", "size": 10, "italic": True, "color": "334155"},
+            font={"name": "Arial", "size": 10, "italic": True, "color": MUTED},
             wrap=True,
             v="center",
             height=22,
@@ -467,7 +468,7 @@ class Builder:
         s.fmt(
             f"A{hints}:{last}{hints}",
             fill=GUIDE,
-            font={"name": "Arial", "size": 10, "color": "334155"},
+            font={"name": "Arial", "size": 10, "color": MUTED},
             wrap=True,
             v="top",
             height=22,
@@ -1353,14 +1354,14 @@ class Builder:
                 height=25,
             )
         top = 7
-        for (c, end), (key, fill) in zip(
+        for (c, end), (key, fill, color) in zip(
             (("A", "B"), ("C", "C"), ("D", "D"), ("E", "F"), ("G", "I")),
             (
-                ("input", INPUT),
-                ("guidance", GUIDE),
-                ("example", EXAMPLE),
-                ("formula", FORMULA),
-                ("review", ERROR_FILL),
+                ("input", INPUT, TEXT),
+                ("guidance", GUIDE, MUTED),
+                ("example", EXAMPLE, MUTED),
+                ("formula", FORMULA, TEXT),
+                ("review", ERROR_FILL, ERROR_TEXT),
             ),
         ):
             label = INSTRUCTIONS["colours"][key]
@@ -1372,7 +1373,7 @@ class Builder:
             ins.fmt(
                 ref,
                 fill=fill,
-                font={"name": "Arial", "size": 10, "bold": True},
+                font={"name": "Arial", "size": 10, "color": color},
                 h="center",
                 v="center",
                 wrap=True,
