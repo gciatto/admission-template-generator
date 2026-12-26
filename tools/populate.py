@@ -8,6 +8,7 @@ from pathlib import Path
 
 import openpyxl
 import yaml
+from openpyxl.comments import Comment
 from openpyxl.utils import range_boundaries
 
 from tools.build_layout import (
@@ -161,6 +162,19 @@ def workbook_updates(workbook, data):
     return updates, notices
 
 
+def add_notes(workbook, data):
+    """Show each record's `_note` as a comment on its title cell; expects unfiltered rows."""
+    for name, records in data.get("sections", {}).items():
+        if name not in workbook.sheetnames:
+            continue  # workbook_updates already reported the omitted section
+        fields, start, _ = table_fields(workbook[name])
+        for r, record in enumerate(records, start):
+            if "_note" in record:
+                text = record["_note"]
+                note = Comment(text, "Tutorial", width=360, height=wrapped_height(text, 48) * 4 / 3)
+                workbook[name].cell(r, list(fields.values())[1]).comment = note
+
+
 def populate(template, data, output_dir, tag=None):
     template, output_dir = Path(template), Path(output_dir)
     target = output_dir / f"example-{f'{tag}-' if tag else ''}{template.name}"
@@ -197,6 +211,7 @@ def populate(template, data, output_dir, tag=None):
                 size = int(cell.font.sz or 11)
                 dimension.height = max(dimension.height or 15, wrapped_height(value, width, size))
 
+    add_notes(workbook, data)
     workbook.calculation.fullCalcOnLoad = True
     workbook.calculation.forceFullCalc = True
     output_dir.mkdir(parents=True, exist_ok=True)

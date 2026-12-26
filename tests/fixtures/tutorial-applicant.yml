@@ -1,0 +1,890 @@
+# Tutorial: an invented applicant whose rows cover the unusual situations applicants meet.
+# Everything is fake; nobody has all of these at once.
+# "Other details" shows what an applicant should write; "_note" becomes a cell comment that
+# explains the row. Types a programme does not list become Other when the workbook is filled.
+# Rows with "_warning: true" keep a red Check on purpose: a gap that cannot be fixed, only explained.
+personal:
+  First name(s): Alex Maria
+  Surname(s): Example Sample
+  Birth date: 1984-04-15
+  Birth place: Bologna, Italy
+  Citizenship: IT — Italy
+reference_date: 2027-03-31
+sections:
+  Degrees:
+  - _note: >-
+      Ordinary Italian degree. The result is the weighted exam average in /30, not the final mark
+      in /110, which goes in Other details.
+    Degree title: Laurea in Informatica (BSc in Computer Science)
+    Qualification level: &bachelor "Bachelor’s degree / first-cycle qualification\n(laurea)"
+    Institution: Università di Esempio
+    Enrolment date: 2020-09-15
+    Status: Graduated
+    Graduation date: 2024-07-18
+    Formal duration (months): 36
+    Degree type: Computer Science or Engineering
+    Hours per credit: 25
+    Total credits in the programme: 180
+    Total credits acquired by the candidate: 180
+    Weighted average (GPA) or final grade: 27.45
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
+    Exam grading system: &higher Numeric (higher is better)
+    Exam scale minimum: 0
+    Exam pass threshold: 18
+    Exam scale maximum: 30
+    Other details: >-
+      Class L-31. Weighted exam average in /30 from the transcript, higher is better. Final degree
+      mark: 110/110 cum laude.
+  - _note: >-
+      Degree in progress: Expected graduation instead of Graduation date, only the credits earned so
+      far, the average so far. Its class (LM-32) is not in the legend, so the type is Other.
+    Degree title: Laurea magistrale in Ingegneria informatica (MSc in Computer Engineering)
+    Qualification level: &master "Master’s degree / second-cycle qualification\n(laurea magistrale)"
+    Institution: Università di Esempio
+    Enrolment date: 2025-09-15
+    Status: Graduating
+    Expected graduation: 2027-07-15
+    Formal duration (months): 24
+    Degree type: Other
+    Hours per credit: 25
+    Total credits in the programme: 120
+    Total credits acquired by the candidate: 72
+    Weighted average (GPA) or final grade: 28.1
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 18
+    Overall grade scale maximum: 30
+    Exam grading system: *higher
+    Exam scale minimum: 0
+    Exam pass threshold: 18
+    Exam scale maximum: 30
+    Other details: >-
+      Class LM-32 (computer engineering), not in the legend. Weighted average of the exams passed so
+      far, /30, from the transcript, higher is better.
+  - _note: >-
+      The GPA and the exams use different scales: 0–4 for the GPA, letters for the exams. Nothing is
+      converted. Hours per credit are not published; earned credits exceed the programme total; the
+      minor is mentioned here, not listed as a separate degree.
+    Degree title: Bachelor of Business Administration
+    Qualification level: *bachelor
+    Institution: Example State University
+    Enrolment date: 2005-08-22
+    Status: Graduated
+    Graduation date: 2009-05-15
+    Formal duration (months): 48
+    Degree type: Economics or Business Management
+    Hours per credit: Unavailable
+    Total credits in the programme: 120
+    Total credits acquired by the candidate: 126
+    Weighted average (GPA) or final grade: 3.6
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 2
+    Overall grade scale maximum: 4
+    Exam grading system: &letter Letter grade
+    Exam scale minimum: F
+    Exam pass threshold: D
+    Exam scale maximum: A
+    Other details: >-
+      Cumulative GPA on a 4.00 scale from the transcript, higher is better. Hours per credit: not
+      published by the university. Six extra credits from elective courses. Includes a minor in
+      Computer Science.
+  - _note: >-
+      Lower is better: 1 is the best grade and 5 the worst, so the threshold (4) is the highest
+      passing value. The scale may be written 1 to 5 or 5 to 1. The days are unknown: 1st of the month
+      for the start, last day of the month for the end.
+    Degree title: Master of Science Informatik (Computer Science)
+    Qualification level: *master
+    Institution: Beispiel-Universität
+    Enrolment date: 2009-10-01
+    Status: Graduated
+    Graduation date: 2011-09-30
+    Formal duration (months): 24
+    Degree type: Computer Science or Engineering
+    Hours per credit: 30
+    Total credits in the programme: 120
+    Total credits acquired by the candidate: 120
+    Weighted average (GPA) or final grade: 1.7
+    Overall grade scale minimum: 5
+    Overall grade pass threshold: 4
+    Overall grade scale maximum: 1
+    Exam grading system: &lower Numeric (lower is better)
+    Exam scale minimum: 5
+    Exam pass threshold: 4
+    Exam scale maximum: 1
+    Other details: >-
+      Overall average (Gesamtnote) from the certificate, 1 best to 5 worst, lower is better. The
+      documents state only the month of enrolment and graduation.
+  - _note: >-
+      Programme without credits: hours per credit is No credit system, both credit totals stay blank,
+      and Other details says why. There is no overall average, so the final degree grade is reported.
+    Degree title: Integrated Master of Technology in Electronics
+    Qualification level: "Single-cycle qualification\n(laurea magistrale a ciclo unico)"
+    Institution: Example Institute of Technology
+    Enrolment date: 2015-08-01
+    Status: Graduated
+    Graduation date: 2020-06-30
+    Formal duration (months): 60
+    Degree type: Computer Science or Engineering
+    Hours per credit: No credit system
+    Weighted average (GPA) or final grade: 71.4
+    Overall grade scale minimum: 0
+    Overall grade pass threshold: 40
+    Overall grade scale maximum: 100
+    Exam grading system: *higher
+    Exam scale minimum: 0
+    Exam pass threshold: 40
+    Exam scale maximum: 100
+    Other details: >-
+      The institution uses annual examinations and no credits, so both totals are blank. Final degree
+      grade in percent from the certificate, higher is better; no average is published. Type: closest
+      description in the legend, as there is no Italian class.
+  - _note: >-
+      No grades and no exams: None or N/A for the result and its scale, None as exam grading system,
+      N/A for the exam scale. Never leave them blank or invent a number.
+    Degree title: PhD in Computer Science
+    Qualification level: "Doctorate / PhD / third-cycle qualification\n(dottorato di ricerca)"
+    Institution: Example University
+    Enrolment date: 2011-11-01
+    Status: Graduated
+    Graduation date: 2015-04-20
+    Formal duration (months): 36
+    Degree type: Computer Science or Engineering
+    Hours per credit: 25
+    Total credits in the programme: 180
+    Total credits acquired by the candidate: 180
+    Weighted average (GPA) or final grade: None
+    Overall grade scale minimum: N/A
+    Overall grade pass threshold: N/A
+    Overall grade scale maximum: N/A
+    Exam grading system: None
+    Exam scale minimum: N/A
+    Exam pass threshold: N/A
+    Exam scale maximum: N/A
+    Other details: Research doctorate without exams or a final grade; the certificate states only the award.
+  - _note: >-
+      A qualification outside the usual cycles, with an unusual grading system: Other in both columns,
+      explained in Other details. The pass threshold of the overall grade is unknown: N/A, explained.
+    Degree title: Diploma tecnico superiore (Higher technical diploma in Networks)
+    Qualification level: Other
+    Institution: Istituto Tecnico Esempio
+    Enrolment date: 2003-10-01
+    Status: Graduated
+    Graduation date: 2005-06-30
+    Formal duration (months): 24
+    Degree type: Other
+    Hours per credit: 60
+    Total credits in the programme: 30
+    Total credits acquired by the candidate: 30
+    Weighted average (GPA) or final grade: 8.2
+    Overall grade scale minimum: 1
+    Overall grade pass threshold: N/A
+    Overall grade scale maximum: 10
+    Exam grading system: Other
+    Exam scale minimum: Insufficient
+    Exam pass threshold: Sufficient
+    Exam scale maximum: Excellent
+    Other details: >-
+      Post-secondary diploma, not a university degree. Final diploma grade 1–10 from the certificate,
+      higher is better; the certificate does not state the pass threshold. Exams use verbal
+      judgements. Hours per credit estimated: 1800 total hours / 30 credits.
+  Exams:
+  - &italian
+    _note: >-
+      Ordinary exam. Hours per credit and the grading scale come from the linked degree (D001). The
+      tutorial lists only some exams of each degree: you should list as many as you can.
+    Exam title: Algoritmi e strutture dati (Algorithms and data structures)
+    Degree ID: D001
+    Exam date: 2021-06-20
+    Credits: 12
+    Grading system: *higher
+    Grade: 28
+    Scale minimum: 0
+    Pass threshold: 18
+    Scale maximum: 30
+    Honours: 'No'
+    Exam type: Computer Science or Engineering
+    Other details: Transcript code INF/01.
+  - <<: *italian
+    _note: "30 e lode: Grade 30 and Honours Yes. Never write 30L, 31 or 33."
+    Exam title: Analisi matematica (Calculus)
+    Exam date: 2021-02-10
+    Credits: 9
+    Grade: 30
+    Honours: 'Yes'
+    Exam type: Mathematics
+    Other details: Transcript code MAT/05, 30 e lode.
+  - <<: *italian
+    _note: >-
+      Failed attempt with a recorded grade, below the threshold. Listing it is optional; its credits
+      do not count in the total of Degrees.
+    Exam title: Sistemi operativi (Operating systems), first attempt
+    Exam date: 2022-01-18
+    Grade: 14
+    Other details: Failed; no credits earned. Passed later, see EX004.
+  - <<: *italian
+    _note: The minimum passing grade is a pass.
+    Exam title: Sistemi operativi (Operating systems)
+    Exam date: 2022-06-15
+    Grade: 18
+    Other details: Passed on the second attempt, after EX003.
+  - <<: *italian
+    _note: >-
+      Integrated course with several codes and one grade: one row, with the type of the code that has
+      most credits.
+    Exam title: Reti e laboratorio di elettronica (Networks and electronics laboratory)
+    Exam date: 2023-01-25
+    Credits: 9
+    Grade: 26
+    Other details: Integrated course, one grade. ING-INF/05 (6 credits) and ING-INF/01 (3 credits).
+  - &pass
+    _note: >-
+      Pass/fail exam (idoneità) in a degree that is otherwise numeric: change the grading system of
+      this row only; scale and Honours are N/A. If the workbook has a language sheet, list a language
+      exam there too.
+    Exam title: Idoneità lingua inglese B2 (English B2)
+    Degree ID: D001
+    Exam date: 2022-07-04
+    Credits: 3
+    Grading system: Pass/fail
+    Grade: Pass
+    Scale minimum: N/A
+    Pass threshold: N/A
+    Scale maximum: N/A
+    Honours: N/A
+    Exam type: Other
+    Other details: Language exam, English at level B2.
+  - <<: *pass
+    _note: "Curricular internship on the transcript: here and in Training, each citing the other's ID."
+    Exam title: Tirocinio curriculare (Curricular internship)
+    Exam date: 2024-03-29
+    Credits: 6
+    Exam type: Computer Science or Engineering
+    Other details: Also T001.
+  - <<: *pass
+    _note: A failed pass/fail exam. The other scale-free answer, None, is as good as N/A.
+    Exam title: Laboratorio di scrittura (Academic writing), first attempt
+    Exam date: 2023-05-12
+    Grade: Fail
+    Scale minimum: None
+    Pass threshold: None
+    Scale maximum: None
+    Honours: None
+    Other details: Writing skills. Failed; no credits earned.
+  - <<: *pass
+    _note: Honours on a pass/fail exam only when the transcript records a distinction.
+    Exam title: Progetto di gruppo (Group project)
+    Exam date: 2023-12-15
+    Honours: 'Yes'
+    Exam type: Computer Science or Engineering
+    Other details: The transcript states "passed with distinction".
+  - <<: *pass
+    _note: "Attendance only, worth zero credits: type 0, do not leave Credits blank."
+    Exam title: Sicurezza sul lavoro (Workplace safety)
+    Exam date: 2021-10-31
+    Credits: 0
+    Grading system: Attendance only
+    Grade: Attended
+    Other details: >-
+      Mandatory safety course without credits. Only the month is on the transcript: last day of the
+      month used.
+  - <<: *italian
+    _note: >-
+      After rows with another grading system, check that the original system and scale are back: rows
+      copy the settings of the row above.
+    Exam title: Statistica (Statistics)
+    Exam date: 2023-07-31
+    Credits: 6
+    Grade: 25
+    Exam type: Mathematics
+    Other details: Transcript code SECS-S/01. Estimated date, end of the summer session.
+  - <<: *italian
+    _note: A new Degree ID loads the settings of that degree. No exam type fits, so it is Other, explained.
+    Exam title: Diritto dell'informatica (Computer law)
+    Degree ID: D002
+    Exam date: 2026-06-30
+    Credits: 6
+    Grade: 29
+    Exam type: Other
+    Other details: Law, transcript code IUS/20.
+  - &us
+    _note: >-
+      Letter grades: grade and scale are text. The transcript has no usable date, so Exam date stays
+      blank.
+    Exam title: Principles of Management
+    Degree ID: D003
+    Credits: 3
+    Grading system: *letter
+    Grade: A-
+    Scale minimum: F
+    Pass threshold: D
+    Scale maximum: A
+    Honours: 'No'
+    Exam type: Business or Management
+    Other details: Business course. The transcript states no exam date.
+  - <<: *us
+    _note: Withdrawn course. W is not on the scale, so Other details states the outcome.
+    Exam title: Financial Accounting, first attempt
+    Exam date: 2006-12-31
+    Grade: W
+    Honours: N/A
+    Other details: W = withdrawn; no credits earned. Estimated date, end of the autumn semester.
+  - <<: *us
+    _note: Exam of a minor, linked to its main degree. A failing letter is recorded as it is.
+    Exam title: Introduction to Programming (minor), first attempt
+    Exam date: 2007-05-31
+    Grade: F
+    Exam type: Computer Science or Engineering
+    Other details: Computer Science minor. Failed; no credits earned. Estimated date, end of the semester.
+  - &german
+    _note: "Lower is better: 1.3 is an excellent grade. Credits may have decimals."
+    Exam title: Verteilte Systeme (Distributed systems)
+    Degree ID: D004
+    Exam date: 2010-07-21
+    Credits: 7.5
+    Grading system: *lower
+    Grade: 1.3
+    Scale minimum: 5
+    Pass threshold: 4
+    Scale maximum: 1
+    Honours: 'No'
+    Exam type: Computer Science or Engineering
+    Other details: 1 best, 5 worst.
+  - <<: *german
+    _note: >-
+      The same scale written from 1 to 5 is accepted too. Here 5 is a fail. No exam type is an obvious
+      match: the closest is chosen and explained.
+    Exam title: Computational Neuroscience, first attempt
+    Exam date: 2011-02-14
+    Credits: 5
+    Grade: 5
+    Scale minimum: 1
+    Scale maximum: 5
+    Other details: >-
+      1 best, 5 worst. Failed; no credits earned. Closest type: the course is mostly about simulation
+      algorithms.
+  - &no_credits
+    _warning: true
+    _note: >-
+      The degree has no credits, so Credits stays blank. The Check stays red: that is acceptable,
+      because Other details explains it. Do not invent a number to clear a warning.
+    Exam title: Digital Signal Processing
+    Degree ID: D005
+    Exam date: 2018-05-31
+    Grading system: *higher
+    Grade: 67.5
+    Scale minimum: 0
+    Pass threshold: 40
+    Scale maximum: 100
+    Honours: 'No'
+    Exam type: Computer Science or Engineering
+    Other details: The institution has no credit system. Only the month is on the transcript.
+  - <<: *no_credits
+    _note: "A recorded grade of zero is a grade: type 0. Credits is blank for the same reason as above."
+    Exam title: Applied Physics, first attempt
+    Exam date: 2016-05-31
+    Grade: 0
+    Exam type: Physics
+    Other details: >-
+      The institution has no credit system. Absent on the day, recorded as 0; only the month is on the
+      transcript.
+  - _note: "Grading system Other: grade and scale may be words. Other details explains the system."
+    Exam title: Reti di calcolatori (Computer networks)
+    Degree ID: D007
+    Exam date: 2005-06-30
+    Credits: 4
+    Grading system: Other
+    Grade: Good
+    Scale minimum: Insufficient
+    Pass threshold: Sufficient
+    Scale maximum: Excellent
+    Honours: None
+    Exam type: Computer Science or Engineering
+    Other details: >-
+      Verbal judgements, from worst to best: Insufficient, Sufficient, Good, Excellent. Estimated date,
+      end of the school year.
+  Work experience:
+  - &work
+    _note: >-
+      Ongoing job: Ongoing Yes and End date blank, even if the contract has a future end date. The
+      duration is counted up to the application date.
+    Position: Software developer
+    Employer: Example Ltd
+    Country: IT — Italy
+    City: Bologna
+    Start date: 2024-09-01
+    Ongoing?: 'Yes'
+    Activity type: Employment
+    Hours per week: 40
+    Role / why relevant: Develops and tests the web services of a booking platform.
+    Other details: Fixed-term contract until 2027-08-31. Full-time; weekly hours not stated in the contract.
+  - <<: *work
+    _note: >-
+      Volunteering counts as experience. It overlaps with the job above, which is fine. Varying hours:
+      the weekly average.
+    Position: Volunteer coding teacher
+    Employer: Example Coding Club
+    Start date: 2024-10-01
+    End date: 2025-05-31
+    Ongoing?: 'No'
+    Activity type: Volunteering
+    Hours per week: 2.5
+    Role / why relevant: Taught programming to children in weekly classes.
+    Other details: 2 to 3 hours per week, average reported.
+  - <<: *work
+    _note: "Apprenticeship: here. It may be in Training too, with a cross-reference."
+    Position: Apprentice network technician
+    Employer: Example Networks Srl
+    Start date: 2005-01-10
+    End date: 2005-06-30
+    Ongoing?: 'No'
+    Activity type: Apprenticeship
+    Hours per week: 20
+    Role / why relevant: Configured and monitored office networks.
+    Other details: Alternated with the classes of D007.
+  - <<: *work
+    _note: >-
+      Internship outside the degree: here, not in Training. It took place abroad, so it is also in
+      Experiences abroad, each row citing the other.
+    Position: Research intern
+    Employer: Beispiel GmbH
+    Country: DE — Germany
+    City: Berlin
+    Start date: 2011-03-01
+    End date: 2011-08-31
+    Ongoing?: 'No'
+    Activity type: Internship
+    Hours per week: 30
+    Role / why relevant: Evaluated machine-learning models for text classification.
+    Other details: Not part of a degree. Also AB002. Exact days unknown, estimated.
+  - <<: *work
+    _note: >-
+      Remote work for a foreign client: country and city are where you lived, and it is not an
+      experience abroad.
+    Position: Freelance web developer
+    Employer: Self-employed
+    Start date: 2020-07-01
+    End date: 2024-06-30
+    Ongoing?: 'No'
+    Activity type: Self-employed
+    Hours per week: 10
+    Role / why relevant: Built and maintained websites for small businesses.
+    Other details: Remote work for clients in France, from Bologna. Average hours.
+  - <<: *work
+    _note: >-
+      The relationship and the place fit no option: Other in both, explained in Other details.
+    Position: Shipboard IT assistant
+    Employer: Example Lines
+    Country: Other
+    City: At sea
+    Start date: 2015-05-04
+    End date: 2015-07-17
+    Ongoing?: 'No'
+    Activity type: Other
+    Hours per week: 48
+    Role / why relevant: Maintained the on-board computers and network.
+    Other details: Civil service placement on a ship in international waters, hence no country.
+  - <<: *work
+    _warning: true
+    _note: >-
+      Contract signed but not started at the application date: the Check stays red and no duration is
+      counted. It may stay if Other details explains it.
+    Position: Data engineer
+    Employer: Example Data SpA
+    Start date: 2027-05-03
+    Role / why relevant: Will design the data pipelines of an analytics platform.
+    Other details: Signed contract, starting after the application date.
+  Language skills:
+  - _note: "Native language: Native Yes is enough; the other cells may stay blank."
+    Language: Italian
+    Native?: 'Yes'
+  - _note: Second native language of a bilingual applicant, with an explicit declaration.
+    Language: French
+    Native?: 'Yes'
+    Certified CEFR: Not assessed
+    Evidence route: Native declaration
+    Certificate type: Not applicable
+    Other details: Bilingual family.
+  - &english
+    _note: >-
+      Language exam of a degree: the level is on the transcript, there is no score. It is also in
+      Exams.
+    Language: English
+    Native?: 'No'
+    Certified CEFR: B2
+    Speaking self-assessment: B2
+    Reading self-assessment: C1
+    Writing self-assessment: B2
+    Listening self-assessment: C1
+    Evidence route: Transcript language exam
+    Certificate type: University language centre
+    Issuer: Università di Esempio
+    Certificate date: 2022-07-04
+    Other details: Also EX006.
+  - <<: *english
+    _note: "Another proof for the same language: another row. Score scale is minimum-maximum."
+    Certified CEFR: C1
+    Evidence route: Language certificate
+    Certificate type: IELTS
+    Issuer: British Council
+    Certificate date: 2026-05-16
+    Score: 7.5
+    Score scale: 0-9
+    Other details: null
+  - <<: *english
+    _note: The certificate states a score but no CEFR level, so Not stated. Do not convert the score yourself.
+    Certified CEFR: Not stated
+    Evidence route: Language certificate
+    Certificate type: TOEFL
+    Issuer: ETS
+    Certificate date: 2009-03-14
+    Score: 92
+    Score scale: 0-120
+    Other details: The certificate has expired.
+  - <<: *english
+    _note: A scale need not start from zero.
+    Certified CEFR: C1
+    Evidence route: Language certificate
+    Certificate type: Cambridge
+    Issuer: Cambridge English
+    Certificate date: 2026-06-01
+    Score: 185
+    Score scale: 80-230
+    Other details: null
+  - <<: *english
+    _note: A degree taught in English is evidence, although it states no level.
+    Certified CEFR: Not stated
+    Evidence route: English-taught qualification
+    Certificate type: Not applicable
+    Issuer: Example State University
+    Certificate date: 2009-05-15
+    Other details: Degree D003, taught in English.
+  - _note: "No evidence, only your own estimate: Certified CEFR is Not assessed."
+    Language: Spanish
+    Native?: 'No'
+    Certified CEFR: Not assessed
+    Speaking self-assessment: A2
+    Reading self-assessment: B1
+    Writing self-assessment: A1
+    Listening self-assessment: B1
+    Evidence route: Self-assessment only
+  - _note: "A certificate that is not in the list: Other, named in Other details."
+    Language: German
+    Native?: 'No'
+    Certified CEFR: B1
+    Speaking self-assessment: B1
+    Reading self-assessment: B2
+    Writing self-assessment: B1
+    Listening self-assessment: B1
+    Evidence route: Language certificate
+    Certificate type: Other
+    Issuer: Goethe-Institut
+    Certificate date: 2010-02-20
+    Score: 78
+    Score scale: 0-100
+    Other details: Goethe-Zertifikat B1.
+  - _note: >-
+      A language that is not in the list, with levels outside the CEFR and another kind of evidence:
+      Other everywhere, all explained in Other details.
+    Language: Other
+    Native?: 'No'
+    Certified CEFR: Other
+    Speaking self-assessment: Other
+    Reading self-assessment: Other
+    Writing self-assessment: Not assessed
+    Listening self-assessment: Other
+    Evidence route: Other
+    Certificate type: Other
+    Issuer: Example Deaf Association
+    Certificate date: 2019-11-30
+    Other details: >-
+      Italian Sign Language, course level 2 of 3, which has no CEFR level. Evidence: attendance
+      statement of the association. Writing does not apply.
+  Experiences abroad:
+  - &abroad
+    _note: Study exchange in person. Days known from the transcript of records.
+    Experience type: Study exchange
+    Host organisation: Universidad de Ejemplo
+    Host country: ES — Spain
+    Host city: Valencia
+    Participation: In person
+    Start date: 2023-02-06
+    End date: 2023-06-23
+    Ongoing?: 'No'
+    Role / why relevant: Erasmus+ semester on databases and software engineering.
+    Other details: Part of D001.
+  - <<: *abroad
+    _note: "The same activity as a Work experience row: listed in both, with a cross-reference."
+    Experience type: Internship
+    Host organisation: Beispiel GmbH
+    Host country: DE — Germany
+    Host city: Berlin
+    Start date: 2011-03-01
+    End date: 2011-08-31
+    Role / why relevant: Evaluated machine-learning models for text classification.
+    Other details: Also W004. Exact days unknown, estimated.
+  - <<: *abroad
+    _note: "Short stay for work: days are enough to count."
+    Experience type: Work
+    Host organisation: Example Ltd, Dublin office
+    Host country: IE — Ireland
+    Host city: Dublin
+    Start date: 2025-03-10
+    End date: 2025-03-21
+    Role / why relevant: On-site integration of the booking platform with a partner system.
+    Other details: Business trip within W001.
+  - <<: *abroad
+    _note: "Still abroad at the application date: Ongoing Yes, End date blank."
+    Experience type: Research
+    Host organisation: Université Exemple
+    Host country: FR — France
+    Host city: Lyon
+    Start date: 2027-02-01
+    End date: null
+    Ongoing?: 'Yes'
+    Role / why relevant: Research for the master's thesis on distributed systems.
+    Other details: Part of D002. Planned end 2027-05-31.
+  - <<: *abroad
+    _note: "Partly remote: Hybrid, with only the physical stay in the dates."
+    Experience type: Volunteering
+    Host organisation: Example Aid
+    Host country: PT — Portugal
+    Host city: Porto
+    Participation: Hybrid
+    Start date: 2022-08-01
+    End date: 2022-08-28
+    Role / why relevant: Built the volunteers' database of a charity.
+    Other details: Four weeks on site; preparation from home in July 2022, not counted.
+  - <<: *abroad
+    _note: >-
+      A whole degree abroad fits no type: Other, explained. Abroad means outside the country where you
+      spent most of your life, whatever your citizenship.
+    Experience type: Other
+    Host organisation: Example State University
+    Host country: US — United States
+    Host city: Springfield
+    Participation: Other
+    Start date: 2005-08-22
+    End date: 2009-05-15
+    Role / why relevant: Full degree in business administration with a computer science minor.
+    Other details: >-
+      Full degree abroad (D003). In person, except the last term, attended from another campus in the
+      same country.
+  - <<: *abroad
+    _warning: true
+    _note: >-
+      Remote participation is not a stay abroad: the Check stays red. Prefer Training or Work
+      experience for such activities.
+    Experience type: Study exchange
+    Host organisation: Example University of Technology
+    Host country: NL — Netherlands
+    Host city: Delft
+    Participation: Remote
+    Start date: 2021-02-01
+    End date: 2021-04-30
+    Role / why relevant: Virtual exchange course on operating systems.
+    Other details: Attended online from Italy because of travel restrictions.
+  Training:
+  - &training
+    _note: >-
+      Curricular internship inside the university: Training, not Work experience. It is on the
+      transcript, so also in Exams.
+    Activity title: Curricular internship
+    Activity type: Internal internship
+    Institution: Università di Esempio
+    Country: IT — Italy
+    Start date: 2024-01-08
+    End date: 2024-03-29
+    Ongoing?: 'No'
+    Total hours: 150
+    Completion: Completed
+    Part of main degree?: 'Yes'
+    Role / why relevant: Developed a testing tool for the software engineering laboratory.
+    Other details: Also EX007. 6 credits × 25 hours.
+  - <<: *training
+    _note: Internship at a company, organised by the school as part of the diploma.
+    Activity title: Company placement
+    Activity type: External internship
+    Institution: Example Networks Srl
+    Start date: 2004-05-03
+    End date: 2004-06-25
+    Total hours: 280
+    Role / why relevant: Installed and documented small office networks.
+    Other details: Part of D007.
+  - <<: *training
+    _note: Project of a course. One day a week over a longer period; only the actual hours count.
+    Activity title: Robotics team project
+    Activity type: School project
+    Institution: Example State University
+    Country: US — United States
+    Start date: 2008-09-01
+    End date: 2008-12-19
+    Total hours: 60
+    Role / why relevant: Programmed the navigation of a small robot.
+    Other details: Part of D003. 15 weeks × 4 hours.
+  - <<: *training
+    _note: "Hours not stated: full days × 8, said in Other details."
+    Activity title: Summer school on data analytics
+    Activity type: Summer school
+    Institution: Example Institute
+    Start date: 2025-07-07
+    End date: 2025-07-12
+    Total hours: 48
+    Part of main degree?: 'No'
+    Role / why relevant: Statistics and data visualisation with a final project.
+    Other details: Hours estimated, 6 full days × 8.
+  - <<: *training
+    _note: "Interrupted course: Not completed, with the date you left and the hours attended."
+    Activity title: Postgraduate course in digital innovation
+    Activity type: Postgraduate course
+    Institution: Example Business School
+    Start date: 2024-10-01
+    End date: 2025-01-31
+    Total hours: 90
+    Completion: Not completed
+    Part of main degree?: 'No'
+    Role / why relevant: Business models and digital strategy.
+    Other details: Attended 90 of 300 hours; left for work reasons. No certificate.
+  - <<: *training
+    _note: >-
+      Online course of a foreign provider: the country is where you were, and it is not an experience
+      abroad.
+    Activity title: Online course on machine learning
+    Activity type: Professional course
+    Institution: Example Online Academy
+    Start date: 2022-11-01
+    End date: 2022-12-31
+    Total hours: 40
+    Part of main degree?: 'No'
+    Role / why relevant: Supervised learning with practical exercises.
+    Other details: Online. Certificate dated December 2022; start month estimated.
+  - <<: *training
+    _note: "One-day activity: the same start and end date."
+    Activity title: Workshop on secure programming
+    Activity type: Workshop
+    Institution: Example Security Lab
+    Start date: 2026-10-16
+    End date: 2026-10-16
+    Total hours: 8
+    Part of main degree?: 'No'
+    Role / why relevant: Hands-on exercises on common vulnerabilities.
+    Other details: null
+  - <<: *training
+    _note: "Course in progress: Ongoing in both columns, End date blank, hours attended so far."
+    Activity title: German course
+    Activity type: Language course
+    Institution: Example Language Centre
+    Start date: 2026-10-05
+    End date: null
+    Ongoing?: 'Yes'
+    Total hours: 44
+    Completion: Ongoing
+    Part of main degree?: 'No'
+    Role / why relevant: Language of many technical documents used at work.
+    Other details: 44 of 60 hours attended up to the application date.
+  - <<: *training
+    _note: "No option fits: Other for the type and the completion, explained in Other details."
+    Activity title: Mentoring programme for young professionals
+    Activity type: Other
+    Institution: Example Foundation
+    Start date: 2025-09-01
+    End date: 2026-02-28
+    Total hours: 24
+    Completion: Other
+    Part of main degree?: 'No'
+    Role / why relevant: Monthly meetings with a mentor from the software industry.
+    Other details: Mentoring; the programme issues no certificate and has no final assessment.
+  Other activities:
+  - &activity
+    _note: "Personal project without an organisation: write Independent. Estimated hours, with the basis."
+    Activity title: Home energy monitor
+    Activity type: Independent project
+    Organisation / context: Independent
+    Country: IT — Italy
+    Start date: 2025-11-01
+    Ongoing?: 'Yes'
+    Total hours: 80
+    Role / why relevant: Designed sensors and a web dashboard to track energy use.
+    Other details: Estimate, about 4 hours per week × 20 weeks.
+  - <<: *activity
+    _note: State your own contribution, not only the project. Give a link the committee can open.
+    Activity title: Contributions to an open-source library
+    Activity type: Open-source contribution
+    Organisation / context: Example Library community
+    Start date: 2023-01-01
+    End date: 2023-12-31
+    Ongoing?: 'No'
+    Total hours: 50
+    Role / why relevant: Fixed 12 bugs and wrote the documentation of the parser module.
+    Other details: https://example.org/library/contributors. Hours estimated, 1 per week.
+  - <<: *activity
+    _note: "Total hours is optional: blank if you cannot estimate it."
+    Activity title: Co-founder of a student startup
+    Activity type: Startup / entrepreneurship
+    Organisation / context: Example Startup
+    Start date: 2022-03-01
+    End date: 2023-02-28
+    Ongoing?: 'No'
+    Total hours: null
+    Role / why relevant: Wrote the business plan and the first prototype of a delivery app.
+    Other details: Closed after one year; never incorporated.
+  - <<: *activity
+    _note: "Award with only a year known: both dates blank, the year in Other details, no hours."
+    Activity title: Best student project award
+    Activity type: &award Competition / award
+    Organisation / context: Example Computing Society
+    Start date: null
+    Ongoing?: 'No'
+    Total hours: null
+    Role / why relevant: First prize among 40 projects, for a scheduling algorithm.
+    Other details: Awarded in 2010; the certificate states only the year.
+  - <<: *activity
+    _note: >-
+      Award on a single day: Start date only, no hours. The country is that of the event, and does not
+      make it an experience abroad.
+    Activity title: Programming contest, third place
+    Activity type: *award
+    Organisation / context: Example Contest
+    Country: CH — Switzerland
+    Start date: 2023-11-18
+    Ongoing?: 'No'
+    Total hours: null
+    Role / why relevant: Solved 7 of 10 algorithmic problems in a team of three.
+    Other details: One-day event.
+  - <<: *activity
+    _note: >-
+      Occasional volunteering that is not a role in an organisation. Regular volunteering goes in Work
+      experience.
+    Activity title: Help desk at a technology fair
+    Activity type: Volunteering
+    Organisation / context: Example Tech Fair
+    Start date: 2026-09-19
+    End date: 2026-09-20
+    Ongoing?: 'No'
+    Total hours: 12
+    Role / why relevant: Helped visitors to use the demonstrators.
+    Other details: 2 days × 6 hours.
+  - <<: *activity
+    _note: "Publication or research outside a degree or a job: explain your role."
+    Activity title: Conference paper on scheduling
+    Activity type: Research activity
+    Organisation / context: Example Conference
+    Start date: 2014-01-01
+    End date: 2014-09-30
+    Ongoing?: 'No'
+    Total hours: 100
+    Role / why relevant: Second author; designed and ran the experiments.
+    Other details: Hours estimated. Month of publication known, days estimated.
+  - <<: *activity
+    _note: "None of the types fits: Other, explained in Other details."
+    Activity title: Student representative
+    Activity type: Other
+    Organisation / context: Università di Esempio
+    Start date: 2021-11-01
+    End date: 2023-10-31
+    Ongoing?: 'No'
+    Total hours: 70
+    Role / why relevant: Represented computer science students in the degree programme board.
+    Other details: Elected office. Estimate, about 3 hours per month.
+provenance:
+  purpose: Tutorial with entirely invented data; not an admissions submission.

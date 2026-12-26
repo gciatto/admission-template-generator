@@ -12,7 +12,14 @@ import yaml
 from test_generate import CONFIG, SOFFICE
 
 from tools import validate as validation
-from tools.build_layout import DEGREE_ROWS, INSTRUCTIONS, OVERALL_GRADE, QUALIFICATIONS, Builder
+from tools.build_layout import (
+    DEGREE_ROWS,
+    INSTRUCTIONS,
+    OVERALL_GRADE,
+    QUALIFICATIONS,
+    STRINGS,
+    Builder,
+)
 from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.populate import main as populate_main
@@ -440,6 +447,41 @@ class PopulationTests(unittest.TestCase):
             {s["code"]: s["credits"] for s in networks["_scientific_sectors"]},
             {"ING-INF/05": 6, "ING-INF/03": 6},
         )
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_tutorial_uses_every_option_and_warns_only_where_declared(self):
+        data = load_applicant(Path(__file__).parent / "fixtures/tutorial-applicant.yml")
+        # CEFR levels, languages and countries are plain values, not situations to explain.
+        plain = {"Language", "Country", "Host country", "Certified CEFR"}
+        for section in STRINGS.values():
+            records = data["sections"].get(section.get("name"), [])
+            for spec in section.get("columns", {}).values():
+                if not records or spec["header"] in plain or "{skill}" in spec["header"]:
+                    continue
+                if spec["header"] == "Exam grading system":
+                    continue  # the same options are covered by the single exams
+                used = {record.get(spec["header"]) for record in records}
+                self.assertLessEqual(set(spec.get("options", [])), used, spec["header"])
+        declared = [
+            (name, row)
+            for name, records in data["sections"].items()
+            for row, record in enumerate(records, 10)
+            if record.get("_warning")
+        ]
+        for template in self.templates:
+            with self.subTest(template=template.name):
+                target, _ = populate(template, data, self.output)
+                report = validate(template, target, data, SOFFICE)
+                self.assertEqual(report["errors"], [])
+                self.assertEqual([(w["sheet"], w["row"]) for w in report["warnings"]], declared)
+                self.assertEqual(validation.preflight(template, target, SOFFICE)["errors"], [])
+                workbook = openpyxl.load_workbook(target)
+                for name, records in data["sections"].items():
+                    if name in workbook.sheetnames:
+                        for row, record in enumerate(records, 10):
+                            self.assertEqual(
+                                workbook[name][f"B{row}"].comment.text, record["_note"]
+                            )
 
     def test_workbook_discovery_ignores_excel_owner_files(self):
         template = self.templates[0]
