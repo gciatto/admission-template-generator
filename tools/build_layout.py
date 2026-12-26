@@ -311,6 +311,7 @@ class Sheet:
 
 def heading(s: Sheet, title: str, note: str, end: str = "H") -> None:
     s.fmt(f"A1:{end}4", font={"name": "Arial", "size": 11, "color": TEXT})
+    s.heights[1] = 6  # a thin margin above the title
     s.merge(f"A2:{end}2")
     s.put("A2", [[title]])
     s.fmt("A2", font={"name": "Arial", "size": 16, "bold": True, "color": TEXT})
@@ -621,7 +622,6 @@ class Builder:
                     )
         status_width = sum(s.widths[col(i)] for i in range(2, 8))
         s.heights[5] = wrapped_height(WORKBOOK["status"]["guide"], status_width)
-        s.heights[1] = 6
         s.freeze = 9
         return meta
 
