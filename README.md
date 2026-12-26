@@ -100,7 +100,7 @@ Generation replaces matching outputs. Store completed applications elsewhere.
 | --- | --- |
 | Instructions | Landing page with the colour legend above the completion guidance. |
 | Applicant info & summary | Personal details and application date, followed by the section summary and its checks. |
-| Degrees | Up to 8 qualifications: credits, duration, weighted average (GPA) or final grade with its own scale, and separate exam grading defaults. |
+| Degrees | Up to 9 qualifications: credits, duration, weighted average (GPA) or final grade with its own scale, and separate exam grading defaults. |
 | Exams | Up to 200 recorded exam results, including unsuccessful attempts: linked degree, exam date, course credits, grade, grading system, honours and exam type. |
 | Work experience | Up to 30 roles, including employment, internships and volunteering: dates, weekly hours and contribution. |
 | Language skills / English proficiency | Configurable, up to 20 records: certification, optional score/scale, and configurable CEFR self-assessment columns. |

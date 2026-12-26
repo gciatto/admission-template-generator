@@ -79,6 +79,8 @@ REFERENCE_CELL = "B14"
 APPLICANT_INFO = STRINGS["applicant_info"]["name"]
 SUMMARY_HEADER = 19
 STEPS_HEADER = 9
+DEGREE_ROWS = 9
+LAST_DEGREE = 10 + DEGREE_ROWS - 1  # sheet row
 # Sheets read at 100% zoom fill a 1366 px wide screen: about 1,300 px, 7 per width unit.
 FULL_WIDTH = 185
 PERSONAL_CHECK_CELL = f"E{SUMMARY_HEADER + 1}"
@@ -951,7 +953,7 @@ class Builder:
             "Degrees",
             deg,
             10,
-            8,
+            DEGREE_ROWS,
             [
                 lambda r, m, v: (
                     f'IF(AND({v("status")}="{GRADUATED}",{v("graduation_date")}=""),"{dc["graduation_date"]}","")'
@@ -981,7 +983,9 @@ class Builder:
                 f'ISNUMBER(SEARCH("{exams["checks"][k].strip()}",${check_col}10))'
                 for k in ("scale_text", "scale_none")
             )
-            sh[names["degrees"]].conditional.append((f"{c}10:{c}17", f"OR({asked})", False))
+            sh[names["degrees"]].conditional.append(
+                (f"{c}10:{c}{LAST_DEGREE}", f"OR({asked})", False)
+            )
         spec = specs("exams")
         degree_ids = choice(spec("degree_id"), True)
         degree_ids["ref"] = "DegreeIDs"
@@ -995,7 +999,7 @@ class Builder:
             calc(
                 spec("hours_per_credit"),
                 lambda r, *_: (
-                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX({degree_sheet}!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))="","",INDEX({degree_sheet}!$L$10:$L$17,MATCH(C{r},DegreeIDs,0))),""))'
+                    f'=IF(OR(B{r}="",C{r}=""),"",IFERROR(IF(INDEX({degree_sheet}!$L$10:$L${LAST_DEGREE},MATCH(C{r},DegreeIDs,0))="","",INDEX({degree_sheet}!$L$10:$L${LAST_DEGREE},MATCH(C{r},DegreeIDs,0))),""))'
                 ),
             ),
             choice(spec("grading_system"), True),
@@ -1024,7 +1028,7 @@ class Builder:
             [
                 lambda r, m, v: (
                     f'IF(COUNTIF(DegreeIDs,{v("degree_id")})<>1,"{exams["checks"]["unknown_degree"]}",'
-                    f'IF(COUNTIFS(DegreeIDs,{v("degree_id")},{degree_sheet}!$B$10:$B$17,"")>0,'
+                    f'IF(COUNTIFS(DegreeIDs,{v("degree_id")},{degree_sheet}!$B$10:$B${LAST_DEGREE},"")>0,'
                     f'"{exams["checks"]["untitled_degree"]}",""))'
                 ),
                 lambda r, m, v: self.grading_check(v),
@@ -1551,7 +1555,10 @@ class Builder:
         self.summary()
         self.instruction_links()
         self.sheet_links()
-        names = [*self.lists.values(), ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A$17")]
+        names = [
+            *self.lists.values(),
+            ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A${LAST_DEGREE}"),
+        ]
         return self.materialise(names)
 
     def materialise(self, names: list[tuple[str, str]]) -> openpyxl.Workbook:

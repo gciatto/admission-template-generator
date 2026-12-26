@@ -12,7 +12,7 @@ import yaml
 from test_generate import CONFIG, SOFFICE
 
 from tools import validate as validation
-from tools.build_layout import INSTRUCTIONS, OVERALL_GRADE, QUALIFICATIONS, Builder
+from tools.build_layout import DEGREE_ROWS, INSTRUCTIONS, OVERALL_GRADE, QUALIFICATIONS, Builder
 from tools.generate import build, convert_ods, load_config
 from tools.populate import load_applicant, populate, table_fields, workbook_paths
 from tools.populate import main as populate_main
@@ -318,7 +318,7 @@ class PopulationTests(unittest.TestCase):
         bad["sections"]["Degrees"][0]["Misspelt field"] = 1
         variants.append(bad)
         bad = applicant()
-        bad["sections"]["Degrees"] *= 9
+        bad["sections"]["Degrees"] *= DEGREE_ROWS + 1
         variants.append(bad)
         bad = applicant()
         bad["sections"]["Degrees"][0]["Enrolment date"] = "2020-09"

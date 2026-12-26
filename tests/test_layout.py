@@ -523,7 +523,8 @@ class LayoutTests(unittest.TestCase):
             (3, None, 2, 4, "Institutional GPA", "Complete overall grade scale"),
             (3, 0, 5, 4, "Institutional GPA", "Invalid overall grade pass threshold"),
             (3, 0, 2, 4, "", "Identify overall grade measure"),
-            (0, 1, 0, -1, "Lower is better", ""),
+            (0, -1, 0, 1, "Weighted average", ""),
+            (1.3, 5, 4, 1, "Lower is better", ""),
             (2, 1, None, 5, "Lower is better; passing threshold not documented", ""),
         ]
         for r, (grade, low, threshold, high, details, _) in enumerate(cases, 10):
@@ -554,12 +555,13 @@ class LayoutTests(unittest.TestCase):
             for field, value in values.items():
                 degree[f"{d[field]}{r}"] = value
         exam["B10"], exam["C10"] = "Test exam", "D001"
-        degree["C17"] = "Not a qualification"
+        exam["B11"], exam["C11"] = "Exam of the last degree", "D009"
+        degree["C18"] = "Not a qualification"
         wb.save(path)
         result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
         for r, case in enumerate(cases, 10):
             actual = result["Degrees"][f"{d['Check']}{r}"].value or ""
-            if r == 17:
+            if r == 18:
                 self.assertIn("Invalid choice: Qualification level", actual)
                 continue
             self.assertNotIn("Invalid choice: Qualification level", actual)
@@ -569,6 +571,8 @@ class LayoutTests(unittest.TestCase):
                 self.assertEqual(actual, "")
         self.assertEqual(result["Exams"][f"{e['Scale maximum']}10"].value, 30)
         self.assertEqual(result["Exams"][f"{e['Pass threshold']}10"].value, 18)
+        self.assertEqual(result["Exams"][f"{e['Hours per credit']}11"].value, 25)
+        self.assertNotIn("degree", result["Exams"][f"{e['Check']}11"].value)
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
     def test_formulas_recalculate_as_designed(self):
