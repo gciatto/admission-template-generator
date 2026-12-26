@@ -77,6 +77,9 @@ def applicant():
                     "Credits": 3,
                     "Grading system": "Pass/fail",
                     "Grade": "Pass",
+                    "Scale minimum": "N/A",
+                    "Pass threshold": "N/A",
+                    "Scale maximum": "None",
                     "Exam type": "Other",
                     "Other details": "Non-numeric proficiency assessment",
                     "Honours": "No",
@@ -253,7 +256,7 @@ class PopulationTests(unittest.TestCase):
                 original, result = openpyxl.load_workbook(template), openpyxl.load_workbook(target)
                 fields, _, _ = table_fields(result["Exams"])
                 self.assertEqual(result["Exams"].cell(10, fields["Grade"]).value, 0)
-                self.assertIsNone(result["Exams"].cell(11, fields["Scale maximum"]).value)
+                self.assertEqual(result["Exams"].cell(11, fields["Scale maximum"]).value, "None")
                 self.assertEqual(
                     result["Applicant info & summary"]["B10"].value.date(), date(2000, 1, 2)
                 )

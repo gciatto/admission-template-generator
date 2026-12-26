@@ -294,6 +294,9 @@ sections:
     Credits: 3
     Grading system: Pass/fail
     Grade: Pass
+    Scale minimum: N/A
+    Pass threshold: N/A
+    Scale maximum: N/A
     Exam type: Business or Management
     Honours: N/A
   - Exam title: CURRICULAR INTERNSHIP
@@ -302,6 +305,9 @@ sections:
     Credits: 12
     Grading system: Pass/fail
     Grade: Pass
+    Scale minimum: N/A
+    Pass threshold: N/A
+    Scale maximum: N/A
     Exam type: Business or Management
     Honours: N/A
   Work experience:

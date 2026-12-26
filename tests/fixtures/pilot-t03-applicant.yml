@@ -672,6 +672,9 @@ sections:
     Credits: 2
     Grading system: Pass/fail
     Grade: Pass
+    Scale minimum: N/A
+    Pass threshold: N/A
+    Scale maximum: N/A
     Honours: 'No'
     Exam type: Business or Management
     Other details: Date not on transcript; estimated as the end of the semester.

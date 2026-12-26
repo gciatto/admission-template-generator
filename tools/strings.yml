@@ -339,15 +339,18 @@ instructions:
 
         * Pass/fail = a binary scale where only two values are possible: Pass or Fail.
         e.g. "Idoneità" in Italy, or ungraded entries in the transcript.
+        There is no scale: leave N/A (or None) as minimum, passing threshold and maximum.
 
         * Letter grade = a scale where grades are letters, e.g. A, B, C, D, E, F.
         The passing threshold is the lowest letter that is considered passing.
         E.g. in some countries, A is the maximum, F is the minimum, and D is the passing threshold.
+        Enter all three as text.
 
         * Attendance only = a scale where the only possible value is Attended.
         No actual grading is done, but the transcript may report that you attended/performed some activity/duty.
+        There is no scale here either: leave N/A (or None).
 
-        * Other = anything else. The scale minimum, passing threshold and maximum are optional and free-form.
+        * Other = anything else. The scale minimum, passing threshold and maximum may be numbers or text, but all three are required.
         Explain the system in 'Other details'.
 
         If a single exam is graded differently from the rest of the degree, change its grading system in 'Exams':
@@ -551,7 +554,7 @@ degrees:
         - *other
       hint: >-
         How most exams of this degree are graded. Italy: Numeric (higher is better).
-        No exams: select None. The three exam scale columns take a number or None or N/A; with Other they are optional.
+        No exams: select None. The exam scale columns: numbers if Numeric; text if Letter grade; anything if Other; N/A or None if Pass/fail or Attendance only.
     other_details:
       header: &other_details Other details
       example: Weighted exam average, /30, higher is better; official transcript.
@@ -605,8 +608,8 @@ exams:
       header: Grading system
       options: *grading_systems
       hint: >-
-        Copied from the previous exam, or from the degree when Degree ID changes. Numeric: fill the
-        three scale columns. Letter: use your institution's symbols. Otherwise they may be blank.
+        Copied from the previous exam, or from the degree when Degree ID changes. Scale columns: numbers
+        if Numeric; text if Letter grade; anything if Other; N/A or None if Pass/fail or Attendance only.
     grade:
       header: Grade
       example: 28
@@ -660,6 +663,9 @@ exams:
     grade_pass: "Grade must be Pass or Fail; "
     grade_attended: "Grade must be Attended; "
     grade_letter: "Grade must be a letter grade; "
+    scale_any: "Enter scale minimum, threshold and maximum; "
+    scale_text: "Enter scale minimum, threshold and maximum as text; "
+    scale_none: "Enter N/A or None as scale minimum, threshold and maximum; "
 
 work_experience:
   name: Work experience

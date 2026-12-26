@@ -60,6 +60,8 @@ SIDES = ("left", "right", "top", "bottom")
 OTHER = WORKBOOK["other"]
 GRADING_SYSTEMS = STRINGS["degrees"]["columns"]["exam_grading_system"]["options"]
 PASS_FAIL = GRADING_SYSTEMS[2]
+LETTER = GRADING_SYSTEMS[3]
+NO_SCALE = (PASS_FAIL, GRADING_SYSTEMS[4])  # systems without a scale
 GRADUATED, GRADUATING = STRINGS["degrees"]["columns"]["status"]["options"]
 YES, NO = STRINGS["work_experience"]["columns"]["ongoing"]["options"]
 NONE_ANSWERS = WORKBOOK["none_answers"]
@@ -130,7 +132,30 @@ CONDITIONAL_MESSAGES = {
 
 def is_none(ref: str) -> str:
     """Formula: the cell holds None or N/A."""
-    return "OR(" + ",".join(f'{ref}="{a}"' for a in NONE_ANSWERS) + ")"
+    return is_one_of(ref, NONE_ANSWERS)
+
+
+def is_one_of(ref: str, values: Sequence[str]) -> str:
+    """Formula: the cell holds one of the values."""
+    return "OR(" + ",".join(f'{ref}="{v}"' for v in values) + ")"
+
+
+def scale_kind_check(system: str, scale: Sequence[str], blank: str) -> str:
+    """Formula: Other takes any scale, letter grades one in text, systems without a scale None or N/A.
+
+    blank: TRUE to accept empty cells, FALSE to report them.
+    """
+    msg = STRINGS["exams"]["checks"]
+
+    def unless(valid: Callable[[str], str], message: str) -> str:
+        ok = ",".join(f'IF({c}="",{blank},{valid(c)})' for c in scale)
+        return f'IF(AND({ok}),"","{message}")'
+
+    return (
+        f"""IF({system}="{OTHER}",{unless(lambda c: "TRUE", msg["scale_any"])},"""
+        f"""IF({system}="{LETTER}",{unless(lambda c: f"ISTEXT({c})", msg["scale_text"])},"""
+        f'IF({is_one_of(system, NO_SCALE)},{unless(is_none, msg["scale_none"])},"")))'
+    )
 
 
 def sheet_ref(name: str) -> str:
@@ -571,14 +596,34 @@ class Builder:
                         blank = f'$B{r}="",{prev}=""'
                         if x["type"] == "scale":
                             mode = m["exam_grading_system"]
-                            blank += f',AND(ISNUMBER({prev}),{mode}{r}<>"{GRADING_SYSTEMS[0]}",{mode}{r}<>"{GRADING_SYSTEMS[1]}")'
-                        s.put(f"{c}{r}", [[f'=IF(OR({blank}),"",{prev})']])
+                            # A scale suits another grading system only if both are numeric.
+                            now, before = f"{mode}{r}", f"{mode}{r - 1}"
+                            blank += (
+                                f",AND({now}<>{before},OR({is_none(prev)},AND(ISNUMBER({prev}),"
+                                f"NOT({is_one_of(now, GRADING_SYSTEMS[:2])}))))"
+                            )
+                        copied = f'IF(OR({blank}),"",{prev})'
+                        if x["type"] == "scale":
+                            no_scale = is_one_of(f"{mode}{r}", NO_SCALE)
+                            copied = f'IF(AND($B{r}<>"",{no_scale}),"{NONE_ANSWERS[1]}",{copied})'
+                        s.put(f"{c}{r}", [["=" + copied]])
                         continue
                     # Same degree as the row above: copy it; otherwise load the degree's value.
                     deg = next(t for t in self.tables if t["sheet"] == self.names["degrees"])
                     d, degrees = deg["map"][inherit], sheet_ref(self.names["degrees"])
                     src = f"INDEX({degrees}!${d}${deg['start']}:${d}${deg['end']},MATCH($C{r},DegreeIDs,0))"
-                    linked = f'IFERROR(IF(OR({src}="",{is_none(src)}),"",{src}),"")'
+                    unusable = f'{src}="",{is_none(src)}'
+                    if x["type"] == "scale":
+                        # The degree's numbers do not suit an exam graded with a non-numeric system.
+                        mode = f"${m['grading_system']}{r}"
+                        degree_mode = src.replace(
+                            f"${d}$", f"${deg['map']['exam_grading_system']}$"
+                        )
+                        unusable += (
+                            f",AND(ISNUMBER({src}),{mode}<>{degree_mode},"
+                            f"NOT({is_one_of(mode, GRADING_SYSTEMS[:2])}))"
+                        )
+                    linked = f'IFERROR(IF(OR({unusable}),"",{src}),"")'
                     if r > start:
                         same_mode = (
                             f",${m['grading_system']}{r}=${m['grading_system']}{r - 1}"
@@ -587,8 +632,7 @@ class Builder:
                         )
                         linked = f'IF(AND($C{r}=$C{r - 1},{prev}<>""{same_mode}),{prev},{linked})'
                     if x["type"] == "scale":
-                        mode = f"${m['grading_system']}{r}"
-                        linked = f'IF(AND(ISNUMBER({linked}),{mode}<>"{GRADING_SYSTEMS[0]}",{mode}<>"{GRADING_SYSTEMS[1]}"),"",{linked})'
+                        linked = f'IF({is_one_of(mode, NO_SCALE)},"{NONE_ANSWERS[1]}",{linked})'
                     s.put(f"{c}{r}", [[f'=IF(OR($B{r}="",$C{r}=""),"",{linked})']])
         s.borders(f"A{header}:{last}{end}")
         if "check" in m:
@@ -657,8 +701,6 @@ class Builder:
                         f'{v("other_details")}<>"")'
                     )
                     missing = f"AND({missing},NOT({exempt}))"
-                if section == "degrees" and x["key"].startswith("exam_") and x["type"] == "scale":
-                    missing = f'AND({missing},{v("exam_grading_system")}<>"{OTHER}")'
                 if section == "exams" and x["key"] == "honours":
                     missing = f'AND({missing},{v("grading_system")}<>"{PASS_FAIL}")'
                 if section == "other_activities" and x["key"] == "start_date":
@@ -895,7 +937,8 @@ class Builder:
             column(spec("exam_scale_maximum"), "scale", True),
             text(spec("other_details")),
         ]
-        self.checked_table(
+        exam_scale = ("exam_scale_minimum", "exam_pass_threshold", "exam_scale_maximum")
+        degree_meta = self.checked_table(
             "degrees",
             "Degrees",
             deg,
@@ -918,8 +961,19 @@ class Builder:
                     f'"{dc["hours_per_credit"]}","")'
                 ),
                 lambda r, m, v: self.overall_grade_check(v),
+                # Blank bounds are already reported as missing.
+                lambda r, m, v: scale_kind_check(
+                    v("exam_grading_system"), [v(k) for k in exam_scale], "TRUE"
+                ),
             ],
         )
+        for field in exam_scale:
+            c, check_col = degree_meta["map"][field], degree_meta["map"]["check"]
+            asked = ",".join(
+                f'ISNUMBER(SEARCH("{exams["checks"][k].strip()}",${check_col}10))'
+                for k in ("scale_text", "scale_none")
+            )
+            sh[names["degrees"]].conditional.append((f"{c}10:{c}17", f"OR({asked})", False))
         spec = specs("exams")
         degree_ids = choice(spec("degree_id"), True)
         degree_ids["ref"] = "DegreeIDs"
@@ -938,7 +992,7 @@ class Builder:
             ),
             choice(spec("grading_system"), True),
             text(spec("grade"), True),
-            # Checked only for grading systems that use a scale; marked to encourage filling.
+            # Always required, but what they must hold depends on the grading system.
             column(spec("scale_minimum"), "scale", False, mark=True),
             column(spec("pass_threshold"), "scale", False, mark=True),
             column(spec("scale_maximum"), "scale", False, mark=True),
@@ -992,6 +1046,7 @@ class Builder:
             f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}",{grade}<>"{grades["fail"]}"),"{msg["grade_pass"]}","")',
             f'IF(AND({system}="{attendance}",{grade}<>"",{grade}<>"{grades["attended"]}"),"{msg["grade_attended"]}","")',
             f'IF(AND({system}="{letter}",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"{msg["grade_letter"]}","")',
+            scale_kind_check(system, (low, threshold, high), "FALSE"),
         ]
         return "&".join(terms)
 

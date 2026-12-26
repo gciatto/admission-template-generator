@@ -402,18 +402,24 @@ class LayoutTests(unittest.TestCase):
             ("Numeric (higher is better)", 28, None, 18, 30, "Complete numeric scale"),
             ("Numeric (higher is better)", 17, 0, 18, 30, ""),
             ("Numeric (lower is better)", 5, 1, 4, 5, ""),
-            ("Pass/fail", "Pass", None, None, None, ""),
-            ("Pass/fail", 1, None, None, None, "Grade must be Pass or Fail"),
-            ("Pass/fail", "Pass", 0, 1, 1, ""),
-            ("Pass/fail", "Fail", None, None, None, ""),
-            ("Letter grade", "A+", None, None, None, ""),
+            ("Pass/fail", "Pass", "N/A", "None", "N/A", ""),
+            ("Pass/fail", "Pass", None, "N/A", "N/A", "Enter N/A or None as scale"),
+            ("Pass/fail", 1, "N/A", "N/A", "N/A", "Grade must be Pass or Fail"),
+            ("Pass/fail", "Pass", 0, 1, 1, "Enter N/A or None as scale"),
+            ("Pass/fail", "Fail", "N/A", "N/A", "N/A", ""),
+            ("Letter grade", "A+", "E", None, "A+", "maximum as text"),
+            ("Letter grade", "A+", 0, 2, 4, "maximum as text"),
             ("Letter grade", "A+", "E", "C", "A+", ""),
-            ("Letter grade", "W", None, None, None, ""),
-            ("Letter grade", "F", None, None, None, ""),
-            ("Letter grade", "28", None, None, None, "Grade must be a letter grade"),
-            ("Attendance only", "Attended", None, None, None, ""),
-            ("Attendance only", "A", None, None, None, "Grade must be Attended"),
-            ("Other", "Distinction", None, None, None, ""),
+            ("Letter grade", "W", "F", "D", "A", ""),
+            ("Letter grade", "F", "F", "D", "A", ""),
+            ("Letter grade", "28", "F", "D", "A", "Grade must be a letter grade"),
+            ("Attendance only", "Attended", "N/A", "N/A", "N/A", ""),
+            ("Attendance only", "Attended", None, None, None, "Enter N/A or None as scale"),
+            ("Attendance only", "A", "N/A", "N/A", "N/A", "Grade must be Attended"),
+            ("Other", "Distinction", "Poor", "Fair", "Distinction", ""),
+            ("Other", "Distinction", 1, 2, 3, ""),
+            ("Other", "Distinction", 1, "Fair", "N/A", ""),
+            ("Other", "Distinction", 1, None, 3, "Enter scale minimum, threshold and maximum;"),
             ("Numeric (higher is better)", 0, -10, 0, 10, ""),
             ("Numeric (higher is better)", 30, 0, 18, 30, ""),
             ("Numeric (lower is better)", 4, 1, 4, 5, ""),
@@ -617,7 +623,7 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(ex[e["Scale maximum"] + "11"].value, 30)
         self.assertEqual(ex[e["Grading system"] + "10"].value, "Numeric (higher is better)")
         for field in ("Scale minimum", "Pass threshold", "Scale maximum"):
-            self.assertFalse(ex[e[field] + "12"].value)
+            self.assertEqual(ex[e[field] + "12"].value, "N/A")
         self.assertEqual(ex[e["Scale minimum"] + "13"].value, 0)
         self.assertEqual(ex[e["Scale maximum"] + "13"].value, 110)
         self.assertEqual(ex["K17"].value, 50)
@@ -684,15 +690,33 @@ class LayoutTests(unittest.TestCase):
                 self.assertIn("ISFORMULA", rules[f"{h[field]}10"][0])
 
     @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
-    def test_other_grading_and_pass_fail_honours_relax_requirements(self):
+    def test_grading_systems_decide_what_the_scale_and_honours_require(self):
         path = build(CONFIG, self.root / "input")
         wb = openpyxl.load_workbook(path)
         degrees, exams = wb["Degrees"], wb["Exams"]
         d, e = headers(degrees), headers(exams)
         for r, system in ((10, "Other"), (11, "Numeric (higher is better)")):
             degrees[f"B{r}"], degrees[f"{d['Exam grading system']}{r}"] = "Degree", system
-        for field in ("Exam scale minimum", "Exam pass threshold", "Exam scale maximum"):
+        scale = ("Exam scale minimum", "Exam pass threshold", "Exam scale maximum")
+        for field in scale:
             degrees[f"{d[field]}11"] = None
+        systems = ("Pass/fail", "Letter grade", "Letter grade", "Attendance only")
+        for r, system in enumerate(systems, 12):
+            degrees[f"B{r}"], degrees[f"{d['Exam grading system']}{r}"] = "Degree", system
+        for field, value in zip(scale, ("F", "D", "A")):
+            degrees[f"{d[field]}14"] = value
+            degrees[f"{d[field]}15"] = 1
+            degrees[f"{d[field]}16"] = 7
+        for r in (16, 17):
+            degrees[f"B{r}"], degrees[f"{d['Exam grading system']}{r}"] = "Degree", "Other"
+        # An Other exam ignores a numeric degree's scale, then carries its own numbers forward.
+        exam_scale = [e[k] for k in ("Scale minimum", "Pass threshold", "Scale maximum")]
+        for r, degree in ((15, "D002"), (16, "D002"), (17, "D002"), (18, "D007")):
+            exams[f"B{r}"], exams[f"C{r}"] = "Exam", degree
+            exams[f"{e['Grading system']}{r}"] = "Other"
+        degrees[f"{d['Exam scale maximum']}11"] = 30
+        for c in exam_scale:
+            exams[f"{c}16"] = 5
         honours = e["Honours"]
         for r, system in ((10, "Pass/fail"), (11, "Pass/fail"), (12, "Pass/fail")):
             exams[f"B{r}"], exams[f"{e['Grading system']}{r}"] = "Exam", system
@@ -703,7 +727,26 @@ class LayoutTests(unittest.TestCase):
         wb.save(path)
         result = openpyxl.load_workbook(self.recalculate(path) / path.name, data_only=True)
         degrees, exams = result["Degrees"], result["Exams"]
-        self.assertNotIn("Missing Exam scale", degrees[f"{d['Check']}10"].value)
+        self.assertIn("Missing Exam scale minimum", degrees[f"{d['Check']}10"].value)
+        # No scale: N/A by default. It is not carried forward to a system that has a scale.
+        self.assertEqual([degrees[f"{d[f]}12"].value for f in scale], ["N/A"] * 3)
+        self.assertFalse(any(degrees[f"{d[f]}13"].value for f in scale))
+        checks = {r: degrees[f"{d['Check']}{r}"].value for r in range(12, 16)}
+        self.assertNotIn("Exam scale", checks[12])
+        self.assertIn("Missing Exam scale minimum", checks[13])
+        for r in (12, 14):
+            self.assertNotIn("scale minimum, threshold", checks[r])
+        self.assertIn("Enter N/A or None as scale", checks[15])
+        self.assertEqual([degrees[f"{d[f]}17"].value for f in scale], [7] * 3)
+        self.assertNotIn(
+            "scale minimum",
+            degrees[f"{d['Check']}16"].value.lower().replace("overall grade scale minimum", ""),
+        )
+        self.assertFalse(any(exams[f"{c}15"].value for c in exam_scale))
+        self.assertIn("Enter scale minimum", exams[f"{e['Check']}15"].value)
+        self.assertEqual([exams[f"{c}17"].value for c in exam_scale], [5] * 3)
+        self.assertEqual([exams[f"{c}18"].value for c in exam_scale], [7] * 3)
+        self.assertNotIn("Enter scale", exams[f"{e['Check']}17"].value)
         self.assertIn("Missing Exam scale minimum", degrees[f"{d['Check']}11"].value)
         self.assertEqual(exams[f"{honours}10"].value, "N/A")
         self.assertEqual(exams[f"{honours}14"].value, "No")
