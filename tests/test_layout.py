@@ -711,6 +711,14 @@ class LayoutTests(unittest.TestCase):
             self.assertNotIn("Honours", exams[f"{e['Check']}{r}"].value)
         self.assertIn("Missing Honours", exams[f"{e['Check']}13"].value)
 
+    def test_incomplete_status_is_highlighted_as_an_error(self):
+        wb = openpyxl.load_workbook(build(CONFIG, self.root))
+        for sheet in wb:
+            if sheet.tables:
+                rules = sheet.conditional_formatting["B5"]
+                self.assertIn('B5="Incomplete"', rules[0].formula[0])
+                self.assertEqual(rules[0].dxf.fill.bgColor.rgb, "FFFCE3E3")
+
     def test_frozen_headers_leave_room_for_input_rows(self):
         for config in (CONFIG, CONFIG.with_name("computer-science-engineering-ies.yml")):
             for sheet in openpyxl.load_workbook(build(config, self.root)):

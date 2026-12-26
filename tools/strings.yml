@@ -29,7 +29,7 @@ workbook:
     options: [Incomplete, Completed, Deliberately empty]
     guide: >-
       Choose Completed when done or Deliberately empty if you have nothing to declare.
-      Until then, leave Incomplete. Type in yellow cells and avoid cutting, bulk pasting or changing formats.
+      Until then, Incomplete stays red. Type in yellow cells and avoid cutting, bulk pasting or changing formats.
   id_hint: Automatic ID.
   check:
     header: Check

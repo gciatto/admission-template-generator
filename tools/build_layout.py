@@ -723,6 +723,7 @@ class Builder:
         s.fmt("B5", fill=INPUT)
         s.unlocked.append("B5")
         s.validate("B5", {"type": "list", "f1": self.add_list(status["options"])})
+        s.conditional.append(("B5", f'OR(B5="",B5="{status["options"][0]}")', False))
         s.merge("C5:H5")
         s.put("C5", [[status["guide"]]])
         s.fmt("C5:H5", fill=GUIDE, wrap=True, v="center")
