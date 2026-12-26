@@ -4,6 +4,13 @@ programme:
   institution: Alma Mater Studiorum — Università di Bologna
   academic_year: '2027/28'
   language_skills: disabled
+  # From section 3.3 of the call for applications (2026/27): check it against each new call.
+  extra_instructions:
+  - title: Submit proof of your English level (B2 or higher)
+    text: >-
+      English at CEFR level B2 or higher is an admission requirement: you must meet it by the deadline of
+      the selection you apply for. This workbook has no language sheet, so upload the proof on SOL,
+      together with other required documents.
   topics:
   - computer science
   - business

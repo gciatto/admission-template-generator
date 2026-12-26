@@ -66,6 +66,8 @@ exam_sectors:
   Replace the former boolean `language_skills` values with `all` / `disabled`.
   The example populator maps English records to English proficiency, omits other
   languages and disabled self-assessments, and reports each omission.
+- Optional `extra_instructions` adds programme-specific steps, each with a `title` and a
+  `text`, to the Instructions sheet, before the final checks. Sheets they name get links.
 - Optional `institution`, `url` and `deadline` customize the landing page and application
   date. Use an ISO date for the deadline, e.g. `'2027-05-20'`. Optional `colors`
   customize the palette and tabs; quote hex values such as `'#FFF2A6'`.

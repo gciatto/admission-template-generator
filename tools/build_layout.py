@@ -434,6 +434,9 @@ class Builder:
             for k, t in zip(SECTIONS, TABS.split())
             if k != "language_skills" or mode != "disabled"
         }
+        # Programme-specific steps go before the last two (check, submit), which no sheet links to.
+        steps, extra = INSTRUCTIONS["steps"], config["programme"].get("extra_instructions", [])
+        self.steps: list[dict[str, Any]] = [*steps[:-2], *extra, *steps[-2:]]
         self.lists: dict[tuple[str, ...], tuple[str, str]] = {}
         self.tables: list[dict[str, Any]] = []
         self.countries = json.loads(FILE_COUNTRIES.read_text(encoding="utf-8")) + [OTHER]
@@ -1462,7 +1465,7 @@ class Builder:
         top = STEPS_HEADER
         title_width = ins.widths["A"] - 2
         text_width = sum(ins.widths[c] for c in "BCDE")
-        steps = INSTRUCTIONS["steps"]
+        steps = self.steps
         for i, step in enumerate(steps, 1):
             title = f"{i}. {step['title']}"
             text = step["text"].replace("{topics}", ", ".join(self.config["programme"]["topics"]))
@@ -1488,7 +1491,7 @@ class Builder:
                 continue
             steps = [
                 (STEPS_HEADER + i, step["title"])
-                for i, step in enumerate(INSTRUCTIONS["steps"], 1)
+                for i, step in enumerate(self.steps, 1)
                 if section in step.get("sheets", [])
             ]
             if not steps:
@@ -1516,7 +1519,7 @@ class Builder:
         link = {"color": LINK, "underline": "single"}
         ins = self.sheets[self.names["instructions"]]
         ins.links.append(("A3", f"'{APPLICANT_INFO}'!A1", APPLICANT_INFO))
-        for r in range(STEPS_HEADER + 1, STEPS_HEADER + 1 + len(INSTRUCTIONS["steps"])):
+        for r in range(STEPS_HEADER + 1, STEPS_HEADER + 1 + len(self.steps)):
             for i, name in enumerate(self.mentioned(ins.values[r, 2], ins.name), 5):
                 ref = f"{col(i)}{r}"
                 ins.put(ref, [[name]])
@@ -1538,7 +1541,7 @@ class Builder:
                     continue
                 cell = "A1"
                 if targets[0] == ins.name:
-                    for i, step in enumerate(INSTRUCTIONS["steps"], 1):
+                    for i, step in enumerate(self.steps, 1):
                         if step["title"] in text:
                             cell = f"B{STEPS_HEADER + i}"
                 s.links.append((f"{col(c - 1)}{r}", f"'{targets[0]}'!{cell}", targets[0]))

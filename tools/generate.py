@@ -90,6 +90,7 @@ def load_config(path):
             "topics",
             "language_skills",
             "language_self_assessment",
+            "extra_instructions",
         },
         "programme",
     )
@@ -117,6 +118,12 @@ def load_config(path):
     require(isinstance(topics, list) and bool(topics), "programme.topics must be a non-empty list")
     for topic in topics:
         string(topic, "programme.topics entry", 120)
+    extra = programme.get("extra_instructions", [])
+    require(isinstance(extra, list), "programme.extra_instructions must be a list")
+    for step in extra:
+        keys(step, {"title", "text"}, "programme.extra_instructions")
+        string(step.get("title"), "programme.extra_instructions.title", 250)
+        string(step.get("text"), "programme.extra_instructions.text", 4000)
     if "deadline" in programme:
         programme["deadline"] = date.fromisoformat(str(programme["deadline"]))
     for field in ("degree_classes", "exam_sectors"):

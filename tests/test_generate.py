@@ -256,6 +256,29 @@ class GeneratorTests(unittest.TestCase):
         cfg["programme"].pop("language_skills")
         self.assertNotIn("Language skills", Builder(cfg).build().sheetnames)
 
+    def test_extra_instructions_precede_the_final_steps(self):
+        self.assertIn("B2", self.config["programme"]["extra_instructions"][0]["text"])
+        extra = [{"title": "Sample step", "text": "Report it in Exams."}]
+        self.config["programme"]["extra_instructions"] = extra
+        sheet = Builder(self.config).build()["Instructions"]
+        titles = [str(c.value) for c in sheet["A"][9:] if c.value]
+        self.assertEqual(
+            [t.split(". ", 1)[1].split(" (")[0] for t in titles[-3:]],
+            ["Sample step", "Check before submitting", "Save and submit"],
+        )
+        row = 9 + len(titles) - 2
+        self.assertEqual(sheet[f"B{row}"].value, "Report it in Exams.")
+        self.assertEqual(sheet[f"F{row}"].value, "Exams")
+        isi = load_config(ROOT / "programmes/computer-science-engineering-ies.yml")
+        self.assertNotIn(
+            "B2 or higher", str([c.value for c in Builder(isi).build()["Instructions"]["A"]])
+        )
+        for bad in ("text", [{"title": "No text"}], [{"title": "=1", "text": "x"}]):
+            cfg = deepcopy(self.config)
+            cfg["programme"]["extra_instructions"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                load_config(self.write_config(cfg))
+
     def test_instruction_rows_allow_explicit_breaks_and_long_headings(self):
         self.assertEqual(wrapped_height("one\n\ntwo", 170), 48)
         self.assertGreater(wrapped_height("word " * 50, 48), wrapped_height("word " * 50, 170))
