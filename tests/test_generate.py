@@ -263,7 +263,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertLess(ws.row_dimensions[legend.row].height, 65)
         self.assertIsNone(ws["A5"].value)
         self.assertEqual(ws["A6"].value, "Colour legend")
-        self.assertIn("A6:E6", ws.merged_cells)
+        self.assertIn("A6:I6", ws.merged_cells)
         self.assertEqual(legend.coordinate, "A7")
         self.assertEqual(ws["A9"].value, "Instructions")
         for row in ws:
@@ -277,11 +277,13 @@ class GeneratorTests(unittest.TestCase):
         instructions = wb["Instructions"]
         info = wb["Applicant info & summary"]
         self.assertEqual(wb.active, instructions)
-        for sheet in (instructions, info):
+        legends = [wb[n] for n in wb.sheetnames if n.startswith("Legend")]
+        for sheet in (instructions, info, *legends):
             width = sum(c.width for c in sheet.column_dimensions.values())
-            # At the saved zoom, leave room for row labels in a 1,100 px worksheet area.
-            zoom = sheet.sheet_view.zoomScale or 100
-            self.assertLessEqual(width * 7 * zoom / 100, 1050)
+            # Fill a 1,366 px wide screen, less row labels and scroll bar, at 100% zoom.
+            self.assertEqual(sheet.sheet_view.zoomScale, 100)
+            self.assertLessEqual(width * 7, 1300)
+            self.assertGreater(width * 7, 1250)
         self.assertEqual(wb.sheetnames[1], info.title)
         self.assertEqual(info.sheet_properties.tabColor.rgb[-6:], "FFFFFF")
         self.assertEqual(info["A5"].value, "Applicant details")

@@ -74,6 +74,8 @@ REFERENCE_CELL = "B14"
 APPLICANT_INFO = STRINGS["applicant_info"]["name"]
 SUMMARY_HEADER = 19
 STEPS_HEADER = 9
+# Sheets read at 100% zoom fill a 1366 px wide screen: about 1,300 px, 7 per width unit.
+FULL_WIDTH = 185
 PERSONAL_CHECK_CELL = f"E{SUMMARY_HEADER + 1}"
 REFERENCE = f"'{APPLICANT_INFO}'!${REFERENCE_CELL[0]}${REFERENCE_CELL[1:]}"
 OVERALL_GRADE = STRINGS["degrees"]["columns"]["overall_grade"]["header"]
@@ -774,13 +776,13 @@ class Builder:
             s.fmt(f"A6:{last}6", fill=HEADER, font={"bold": True, "color": "FFFFFF"}, height=34)
             s.fmt(f"A7:A{6 + n}", font={"bold": True})
             widths = {
-                "type": 23,
+                "type": 25,
                 "codes": 15,
                 "former": 13,
-                "english": 31,
-                "italian": 31,
-                "guide": 63,
+                "english": 34,
+                "italian": 34,
             }
+            widths["guide"] = FULL_WIDTH - sum(widths[k] for k in keys if k != "guide")
             s.widths.update({col(i): widths[k] for i, k in enumerate(keys)})
             for r, row in enumerate(table, 7):
                 # Slightly narrower than the column, as a margin against clipped lines.
@@ -797,7 +799,7 @@ class Builder:
         details = INSTRUCTIONS["applicant_details"]
         head = details["headers"]
         p = self.sheets[APPLICANT_INFO]
-        p.widths.update(A=24, B=29, C=14, D=16, E=29, F=19, G=20, H=20)
+        p.widths.update(A=26, B=32, C=15, D=17, E=32, F=21, G=21, H=21)
         heading(p, STRINGS["applicant_info"]["title"], STRINGS["applicant_info"]["note"])
         p.merge("A5:H5")
         p.put("A5", [[details["title"]]])
@@ -1333,13 +1335,15 @@ class Builder:
 
     def instructions(self) -> None:
         ins = self.sheets[self.names["instructions"]]
-        heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="E")
-        ins.widths.update(dict.fromkeys("ABCDE", 20.4))
+        heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="I")
+        # A: step titles; B-E: step texts, always merged; F-I: links to sheets. B-E differ in width
+        # so that the colour legend can split the whole table into five similar parts.
+        ins.widths.update(A=23, B=14, C=37, D=37, E=22, F=13, G=13, H=13, I=13)
         for row, title in (
             (6, INSTRUCTIONS["colours_title"]),
             (STEPS_HEADER, INSTRUCTIONS["steps_title"]),
         ):
-            ref = f"A{row}:E{row}"
+            ref = f"A{row}:{'I' if row == 6 else 'E'}{row}"
             ins.merge(ref)
             ins.put(f"A{row}", [[title]])
             ins.fmt(
@@ -1349,8 +1353,8 @@ class Builder:
                 height=25,
             )
         top = 7
-        for c, (key, fill) in zip(
-            "ABCDE",
+        for (c, end), (key, fill) in zip(
+            (("A", "B"), ("C", "C"), ("D", "D"), ("E", "F"), ("G", "I")),
             (
                 ("input", INPUT),
                 ("guidance", GUIDE),
@@ -1360,17 +1364,21 @@ class Builder:
             ),
         ):
             label = INSTRUCTIONS["colours"][key]
+            ref = f"{c}{top}:{end}{top}"
+            if c != end:
+                ins.merge(ref)
+            width = sum(ins.widths[x] for x in "ABCDEFGHI" if c <= x <= end)
             ins.put(f"{c}{top}", [[label]])
             ins.fmt(
-                f"{c}{top}",
+                ref,
                 fill=fill,
                 font={"name": "Arial", "size": 10, "bold": True},
                 h="center",
                 v="center",
                 wrap=True,
-                height=max(ins.heights.get(top, 0), wrapped_height(label, ins.widths[c], 10)),
+                height=max(ins.heights.get(top, 0), wrapped_height(label, width, 10)),
             )
-        ins.borders(f"A{top}:E{top}")
+        ins.borders(f"A{top}:I{top}")
         top = STEPS_HEADER
         title_width = ins.widths["A"] - 2
         text_width = sum(ins.widths[c] for c in "BCDE")
@@ -1428,16 +1436,13 @@ class Builder:
         link = {"color": LINK, "underline": "single"}
         ins = self.sheets[self.names["instructions"]]
         ins.links.append(("A3", f"'{APPLICANT_INFO}'!A1", APPLICANT_INFO))
-        last = 5
         for r in range(STEPS_HEADER + 1, STEPS_HEADER + 1 + len(INSTRUCTIONS["steps"])):
             for i, name in enumerate(self.mentioned(ins.values[r, 2], ins.name), 5):
                 ref = f"{col(i)}{r}"
                 ins.put(ref, [[name]])
                 ins.fmt(ref, font={"size": 10, **link}, wrap=True, v="center")
                 ins.links.append((ref, f"'{name}'!A1", name))
-                last = max(last, i)
-        header = f"F{STEPS_HEADER}:{col(last)}{STEPS_HEADER}"
-        ins.widths.update({col(i): 12 for i in range(5, last + 1)})
+        header = f"F{STEPS_HEADER}:I{STEPS_HEADER}"
         ins.merge(header)
         ins.put(f"F{STEPS_HEADER}", [[WORKBOOK["instruction_links"]["sheets"]]])
         ins.fmt(header, fill=HEADER, font={"bold": True, "color": "FFFFFF"}, h="center", v="center")
@@ -1577,8 +1582,8 @@ class Builder:
                 )
             view = ws.sheet_view
             view.showGridLines = False
-            # Tables need the width; the instructions are read at full size.
-            zoom = 100 if s.name == self.names["instructions"] else 85
+            # Tables need the width; the other sheets are read at full size.
+            zoom = 85 if s.tables else 100
             view.zoomScale = view.zoomScaleNormal = zoom
             if s.freeze:
                 x = 0 if s.name in FREEZE_ROWS_ONLY else 2
