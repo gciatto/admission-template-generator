@@ -423,6 +423,10 @@ class LayoutTests(unittest.TestCase):
             ("Numeric (higher is better)", 0, -10, 0, 10, ""),
             ("Numeric (higher is better)", 30, 0, 18, 30, ""),
             ("Numeric (lower is better)", 4, 1, 4, 5, ""),
+            ("Numeric (lower is better)", 1, 7, 4, 1, ""),
+            ("Numeric (lower is better)", 8, 7, 4, 1, "Grade outside range"),
+            ("Numeric (lower is better)", 1, 7, 8, 1, "Invalid numeric scale"),
+            ("Numeric (lower is better)", 1, 1, 1, 1, "Invalid numeric scale"),
             ("Numeric (higher is better)", 28, "zero", 18, 30, "Complete numeric scale"),
         ]
         for r, (system, grade, low, threshold, high, _expected) in enumerate(cases, 10):
@@ -519,7 +523,7 @@ class LayoutTests(unittest.TestCase):
             (3, None, 2, 4, "Institutional GPA", "Complete overall grade scale"),
             (3, 0, 5, 4, "Institutional GPA", "Invalid overall grade pass threshold"),
             (3, 0, 2, 4, "", "Identify overall grade measure"),
-            (0, -1, 0, 1, "Weighted average", ""),
+            (0, 1, 0, -1, "Lower is better", ""),
             (2, 1, None, 5, "Lower is better; passing threshold not documented", ""),
         ]
         for r, (grade, low, threshold, high, details, _) in enumerate(cases, 10):
@@ -542,7 +546,9 @@ class LayoutTests(unittest.TestCase):
                 "Exam scale minimum": 0,
                 "Exam pass threshold": 18,
                 "Exam scale maximum": 30,
-                "Exam grading system": "Numeric (higher is better)",
+                "Exam grading system": "Numeric (lower is better)"
+                if details == "Lower is better"
+                else "Numeric (higher is better)",
                 "Other details": details,
             }
             for field, value in values.items():

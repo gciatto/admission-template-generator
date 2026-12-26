@@ -336,6 +336,7 @@ instructions:
 
         * Numeric (lower is better) = a numeric scale where lower values are better,
         e.g. 1–5 in some countries, where 1 is the best grade and 5 is the worst.
+        You may enter the scale in either order: minimum 1 and maximum 5, or minimum 5 and maximum 1.
 
         * Pass/fail = a binary scale where only two values are possible: Pass or Fail.
         e.g. "Idoneità" in Italy, or ungraded entries in the transcript.

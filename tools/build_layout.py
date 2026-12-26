@@ -1043,9 +1043,12 @@ class Builder:
         numeric = f'OR({system}="{higher}",{system}="{lower}")'
         bounds = f"AND(ISNUMBER({low}),ISNUMBER({high}))"
         complete = f"AND({bounds},ISNUMBER({threshold}))"
+        # Where lower is better, a scale may be written from worst to best, e.g. 7 to 1.
+        least, most = f"MIN({low},{high})", f"MAX({low},{high})"
+        reversed_ = f'AND({low}>{high},{system}="{higher}")'
         terms = [
-            f'IF({numeric},IF({complete},IF(OR({low}>={high},{threshold}<{low},{threshold}>{high}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),"")',
-            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({bounds},IF(OR({grade}<{low},{grade}>{high}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
+            f'IF({numeric},IF({complete},IF(OR({low}={high},{reversed_},{threshold}<{least},{threshold}>{most}),"{msg["invalid_scale"]}",""),"{msg["incomplete_scale"]}"),"")',
+            f'IF(AND({numeric},{grade}<>""),IF(ISNUMBER({grade}),IF({bounds},IF(OR({grade}<{least},{grade}>{most}),"{msg["grade_outside"]}",""),""),"{msg["grade_numeric"]}"),"")',
             f'IF(AND({system}="{pass_fail}",{grade}<>"",{grade}<>"{grades["pass"]}",{grade}<>"{grades["fail"]}"),"{msg["grade_pass"]}","")',
             f'IF(AND({system}="{attendance}",{grade}<>"",{grade}<>"{grades["attended"]}"),"{msg["grade_attended"]}","")',
             f'IF(AND({system}="{letter}",{grade}<>"",OR(NOT(ISTEXT({grade})),IFERROR(ISNUMBER(VALUE({grade})),FALSE))),"{msg["grade_letter"]}","")',
@@ -1062,12 +1065,15 @@ class Builder:
             for k in ("overall_scale_minimum", "overall_pass_threshold", "overall_scale_maximum")
         )
         complete = f'AND(ISNUMBER({low}),ISNUMBER({high}),{low}<>"",{high}<>"")'
+        # As for exams, a scale where lower is better may be written from worst to best.
+        least, most = f"MIN({low},{high})", f"MAX({low},{high})"
+        reversed_ = f'AND({low}>{high},{v("exam_grading_system")}<>"{GRADING_SYSTEMS[1]}")'
         return (
             f'IF(OR({grade}="",{is_none(grade)}),"",'
             f'IF({v("other_details")}="","{msg["overall_measure"]}","")&'
-            f'IF({complete},IF({low}>={high},"{msg["overall_scale_invalid"]}",'
-            f'IF(OR({grade}<{low},{grade}>{high}),"{msg["overall_outside"]}","")),"{msg["overall_scale_incomplete"]}")&'
-            f'IF(AND({complete},{threshold}<>"",ISNUMBER({threshold})),IF(OR({threshold}<{low},{threshold}>{high}),"{msg["overall_threshold_invalid"]}",""),""))'
+            f'IF({complete},IF(OR({low}={high},{reversed_}),"{msg["overall_scale_invalid"]}",'
+            f'IF(OR({grade}<{least},{grade}>{most}),"{msg["overall_outside"]}","")),"{msg["overall_scale_incomplete"]}")&'
+            f'IF(AND({complete},{threshold}<>"",ISNUMBER({threshold})),IF(OR({threshold}<{least},{threshold}>{most}),"{msg["overall_threshold_invalid"]}",""),""))'
         )
 
     @staticmethod
