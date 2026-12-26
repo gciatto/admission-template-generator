@@ -41,6 +41,8 @@ workbook:
     broken: "Broken formulas in this row: undo the last cut or move, or see Correct or remove an entry in Instructions. "
   instruction_links:
     label: "See instructions:"
+    sheets: Go to sheet
+    language_sheet: language sheet  # as the instructions call it, whatever its name
 
 applicant_info:
   name: Applicant info & summary
@@ -207,7 +209,7 @@ instructions:
         give the outcome (passed, failed or withdrawn) in Other details. Keep unsuccessful attempts
         out of the earned total in Degrees.
 
-        * Most importantly, you should classify each reported degree and exam w.r.t. the degree and exam types defined in the respective legend sheets.
+        * Most importantly, you should classify each reported degree and exam w.r.t. the types defined in Legend - Degree types and Legend - Exam types.
         If you are unsure about the degree or exam type, select the closest one and explain your choice in the 'Other details' column.
         If no degree or exam type fits, select 'Other'.
         Exam types are set by the call, independently of degree types: an exam from an eligible degree may still be 'Other'.
@@ -237,7 +239,7 @@ instructions:
         and your transcript may report the scientific-disciplinary group (GSD) or sector (SSD) of each exam
         (e.g. INFO-01/A, formerly INF/01—corresponding to the exam type 'Computer Science or Engineering').
         These codes changed recently: look yours up in both the GSD (new) and SSD (old) columns of Legend - Exam types.
-        Use the Legend sheets to find the closest degree and exam type for your case,
+        Use Legend - Degree types and Legend - Exam types to find the closest degree and exam type for your case,
         and report them accordingly in the 'Degrees' and 'Exams' sheets.
         If none applies, select 'Other'. A degree class or an exam code that is not in the legend is always 'Other'.
 

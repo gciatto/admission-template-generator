@@ -2,6 +2,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -743,7 +744,7 @@ class LayoutTests(unittest.TestCase):
                 if sheet.title in ("Instructions", "Lists"):
                     continue
                 row = 5 if sheet.title.startswith("Legend") else 6
-                links = [c for c in sheet[row] if c.hyperlink]
+                links = [c for c in sheet[row] if c.hyperlink and re.match(r"B\d", c.value)]
                 self.assertTrue(links, sheet.title)
                 for cell in links:
                     target = cell.hyperlink.location.replace("'", "")
@@ -752,6 +753,47 @@ class LayoutTests(unittest.TestCase):
             grading = [c.value for c in wb["Degrees"][6] if c.hyperlink]
             titles = [wb["Instructions"][f"A{v[1:]}"].value for v in grading]
             self.assertTrue(any("grading system" in t for t in titles))
+
+    @unittest.skipUnless(SOFFICE, "LibreOffice not installed")
+    def test_sheet_names_in_texts_are_links(self):
+        path = build(CONFIG.with_name("computer-science-engineering-ies.yml"), self.root / "input")
+        converted = self.recalculate(convert_ods(path, SOFFICE)) / path.name
+        for book in (path, converted):
+            wb = openpyxl.load_workbook(book)
+            for sheet in wb:
+                for row in sheet:
+                    for cell in row:
+                        if cell.hyperlink:
+                            target = cell.hyperlink.location.replace("'", "").split("!")[0]
+                            self.assertIn(target, wb.sheetnames)
+
+            def targets(sheet, *refs, wb=wb):
+                links = [wb[sheet][ref].hyperlink for ref in refs]
+                return [x and x.location.replace("'", "") for x in links]
+
+            self.assertEqual(targets("Instructions", "A3"), ["Applicant info & summary!A1"])
+            self.assertEqual(
+                targets("Instructions", "F15", "G15", "H15", "I15"),
+                ["Degrees!A1", "Exams!A1", "Legend - Exam types!A1", "Legend - Degree types!A1"],
+            )
+            self.assertIn("Language skills!A1", targets("Instructions", "F21", "G21", "H21", "I21"))
+            self.assertEqual(targets("Degrees", "A3", "K8"), ["Legend - Degree types!A1"] * 2)
+            self.assertEqual(targets("Degrees", "L8"), ["Instructions!B16"])
+            self.assertEqual(targets("Exams", "C8", "F8"), ["Degrees!A1"] * 2)
+            self.assertRegex(
+                wb["Applicant info & summary"]["A21"].value, r"=HYPERLINK\(\"#'Degrees'[!.]A1"
+            )
+            self.assertEqual(
+                {t for t in targets("Training", *(f"{c}6" for c in "CDEFGH"), "A3") if t}
+                & {"Exams!A1", "Work experience!A1"},
+                {"Exams!A1", "Work experience!A1"},
+            )
+            self.assertTrue(wb["Degrees"]["K8"].value.startswith("See Legend - Degree types:"))
+        with zipfile.ZipFile(path.with_suffix(".ods")) as archive:
+            content = archive.read("content.xml").decode()
+        self.assertRegex(
+            content, r"<text:p>See <text:a [^>]*>Legend - Degree types</text:a>: cluster"
+        )
 
 
 if __name__ == "__main__":

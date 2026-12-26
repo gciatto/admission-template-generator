@@ -135,6 +135,11 @@ def sheet_ref(name: str) -> str:
     return name if re.fullmatch(r"\w+", name) else f"'{name}'"
 
 
+def section_link(name: str) -> str:
+    """Formula linking to a sheet: unlike a cell link, LibreOffice keeps its text colour."""
+    return f'=HYPERLINK("#\'{name}\'!A1","{name}")'
+
+
 def argb(rgb: str) -> str:
     return "FF" + rgb
 
@@ -1294,7 +1299,7 @@ class Builder:
             )
             # Excel evaluates IFERROR over a range inside SUMPRODUCT only in array formulas.
             counts = [ArrayFormula(f"{c}{r}", "=" + f) for c, f in (("C", rows), ("D", warnings))]
-            info.put(f"A{r}", [[n, f"='{n}'!B5", *counts, check]])
+            info.put(f"A{r}", [[section_link(n), f"='{n}'!B5", *counts, check]])
         last = first + len(categories)
         ok = f'AND($E{first + 1}<>"",$E{first + 1}<>"{checks["ok"]}")'
         info.conditional.append((f"E{first + 1}:H{last}", ok, False))
@@ -1321,7 +1326,7 @@ class Builder:
             info.fmt(
                 f"A{i}",
                 fill=tab,
-                font={"bold": True, "color": readable(tab)},
+                font={"bold": True, "color": readable(tab), "underline": "single"},
                 height=combined_height,
             )
         info.borders(f"A{header}:H{last}")
@@ -1329,7 +1334,7 @@ class Builder:
     def instructions(self) -> None:
         ins = self.sheets[self.names["instructions"]]
         heading(ins, INSTRUCTIONS["title"], INSTRUCTIONS["note"], end="E")
-        ins.widths.update(dict.fromkeys("ABCDE", 28))
+        ins.widths.update(dict.fromkeys("ABCDE", 20.4))
         for row, title in (
             (6, INSTRUCTIONS["colours_title"]),
             (STEPS_HEADER, INSTRUCTIONS["steps_title"]),
@@ -1410,6 +1415,56 @@ class Builder:
                 s.fmt(ref, font={**font, "color": LINK, "underline": "single"}, h="center")
                 s.links.append((ref, f"'{self.names['instructions']}'!B{step_row}", title))
 
+    def mentioned(self, text: str, own: str) -> list[str]:
+        """The other sheets a text names, in order of appearance."""
+        aliases = {n: n for n in self.sheets if n not in (own, self.names["lists"])}
+        if self.language_sheet in self.sheets:
+            aliases[WORKBOOK["instruction_links"]["language_sheet"]] = self.language_sheet
+        found = re.findall(rf"\b(?:{'|'.join(map(re.escape, aliases))})\b", text)
+        return list(dict.fromkeys(aliases[n] for n in found))
+
+    def sheet_links(self) -> None:
+        """Link the sheets that texts mention. A cell holds one link, so further ones sit beside."""
+        link = {"color": LINK, "underline": "single"}
+        ins = self.sheets[self.names["instructions"]]
+        ins.links.append(("A3", f"'{APPLICANT_INFO}'!A1", APPLICANT_INFO))
+        last = 5
+        for r in range(STEPS_HEADER + 1, STEPS_HEADER + 1 + len(INSTRUCTIONS["steps"])):
+            for i, name in enumerate(self.mentioned(ins.values[r, 2], ins.name), 5):
+                ref = f"{col(i)}{r}"
+                ins.put(ref, [[name]])
+                ins.fmt(ref, font={"size": 10, **link}, wrap=True, v="center")
+                ins.links.append((ref, f"'{name}'!A1", name))
+                last = max(last, i)
+        header = f"F{STEPS_HEADER}:{col(last)}{STEPS_HEADER}"
+        ins.widths.update({col(i): 12 for i in range(5, last + 1)})
+        ins.merge(header)
+        ins.put(f"F{STEPS_HEADER}", [[WORKBOOK["instruction_links"]["sheets"]]])
+        ins.fmt(header, fill=HEADER, font={"bold": True, "color": "FFFFFF"}, h="center", v="center")
+
+        for name in dict.fromkeys(t["sheet"] for t in self.tables):
+            s = self.sheets[name]
+            for (r, c), text in sorted(s.values.items()):
+                if r not in (3, 8) or not isinstance(text, str):
+                    continue
+                # Row 6 already links to the instructions, so other sheets take precedence.
+                targets = sorted(self.mentioned(text, name), key=lambda n: n == ins.name)
+                if not targets:
+                    continue
+                cell = "A1"
+                if targets[0] == ins.name:
+                    for i, step in enumerate(INSTRUCTIONS["steps"], 1):
+                        if step["title"] in text:
+                            cell = f"B{STEPS_HEADER + i}"
+                s.links.append((f"{col(c - 1)}{r}", f"'{targets[0]}'!{cell}", targets[0]))
+                if r == 3:
+                    free = 1 + max(k for row, k in s.values if row == 6)
+                    for i, n in enumerate((t for t in targets[1:] if t != ins.name), free):
+                        ref = f"{col(i - 1)}6"
+                        s.put(ref, [[n]])
+                        s.fmt(ref, font={"name": "Arial", "size": 10, **link}, h="center")
+                        s.links.append((ref, f"'{n}'!A1", n))
+
     def build(self) -> openpyxl.Workbook:
         self.legends()
         self.degrees_and_exams()
@@ -1419,6 +1474,7 @@ class Builder:
         self.personal()
         self.summary()
         self.instruction_links()
+        self.sheet_links()
         names = [*self.lists.values(), ("DegreeIDs", f"'{self.names['degrees']}'!$A$10:$A$17")]
         return self.materialise(names)
 

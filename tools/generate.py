@@ -13,17 +13,21 @@ from xml.etree import ElementTree as ET
 
 import openpyxl
 import yaml
+from openpyxl.cell.rich_text import CellRichText, TextBlock
+from openpyxl.cell.text import InlineFont
 from openpyxl.styles import PatternFill
 
 from tools.build_layout import (
     APPLICANT_INFO,
     LEGENDS,
+    LINK,
     NAMES,
     REFERENCE_CELL,
     STRINGS,
     SUMMARY_HEADER,
     Builder,
     readable,
+    section_link,
     wrapped_height,
 )
 
@@ -202,14 +206,27 @@ def recolor(workbook, colors):
                         rule.dxf.font = copy(rule.dxf.font)
                         change(rule.dxf.font.color)
     # Section-summary names follow their sheet's (possibly customised) tab colour.
+    names = {section_link(name): name for name in workbook.sheetnames}
     for row in workbook[APPLICANT_INFO].iter_rows(min_row=SUMMARY_HEADER + 2, min_col=1, max_col=1):
         cell = row[0]
-        if cell.value in workbook.sheetnames:
-            tab = workbook[cell.value].sheet_properties.tabColor.rgb[-6:]
+        if cell.value in names:
+            tab = workbook[names[cell.value]].sheet_properties.tabColor.rgb[-6:]
             cell.fill = PatternFill("solid", fgColor="FF" + tab)
             font = copy(cell.font)
             font.color = "FF" + readable(tab)
             cell.font = font
+
+
+def emphasise(cell):
+    """Style only the sheet name as a link when a longer text mentions it."""
+    before, name, after = cell.value.partition(cell.hyperlink.tooltip)
+    if not name or not before + after:
+        return cell.value
+    font = {"rFont": cell.font.name, "sz": cell.font.sz, "b": cell.font.b, "i": cell.font.i}
+    plain = InlineFont(**font, color=cell.font.color)
+    link = InlineFont(**font, color="FF" + LINK, u="single")
+    parts = ((plain, before), (link, name), (plain, after))
+    return CellRichText(*(TextBlock(f, text) for f, text in parts if text))
 
 
 def build(config_path, output_dir):
@@ -255,6 +272,11 @@ def build(config_path, output_dir):
                         wrapped_height(cell.value, width, 10),
                     )
     recolor(workbook, config.get("colors", {}))
+    for sheet in workbook:
+        for row in sheet:
+            for cell in row:
+                if cell.hyperlink:
+                    cell.value = emphasise(cell)
     workbook.calculation.fullCalcOnLoad = True
     workbook.calculation.forceFullCalc = True
     output_dir = Path(output_dir)
@@ -268,6 +290,29 @@ def build(config_path, output_dir):
         workbook.save(temp)
         temp.replace(target)
     return target
+
+
+def narrow_ods_links(path):
+    """LibreOffice links the whole text of a cell: link only the sheet name in it."""
+
+    def narrow(match):
+        opening, name, text = match.groups()
+        before, found, after = text.partition(name)
+        return f"{before}{opening}{name}</text:a>{after}" if found else match[0]
+
+    with zipfile.ZipFile(path) as archive:
+        entries = [(info, archive.read(info)) for info in archive.infolist()]
+    with zipfile.ZipFile(path, "w") as archive:
+        for info, data in entries:
+            if info.filename == "content.xml":
+                content = re.sub(
+                    r'(<text:a xlink:href="#&apos;([^"]+?)&apos;\.[^>]*>)([^<]*)</text:a>',
+                    narrow,
+                    data.decode(),
+                )
+                # HYPERLINK targets use Calc's own address syntax.
+                data = re.sub(r"(HYPERLINK\(&quot;#&apos;[^!]+)!", r"\1.", content).encode()
+            archive.writestr(info, data)
 
 
 def convert_ods(xlsx, executable=None):
@@ -305,6 +350,7 @@ def convert_ods(xlsx, executable=None):
         source = openpyxl.load_workbook(xlsx, read_only=True)
         expected_sheets = source.sheetnames
         source.close()
+        narrow_ods_links(result)
         verify_ods(result, expected_sheets)
         target = xlsx.with_suffix(".ods")
         result.replace(target)

@@ -20,6 +20,7 @@ from tools.build_layout import (
     TEXT,
     Builder,
     readable,
+    section_link,
     wrapped_height,
 )
 from tools.generate import ROOT, build, convert_ods, load_config, verify_ods
@@ -71,7 +72,8 @@ class GeneratorTests(unittest.TestCase):
         cfg.setdefault("colors", {}).setdefault("tabs", {})["Degrees"] = "#FDE68A"
         wb = openpyxl.load_workbook(build(self.write_config(cfg), self.root))
         ins = wb["Applicant info & summary"]
-        cells = {c.value: c for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in wb.sheetnames}
+        names = {section_link(n): n for n in wb.sheetnames}
+        cells = {names[c.value]: c for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in names}
         self.assertIn("Exams", cells)
         for name, cell in cells.items():
             tab = wb[name].sheet_properties.tabColor.rgb
@@ -83,7 +85,11 @@ class GeneratorTests(unittest.TestCase):
     def test_section_summary_counts_are_array_formulas_for_excel(self):
         # Without array formulas Excel reads one cell of IFERROR's range and counts 0.
         ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]
-        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
+        rows = [
+            c.row
+            for c in ins["A"][SUMMARY_HEADER + 1 :]
+            if c.value in map(section_link, ins.parent.sheetnames)
+        ]
         self.assertGreater(len(rows), 1)
         for r in rows:
             for c in "CD":
@@ -94,7 +100,11 @@ class GeneratorTests(unittest.TestCase):
 
     def test_section_summary_checks_turn_red_unless_ok(self):
         ins = openpyxl.load_workbook(build(CONFIG, self.root))["Applicant info & summary"]
-        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
+        rows = [
+            c.row
+            for c in ins["A"][SUMMARY_HEADER + 1 :]
+            if c.value in map(section_link, ins.parent.sheetnames)
+        ]
         cf = {str(k.sqref): v for k, v in ins.conditional_formatting._cf_rules.items()}
         rules = cf[f"E{rows[0]}:H{rows[-1]}"]
         summary, column = rules[0].dxf, self.check_rules(ins.parent["Degrees"])[-1].dxf
@@ -107,7 +117,11 @@ class GeneratorTests(unittest.TestCase):
         checks = INSTRUCTIONS["summary"]["checks"]
         longest = "\n".join([checks["none_conflicts"], checks["warnings"], checks["formula_error"]])
         width = sum(ins.column_dimensions[c].width for c in "EFGH")
-        rows = [c.row for c in ins["A"][SUMMARY_HEADER + 1 :] if c.value in ins.parent.sheetnames]
+        rows = [
+            c.row
+            for c in ins["A"][SUMMARY_HEADER + 1 :]
+            if c.value in map(section_link, ins.parent.sheetnames)
+        ]
         self.assertGreater(len(rows), 1)
         for r in rows:
             self.assertGreaterEqual(ins.row_dimensions[r].height, wrapped_height(longest, width), r)
@@ -204,7 +218,7 @@ class GeneratorTests(unittest.TestCase):
                     name = "English proficiency" if mode == "english" else "Language skills"
                     self.assertEqual(name in wb.sheetnames, mode != "disabled")
                     summary = [cell.value for cell in wb["Applicant info & summary"]["A"]]
-                    self.assertEqual(name in summary, mode != "disabled")
+                    self.assertEqual(section_link(name) in summary, mode != "disabled")
                     if mode != "disabled":
                         ws = wb[name]
                         fields = {
@@ -277,7 +291,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(info["A19"].value, "Section")
         self.assertEqual(info["A20"].value, "Applicant details")
         self.assertIn("Complete all required personal fields.", info[PERSONAL_CHECK_CELL].value)
-        self.assertEqual(info["A21"].value, "Degrees")
+        self.assertEqual(info["A21"].value, section_link("Degrees"))
         self.assertIn("Instructions", [c.value for c in instructions["A"]])
         self.assertIn("home country", wb["Experiences abroad"]["C2"].value)
         for name in ("Degrees", "Exams", "Work experience", "Other activities"):

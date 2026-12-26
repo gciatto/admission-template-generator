@@ -167,7 +167,7 @@ def populate(template, data, output_dir, tag=None):
         output_dir.resolve() != template.parent.resolve(),
         "Use a separate output directory for filled copies",
     )
-    workbook = openpyxl.load_workbook(template)
+    workbook = openpyxl.load_workbook(template, rich_text=True)  # keep links styled
     for sheet in workbook:
         if sheet.tables:
             fields, start, end = table_fields(sheet)
