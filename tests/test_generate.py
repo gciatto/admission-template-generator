@@ -229,10 +229,17 @@ class GeneratorTests(unittest.TestCase):
                         self.assertIn("Score scale", fields)
                         self.assertTrue(ws.protection.sheet)
                         self.assertTrue(wb.security.lockStructure)
+                        rule = next(v for v in ws.data_validations.dataValidation if "B10" in v)
+                        source, area = next(wb.defined_names[rule.formula1].destinations)
+                        languages = [r[0].value for r in wb[source][area]]
+                        if mode == "all":
+                            preferred = ["Italian", "English", "Chinese", "French", "Spanish"]
+                            self.assertEqual(languages[:5], preferred)
+                            self.assertEqual(languages[5:-1], sorted(set(languages[5:-1])))
+                            self.assertFalse(set(preferred) & set(languages[5:]))
+                            self.assertEqual(languages[-1], "Other")
                         if mode == "english":
-                            rule = next(v for v in ws.data_validations.dataValidation if "B10" in v)
-                            source, area = next(wb.defined_names[rule.formula1].destinations)
-                            self.assertEqual([r[0].value for r in wb[source][area]], ["English"])
+                            self.assertEqual(languages, ["English"])
                             self.assertIn(
                                 "'English proficiency'!",
                                 " ".join(

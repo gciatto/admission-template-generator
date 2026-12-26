@@ -737,19 +737,96 @@ language_skills:
     language:
       header: Language
       options:
-        - English
+        # Preferred languages first, then the others alphabetically.
         - Italian
-        - French
-        - German
-        - Spanish
-        - Portuguese
-        - Arabic
+        - English
         - Chinese
-        - Russian
-        - Turkish
+        - French
+        - Spanish
+        - Afrikaans
+        - Albanian
+        - Amharic
+        - Arabic
+        - Armenian
+        - Azerbaijani
+        - Basque
+        - Belarusian
+        - Bengali
+        - Bosnian
+        - Bulgarian
+        - Burmese
+        - Catalan
+        - Croatian
+        - Czech
+        - Danish
+        - Dutch
+        - Estonian
+        - Filipino
+        - Finnish
+        - Galician
+        - Georgian
+        - German
+        - Greek
+        - Gujarati
+        - Hausa
+        - Hebrew
+        - Hindi
+        - Hungarian
+        - Icelandic
+        - Igbo
+        - Indonesian
+        - Irish
+        - Japanese
+        - Kannada
+        - Kazakh
+        - Khmer
+        - Kinyarwanda
+        - Korean
+        - Kurdish
+        - Kyrgyz
+        - Lao
+        - Latvian
+        - Lithuanian
+        - Macedonian
+        - Malay
+        - Malayalam
+        - Maltese
+        - Marathi
+        - Mongolian
+        - Nepali
+        - Norwegian
+        - Pashto
         - Persian
+        - Polish
+        - Portuguese
+        - Punjabi
+        - Romanian
+        - Russian
+        - Serbian
+        - Sinhala
+        - Slovak
+        - Slovenian
+        - Somali
+        - Swahili
+        - Swedish
+        - Tajik
+        - Tamil
+        - Telugu
+        - Thai
+        - Tigrinya
+        - Turkish
+        - Turkmen
+        - Ukrainian
+        - Urdu
+        - Uzbek
+        - Vietnamese
+        - Welsh
+        - Wolof
+        - Yoruba
+        - Zulu
         - *other
-      hint: 'Other: specify language in Other details.'
+      example: English
+      hint: 'Not listed: select Other and specify the language in Other details.'
       english_hint: English only. One row per English certificate / evidence record.
     native:
       header: Native?

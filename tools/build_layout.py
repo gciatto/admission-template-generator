@@ -1097,7 +1097,7 @@ class Builder:
             self_assessment = self.config["programme"].get("language_self_assessment", True)
             language = choice(spec("language"), True)
             if english:
-                language["values"] = language["values"][:1]
+                language["values"] = ["English"]
                 language["hint"] = lang["columns"]["language"]["english_hint"]
             skills = lang["columns"]["self_assessment"]
             languages = [
